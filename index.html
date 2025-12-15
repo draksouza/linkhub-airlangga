@@ -6,17 +6,11 @@
     <title>Airlangga | Link Hub</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        /* Import Font Poppins dari Google */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-
-        html, body {
-            height: 100%; /* Ngunci tinggi layar agar tidak ada putih di bawah */
-            margin: 0;
-            overflow-x: hidden;
-        }
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* Perbaikan background agar tidak goyang di mobile */
             background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('bg.jpg');
             background-size: cover;
             background-position: center;
@@ -26,8 +20,8 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
             padding: 50px 20px;
-            box-sizing: border-box;
         }
 
         .container {
@@ -37,61 +31,80 @@
         }
 
         .profile-pic {
-            width: 130px; height: 130px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
             border: 4px solid rgba(255, 255, 255, 0.2);
             object-fit: cover;
             image-rendering: -webkit-optimize-contrast; 
             margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(0, 149, 246, 0.5);
+            box-shadow: 0 0 20px rgba(0, 149, 246, 0.5); /* Glowing effect */
+
+            pointer-events: none; /* Biar gak bisa diklik/tahan */
+            user-select: none;    /* Biar gak bisa diseleksi */
         }
 
-        h1 { font-size: 28px; font-weight: 700; margin-bottom: 5px; letter-spacing: -1px; }
-        p { color: #ddd; font-size: 14px; margin-bottom: 40px; letter-spacing: 1px; text-transform: uppercase; }
+        h1 { 
+            font-size: 28px; 
+            font-weight: 700;
+            margin-bottom: 5px; 
+            letter-spacing: -1px;
 
-        /* Tombol Default */
+            pointer-events: none;
+            user-select: none;
+        }
+
+        p { 
+            color: #ddd; 
+            font-size: 14px;
+            margin-bottom: 40px; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Glassmorphism Button */
         .link-btn {
             background: rgba(255, 255, 255, 0.1); 
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px); /* Efek kaca buram */
             -webkit-backdrop-filter: blur(15px);
             color: white;
             text-decoration: none;
             display: block;
             padding: 18px;
             margin-bottom: 15px;
-            border-radius: 15px;
+            border-radius: 15px; /* Kotak rounded yang modern */
             border: 1px solid rgba(255, 255, 255, 0.2);
             font-weight: 500;
-            transition: transform 0.2s, background 0.2s; /* Transisi lebih cepet biar responsif */
-            -webkit-tap-highlight-color: transparent; /* Ilangin kotak biru pas di klik di Android */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Hover hanya untuk Desktop (Mouse) */
-        @media (hover: hover) {
-            .link-btn:hover {
-                background: linear-gradient(45deg, #0095f6, #00f2fe);
-                transform: scale(1.03) translateY(-5px);
-            }
+        /* Hover effect warna Gradient Gen-Z */
+        .link-btn:hover {
+            background: linear-gradient(45deg, #0095f6, #00f2fe);
+            border: none;
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 149, 246, 0.3);
         }
 
-        /* Efek saat DITEKAN (Mobile & Desktop) - Biar kerasa nge-pop up */
-        .link-btn:active {
-            transform: scale(0.95); /* Mengecil dikit pas ditekan, kerasa kyk tombol asli */
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-primary { background: #0095f6; border: none; }
+        /* Tombol khusus buat Instagram Utama biar beda sendiri */
+        .btn-primary {
+            background: #0095f6;
+            border: none;
+         }
 
         .watermark {
             margin-top: 50px;
             font-size: 11px;
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.3); /* Warna pudar */
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 300;
-            /* Biar gak bisa di-klik atau di-select jari */
-            user-select: none;
-            pointer-events: none;
+            
+            pointer-events: none; /* Biar gak bisa diklik/tahan */
+            user-select: none;    /* Biar gak bisa diseleksi */
         }
 </style>
     

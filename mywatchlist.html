@@ -116,6 +116,24 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Tombol Dashboard Internal di Watched Section */
+        .internal-nav {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -126,17 +144,17 @@
             <h1>My Archive 🍿</h1>
             
             <div class="dash-container">
-                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://images.justwatch.com/poster/316813600/s718/season-1.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://image.tmdb.org/t/p/w500/qJ2tW6WMUDp9QmSbmRkPqG9mHsy.jpg');">
                     <div class="overlay"></div>
                     <span>MASTERPIECE (10/10)</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
                     <div class="overlay"></div>
                     <span>WATCHED COLLECTION</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: url('https://images.justwatch.com/poster/323020483/s332/season-2');">
+                <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.justwatch.com/poster/323020483/s332/season-2');">
                     <div class="overlay"></div>
                     <span>PLAN TO WATCH</span>
                 </div>
@@ -145,9 +163,8 @@
 
         <div id="section-masterpiece" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
-            <h2>Masterpiece List</h2>
-            <p style="font-size: 12px; color: #aaa; text-align: left; margin-bottom: 20px;">Koleksi drakor/anime rating sempurna 10/10.</p>
-            
+            <h1 style="margin-bottom: 20px;">Masterpiece 🏆</h1>
+                    
             <div class="movie-card">
                 <img src="https://images.justwatch.com/poster/316813600/s718/season-1.jpg" class="movie-poster">
                 <div class="movie-info">
@@ -160,16 +177,21 @@
 
         <div id="section-watched" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
+            <h1 style="margin-bottom: 15px;">Watched Collection</h1>
             
-            <h1 style="text-align: left; margin-top: 10px;">Watched Collection</h1>
-                      
-            <h2 style="color: #0095f6; font-size: 16px; margin-top: 30px;"><i class="fas fa-tv"></i> Drama Korea</h2>
+            <div class="internal-nav">
+                <button class="nav-pill" onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
+                <button class="nav-pill" onclick="document.getElementById('list-anime-watched').scrollIntoView({behavior: 'smooth'})">ANIME</button>
+                <button class="nav-pill" onclick="document.getElementById('list-movies').scrollIntoView({behavior: 'smooth'})">MOVIES</button>
+            </div>
+
+            <h2 id="list-drakor" style="color: #0095f6; font-size: 16px;"><i class="fas fa-tv"></i> Drama Korea</h2>
+            
             <div class="movie-card">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s" class="movie-poster">
                 <div class="movie-info">
                     <h3>18 Again</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (IMDb)</div>
-                    <p>Status: Watched</p>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                 </div>
             </div>
 
@@ -622,12 +644,23 @@
                     <p>Status: Watched</p>
                 </div>
             </div>
+
+            <h2 id="list-anime-watched" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched</h2>
+            <p style="font-size: 11px; opacity: 0.5;">Belum ada isi...</p>
+
+            <h2 id="list-movies" style="color: #00f2fe; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV/BNWMzNmFmMWYtNDcxNi00Y2E3LTkwMTctYmU2YmJiYmQ2NzQ1XkEyXkFqcGdeQXVyMTMxODA5OTYx._V1_.jpg" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Frankenstein (2025)</h3>
+                    <div class="rating">Upcoming</div>
+                </div>
+            </div>
         </div>
 
         <div id="section-plan" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
-            <h2>Plan to Watch</h2>
-            <p style="font-size: 12px; color: #aaa; text-align: left; margin-bottom: 20px;">Daftar tontonan masa depan.</p>
+            <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
             
             <div class="movie-card">
                 <img src="https://images.justwatch.com/poster/323020483/s332/season-2" class="movie-poster">
@@ -639,25 +672,11 @@
             </div>
         </div>
 
-            <h2 style="color: #00f2fe; font-size: 16px; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
-            <div id="list-movies">
-            <div class="movie-card">
-                <img src="https://m.media-amazon.com/images/M/MV/BNWMzNmFmMWYtNDcxNi00Y2E3LTkwMTctYmU2YmJiYmQ2NzQ1XkEyXkFqcGdeQXVyMTMxODA5OTYx._V1_.jpg" class="movie-poster">
-                <div class="movie-info">
-                    <h3>Frankenstein (2025)</h3>
-                    <div class="rating">Upcoming</div>
-                </div>
-            </div>
-        </div>
-
     </div>
 
     <script>
         function bukaPintu(idRuangan) {
-            // 1. Simpan "status" ke dalam history browser
             history.pushState({ sectionId: idRuangan }, "");
-
-            // 2. Jalankan fungsi ganti tampilan
             tampilkanRuangan(idRuangan);
         }
 
@@ -672,7 +691,6 @@
         }
 
         function tutupPintu() {
-            // Balikkan ke kondisi dashboard awal
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
             document.getElementById('section-plan').style.display = 'none';
@@ -680,13 +698,10 @@
             window.scrollTo(0, 0);
         }
 
-        // 3. MANTRA UTAMA: Deteksi kalau user pencet tombol BACK di HP
         window.onpopstate = function(event) {
             if (event.state && event.state.sectionId) {
-                // Jika ada history section, tampilkan section itu
                 tampilkanRuangan(event.state.sectionId);
             } else {
-                // Jika tidak ada (alias balik ke awal), tampilkan dashboard
                 tutupPintu();
             }
         };

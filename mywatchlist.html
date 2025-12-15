@@ -3,14 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airlangga | Watchlist</title>
+    <title>Airlangga | Watchlist 🍿</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+        /* Animasi Masuk Awal (Sama kaya Profile) */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('bg.jpg');
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -23,10 +29,15 @@
             padding: 40px 20px;
         }
 
-        .container { max-width: 500px; width: 100%; text-align: center; }
+        .container { 
+            max-width: 500px; 
+            width: 100%; 
+            text-align: center;
+            animation: fadeInUp 1s ease-out; /* Jalankan animasi saat load */
+        }
         
-        /* Judul & Sub-judul Untouchable */
-        h1, h2, .movie-info { 
+        /* Teks Untouchable */
+        h1, h2, h3, p, span, .rating { 
             user-select: none; 
             pointer-events: none; 
         }
@@ -52,6 +63,7 @@
             line-height: 0;
             transition: transform 0.2s;
             -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
         }
         .poster-link:active { transform: scale(0.92); }
 
@@ -61,7 +73,6 @@
             border-radius: 8px;
             object-fit: cover;
             margin-right: 15px;
-            pointer-events: auto; /* Biar tetap bisa diklik */
         }
 
         .movie-info h3 { margin: 0; font-size: 16px; }
@@ -81,9 +92,10 @@
             padding: 0;
             font-family: inherit;
             -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
         }
 
-        /* Gaya Pintu Utama (Kembali ke Desain Awal) */
+        /* Gaya Pintu Utama (Menu Dashboard) */
         .dash-container {
             display: flex;
             flex-direction: column;
@@ -100,14 +112,23 @@
             align-items: center;
             justify-content: center;
             border: 1px solid rgba(255,255,255,0.2);
-            transition: transform 0.3s;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi Pop-up */
             cursor: pointer;
             position: relative;
             overflow: hidden;
             -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
         }
 
-        .dash-card:active { transform: scale(0.95); }
+        /* Hover & Active Pop-Up Effect (Sama kaya Linkhub) */
+        @media (hover: hover) {
+            .dash-card:hover { 
+                transform: scale(1.03); 
+                box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+                border-color: rgba(255,255,255,0.5);
+            }
+        }
+        .dash-card:active { transform: scale(0.96); }
 
         .dash-card span {
             font-size: 18px;
@@ -123,7 +144,9 @@
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.4);
             z-index: 1;
+            transition: background 0.3s;
         }
+        .dash-card:hover .overlay { background: rgba(0,0,0,0.2); }
 
         /* Navigasi Internal */
         .internal-nav {
@@ -143,11 +166,12 @@
             font-weight: 600;
             cursor: pointer;
             -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
         }
         .nav-pill:active { transform: scale(0.9); }
 
-        .fade-in { animation: fadeIn 0.5s ease-in; }
-        @keyframes fadeIn {
+        .fade-in { animation: fadeInContent 0.5s ease-in; }
+        @keyframes fadeInContent {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
@@ -161,7 +185,7 @@
             <h1>My Archive 🍿</h1>
             
             <div class="dash-container">
-                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://images.justwatch.com/poster/331740548/s718/k-pop-demon-hunters.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://image.tmdb.org/t/p/w500/qJ2tW6WMUDp9QmSbmRkPqG9mHsy.jpg');">
                     <div class="overlay"></div>
                     <span>MASTERPIECE (10/10) 🏆</span>
                 </div>
@@ -182,8 +206,8 @@
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Masterpiece 🏆</h1>
             <div class="movie-card">
-                <a href="https://www.netflix.com/id-en/title/81498621#lodp-trailers" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/331740548/s718/k-pop-demon-hunters.jpg" class="movie-poster">
+                <a href="https://youtu.be/AzCAwdp1uIQ" target="_blank" class="poster-link">
+                    <img src="https://www.justwatch.com/id/movie/k-pop-demon-hunters" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>KPop Demon Hunters</h3>
@@ -206,7 +230,7 @@
             <h2 id="list-drakor" style="color: #0095f6; font-size: 16px;"><i class="fas fa-tv"></i> Drama Korea</h2>
             
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81306113" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=18+Again+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
@@ -217,551 +241,540 @@
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=SAn_s-V_Q_I" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=A-Teen+2018+trailer" target="_blank" class="poster-link">
                     <img src="https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>A-Teen (2018)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=B7MskgXoR8Y" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" target="_blank" class="poster-link">
                     <img src="https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>A-Teen Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81302500" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Backstreet+Rookie+trailer" target="_blank" class="poster-link">
                     <img src="https://asianwiki.com/images/7/76/Backstreet_Rookie-mp1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Backstreet Rookie</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=x9m-1A24Bms" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Be+My+Boyfriend+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDTutGnLhJBDKFV0bA79NiBdwieE8P3ksPSw&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Be My Boyfriend</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.2/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=hBf62_R1XwU" target="_blank" class="poster-link">
-                    <img src="https://m.media-amazon.com/images/M/MV5BNWNhNWEzNjMtMDhjMi00MmZlLWIzMjAtNjA1OGRiYjIzOWUxXkEyXkFqcGc@._V1_.jpg" class="movie-poster">
+                <a href="https://www.youtube.com/results?search_query=Big+Mouth+drama+trailer" target="_blank" class="poster-link">
+                    <img src="https://m.media-amazon.com/images/M/MV/BNWNhNWEzNjMtMDhjMi00MmZlLWIzMjAtNjA1OGRiYjIzOWUxXkEyXkFqcGc@._V1_.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Big Mouth</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=Nn1R1KqY_nE" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Cheer+Up+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://www.viu.com/ott/id/articles/wp-content/uploads/2022/10/nonton-streaming-download-drakor-sub-indo-cheer-up-slide-banner.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Cheer Up!</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=pDByC6L9G7I" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Class+of+Lies+trailer" target="_blank" class="poster-link">
                     <img src="https://m.media-amazon.com/images/S/pv-target-images/f4f8ca1f1de2e63aaa8eeaf28ffcb256d1697c4016c78b9da2f1ba76fd74fbb3.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Class of Lies</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=Yf9pM8eD1_k" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Death's+Game+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJEdSAcQrrJ79kf5SNXVR-I4ZskvPDbIBYaw&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Death's Game</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.5/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=pB1o3-N-iA4" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Decibel+movie+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGo74nBIqO-osjr6rDmMMf8qezyXwKgX75wA&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Decibel (Movie)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.2/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 6.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80123795" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Descendants+of+The+Sun+trailer" target="_blank" class="poster-link">
                     <img src="https://awsimages.detik.net.id/community/media/visual/2016/02/02/e7532f1b-916f-4aed-a600-e8b5f06612f6_43.jpg?w=1200" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Descendants of The Sun</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=mD07vV_gXxE" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Doctor+Stranger+trailer" target="_blank" class="poster-link">
                     <img src="https://thumbor.prod.vidiocdn.com/eV3XUvcqRc_YH8FpbZomg1hvpXQ=/filters:quality(70)/vidio-media-production/uploads/image/source/4469/68fb3a.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Doctor Stranger</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80004523" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Dream+High+1+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Dream High S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81463162" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/317328747/s718/season-1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Taxi Driver Season 1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=680D3T2m0m8" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/317328789/s718/season-2.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Taxi Driver Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81090386" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Extracurricular+trailer" target="_blank" class="poster-link">
                     <img src="https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Extracurricular</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=FjIuK2XyT7Q" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Gaus+Electronics+trailer" target="_blank" class="poster-link">
                     <img src="https://upload.wikimedia.org/wikipedia/id/a/a7/Gaus_Electronics.jpeg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Gaus Electronics</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81520033" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Happiness+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQys1gg_MGWtpKxu1OosuO0oNTUZI6L_3IA&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Happiness</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80186851" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Healer+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://thumbor.prod.vidiocdn.com/fyv8k0Wjr0lfIldRltbmZiMeQQc=/1280x720/filters:quality(70)/vidio-media-production/uploads/image/source/19734/cc00b7.png" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Healer</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.5/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81473723" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Hometown+Cha-Cha-Cha+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx9Dry4pwvB9U_UtdkI67T71swlvrfiW3Qtw&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Hometown Cha-Cha-Cha</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81261360" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Itaewon+Class+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/309693915/s166/season-1" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Itaewon Class</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=fXWfN_P0xXk" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=The+Law+Cafe+trailer" target="_blank" class="poster-link">
                     <img src="https://www.viu.com/ott/id/articles/wp-content/uploads/2022/09/nonton-streaming-download-drakorindo-the-law-cafe-sub-indo-viu-slide-banner-1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>The Law Cafe</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81358963" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Live+On+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://upload.wikimedia.org/wikipedia/en/e/e5/Live_On_2020.jpeg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Live On</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.1/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80189060" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Love+Alarm+Season+1+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/242976356/s718/season-1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Love Alarm Season 1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.7/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 6.7/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80189060" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Love+Alarm+Season+2+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/242975212/s718/season-2.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Love Alarm Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 5.0/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 5.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F7v6fE8uNWA" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Love+All+Play+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/273442197/s718/love-all-play-2022.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Love All Play</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81707953" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Love+Next+Door+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/320425339/s718/moms-friends-son.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Love Next Door</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=C7D-gqg5Tmc" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=May+I+Help+You+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHy_TYrm8p0pnIj6m_9_pMTprbk5QuGBI7g&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>May I Help You</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81030044" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=My+ID+is+Gangnam+Beauty+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/73748693/s718/my-id-is-gangnam-beauty.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>My ID is Gangnam Beauty</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=uC0_Xb3B2E0" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=My+Dearest+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/329308076/s718/my-dearest-nemesis.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>My Dearest</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81034440" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=My+Strange+Hero+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuqWo9qLB0GD13kXQdubP1devsdx13G-BARQ&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>My Strange Hero</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80031652" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Pinocchio+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgiRa39Be2uo1UrPKC35-KKHrGIzUcki_05Q&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Pinocchio</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F_fP4UvWfLw" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Police+University+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7fttRF2z9lZpeg8d2iDxxEvrPztO343iLQg&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Police University</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.1/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=r0XW1G-eS0E" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Reborn+Rich+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/301799123/s332/season-1" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Reborn Rich</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=i9Yp0l-zM-E" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Rookie+Cops+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/304485170/s718/rookie-cops.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Rookie Cops</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=rK96vVl_3lE" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Season+of+Blossom+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/320889973/s718/seasons-of-blossom.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Season of Blossom</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81290293" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Start-Up+korean+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/210477473/s718/start-up.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Start-Up</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80189038" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Suspicious+Partner+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRATgY72BBKz_uYIzpsMMPcDN2YYYbDzVswow&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Suspicious Partner</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80145290" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=The+K2+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvEjyRSl6-CYDmNBi_BrUUpZRX9DH3dpwjQg&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>The K2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F_fP4UvWfLw" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=The+Killer's+Shopping+List+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/333041978/s166/the-killers-shopping-list" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>The Killer's Shopping List</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.7/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 6.7/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81323537" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=The+Uncanny+Counter+S1+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/241493625/s718/season-1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>The Uncanny Counter S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81323537" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=The+Uncanny+Counter+S2+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIabVEfCPUymkJKsotXyuJAhjj8xLvwq9pOQ&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>The Uncanny Counter S2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=2n6vD7N8XW8" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=True+Beauty+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7blTSjV-hI46VkJndc4Qzmf36ICpa9tnMlA&s" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>True Beauty</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81707950" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Queen+of+Tears+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/316813600/s718/season-1.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Queen of Tears</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F_fP4UvWfLw" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Revenge+of+Others+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/301420055/s718/revenge-of-others.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Revenge of Others</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10 (IMDb)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81026036" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Squid+Game+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/305500204/s718/squid-game.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Squid Game S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81026036" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/323020483/s332/season-2" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Squid Game S2</h3>
-                    <div class="rating">Upcoming (Netflix)</div>
-                    <p>Status: Plan to Watch</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.netflix.com/title/81361187" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Vincenzo+drama+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/331241208/s332/season-3" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Vincenzo</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81029990" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=What's+Wrong+with+Secretary+Kim+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/64498447/s718/whats-wrong-with-secretary-kim.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>What's Wrong with Secretary Kim?</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F_fP4UvWfLw" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=While+You+Were+Sleeping+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/21495298/s718/while-you-were-sleeping.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>While You Were Sleeping</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.3/10 (Vidio)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.3/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
 
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/80153718" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>W (Two Worlds)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10 (Netflix)</div>
+                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
                     <p>Status: Watched</p>
                 </div>
             </div>
@@ -771,7 +784,7 @@
 
             <h2 id="list-movies" style="color: #00f2fe; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
             <div class="movie-card">
-                <a href="https://www.youtube.com/watch?v=F_fP4UvWfLw" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" target="_blank" class="poster-link">
                     <img src="https://m.media-amazon.com/images/M/MV/BNWMzNmFmMWYtNDcxNi00Y2E3LTkwMTctYmU2YmJiYmQ2NzQ1XkEyXkFqcGdeQXVyMTMxODA5OTYx._V1_.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
@@ -785,12 +798,12 @@
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
             <div class="movie-card">
-                <a href="https://www.netflix.com/title/81026036" target="_blank" class="poster-link">
+                <a href="https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" target="_blank" class="poster-link">
                     <img src="https://images.justwatch.com/poster/323020483/s332/season-2" class="movie-poster">
                 </a>
                 <div class="movie-info">
                     <h3>Squid Game S2</h3>
-                    <div class="rating">Upcoming (Netflix)</div>
+                    <div class="rating">Upcoming</div>
                     <p>Status: Plan to Watch</p>
                 </div>
             </div>

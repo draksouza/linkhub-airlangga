@@ -641,23 +641,42 @@
 
     <script>
         function bukaPintu(idRuangan) {
-            // Sembunyikan pintu utama
-            document.getElementById('pintu-utama').style.display = 'none';
-            // Tampilkan ruangan yang dipilih
-            document.getElementById(idRuangan).style.display = 'block';
-            // Scroll ke paling atas
-            window.scrollTo(0,0);
+            // 1. Simpan "status" ke dalam history browser
+            history.pushState({ sectionId: idRuangan }, "");
+
+            // 2. Jalankan fungsi ganti tampilan
+            tampilkanRuangan(idRuangan);
         }
 
-        function tutupPintu() {
-            // Sembunyikan semua ruangan
+        function tampilkanRuangan(idRuangan) {
+            document.getElementById('pintu-utama').style.display = 'none';
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
             document.getElementById('section-plan').style.display = 'none';
-            // Munculkan kembali pintu utama
-            document.getElementById('pintu-utama').style.display = 'block';
-            window.scrollTo(0,0);
+
+            document.getElementById(idRuangan).style.display = 'block';
+            window.scrollTo(0, 0);
         }
+
+        function tutupPintu() {
+            // Balikkan ke kondisi dashboard awal
+            document.getElementById('section-masterpiece').style.display = 'none';
+            document.getElementById('section-watched').style.display = 'none';
+            document.getElementById('section-plan').style.display = 'none';
+            document.getElementById('pintu-utama').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // 3. MANTRA UTAMA: Deteksi kalau user pencet tombol BACK di HP
+        window.onpopstate = function(event) {
+            if (event.state && event.state.sectionId) {
+                // Jika ada history section, tampilkan section itu
+                tampilkanRuangan(event.state.sectionId);
+            } else {
+                // Jika tidak ada (alias balik ke awal), tampilkan dashboard
+                tutupPintu();
+            }
+        };
     </script>
 
 </body>

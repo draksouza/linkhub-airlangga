@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airlangga | Watchlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container { max-width: 500px; width: 100%; text-align: center; }
+        
+        h2 { border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 10px; margin-top: 40px; }
+
+        /* Gaya Kartu Film */
+        .movie-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+
+        .movie-poster {
+            width: 60px;
+            height: 90px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .movie-info h3 { margin: 0; font-size: 16px; }
+        .movie-info p { margin: 5px 0 0; font-size: 12px; color: #aaa; }
+        .rating { color: #ffca28; font-size: 12px; }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali</a>
+        <h1>My Watchlist 🍿</h1>
+
+        <h2>Masterpiece</h2>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDp9QmSbmRkPqG9mHsy.jpg" class="movie-poster">
+            <div class="movie-info">
+                <h3>Move to Heaven</h3>
+                <div class="rating"><i class="fas fa-star"></i> 10/10</div>
+                <p>Status: Watched (Drakor)</p>
+            </div>
+        </div>
+
+        <h2>Watched</h2>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/6oom5QOTvY6T6H09vA0Lo6vS0R2.jpg" class="movie-poster">
+            <div class="movie-info">
+                <h3>Parasite</h3>
+                <div class="rating"><i class="fas fa-star"></i> 9/10</div>
+                <p>Status: Watched (Movie)</p>
+            </div>
+        </div>
+
+        <h2>Plan to Watch</h2>
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/y698uXfN9X9u6l826m3v2G0n683.jpg" class="movie-poster">
+            <div class="movie-info">
+                <h3>Squid Game Season 2</h3>
+                <div class="rating">TBA</div>
+                <p>Status: Plan to Watch</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

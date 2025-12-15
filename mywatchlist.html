@@ -38,6 +38,7 @@
             margin-bottom: 15px;
             border: 1px solid rgba(255,255,255,0.1);
             text-align: left;
+            transition: transform 0.2s;
         }
 
         .movie-poster {
@@ -64,9 +65,10 @@
             border: none;
             padding: 0;
             font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Gaya Pintu Utama (Dashboard) */
+        /* Gaya Dashboard Utama */
         .dash-container {
             display: flex;
             flex-direction: column;
@@ -83,13 +85,14 @@
             align-items: center;
             justify-content: center;
             border: 1px solid rgba(255,255,255,0.2);
-            transition: 0.3s;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .dash-card:hover { transform: scale(1.02); }
+        .dash-card:active { transform: scale(0.95); }
 
         .dash-card span {
             font-size: 18px;
@@ -107,32 +110,36 @@
             z-index: 1;
         }
 
-        /* Animasi Masuk */
-        .fade-in {
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Tombol Dashboard Internal di Watched Section */
+        /* Navigasi Internal - Gak Kaku Lagi */
         .internal-nav {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin-bottom: 35px;
         }
         .nav-pill {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 8px;
-            border-radius: 10px;
-            font-size: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 5px;
+            border-radius: 12px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-pill:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -144,17 +151,17 @@
             <h1>My Archive 🍿</h1>
             
             <div class="dash-container">
-                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://image.tmdb.org/t/p/w500/qJ2tW6WMUDp9QmSbmRkPqG9mHsy.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://image.tmdb.org/t/p/w500/qJ2tW6WMUDp9QmSbmRkPqG9mHsy.jpg');">
                     <div class="overlay"></div>
                     <span>MASTERPIECE (10/10)</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
                     <div class="overlay"></div>
                     <span>WATCHED COLLECTION</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.justwatch.com/poster/323020483/s332/season-2');">
+                <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: url('https://images.justwatch.com/poster/323020483/s332/season-2');">
                     <div class="overlay"></div>
                     <span>PLAN TO WATCH</span>
                 </div>
@@ -164,7 +171,6 @@
         <div id="section-masterpiece" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
             <h1 style="margin-bottom: 20px;">Masterpiece 🏆</h1>
-                    
             <div class="movie-card">
                 <img src="https://images.justwatch.com/poster/316813600/s718/season-1.jpg" class="movie-poster">
                 <div class="movie-info">
@@ -177,7 +183,7 @@
 
         <div id="section-watched" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
-            <h1 style="margin-bottom: 15px;">Watched Collection</h1>
+            <h1 style="margin-bottom: 15px;">Watched</h1>
             
             <div class="internal-nav">
                 <button class="nav-pill" onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
@@ -661,7 +667,6 @@
         <div id="section-plan" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kembali ke Kategori</button>
             <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
-            
             <div class="movie-card">
                 <img src="https://images.justwatch.com/poster/323020483/s332/season-2" class="movie-poster">
                 <div class="movie-info">

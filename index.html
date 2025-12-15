@@ -8,7 +8,23 @@
     <style>
         /* Import Font Poppins dari Google */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-
+        /* 1. Animasi Masuk (Fade In) */
+        @keyframes fadeInUp {
+            from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 2. Efek Berdenyut (Pulse) buat Tombol Utama */
+        @keyframes glowing {
+            0% { box-shadow: 0 0 5px #0095f6; }
+            50% { box-shadow: 0 0 20px #0095f6; }
+            100% { box-shadow: 0 0 5px #0095f6; }
+        }
+}
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('bg.jpg');
@@ -28,6 +44,7 @@
             max-width: 400px;
             width: 100%;
             text-align: center;
+            animation: fadeInUp 1s ease-out;
         }
 
         .profile-pic {
@@ -101,12 +118,14 @@
             border: none;
             transform: scale(1.03) translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 149, 246, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* Tombol khusus buat Instagram Utama biar beda sendiri */
         .btn-primary {
             background: #0095f6;
             border: none;
+            animation: glowing 2s infinite; /* Berdenyut selamanya */
          }
 
         .watermark {

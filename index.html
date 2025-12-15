@@ -65,20 +65,34 @@
             user-select: none;
         }
 
-        /* Glassmorphism Button */
+        /* Glassmorphism Button - Versi Rapi Presisi */
         .link-btn {
             background: rgba(255, 255, 255, 0.1); 
-            backdrop-filter: blur(15px); /* Efek kaca buram */
+            backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             color: white;
             text-decoration: none;
-            display: block;
+            
+            /* TEKNIK PERAPIAN */
+            display: flex;          /* Aktifkan mode box fleksibel */
+            align-items: center;    /* Rata tengah secara vertikal */
+            justify-content: center; /* Rata tengah secara horizontal */
+            gap: 12px;              /* Jarak konsisten antara ikon dan teks */
+            
             padding: 18px;
             margin-bottom: 15px;
-            border-radius: 15px; /* Kotak rounded yang modern */
+            border-radius: 15px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             font-weight: 500;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        /* Memastikan ukuran ikon seragam */
+        .link-btn i {
+            width: 20px;      /* Paksa semua ikon punya lebar yang sama */
+            text-align: center;
+            font-size: 18px;
         }
 
         /* Hover effect warna Gradient Gen-Z */

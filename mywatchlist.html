@@ -196,30 +196,21 @@
 
                 <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
                     <div class="overlay"></div>
-                    <span>WATCHED COLLECTION ✅</span>
+                    <span>WATCHED ✅</span>
                 </div>
 
                 <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: url('https://images.justwatch.com/poster/323020483/s332/season-2');">
                     <div class="overlay"></div>
                     <span>PLAN TO WATCH ⏳</span>
                 </div>
-
-                </div>
+            </div>
         </div>
 
         <div id="section-masterpiece" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Masterpiece 🏆</h1>
-            <div class="movie-card">
-                <a href="https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/201594223/s718/your-name.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Your Name</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 10/10</div>
-                    <p>Status: Masterpiece</p>
-                </div>
-            </div>
+            
+            <div id="masterpiece-list-area"></div>
         </div>
 
         <div id="section-watched" style="display: none;" class="fade-in">
@@ -228,639 +219,170 @@
             
             <div class="internal-nav">
                 <button class="nav-pill" onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
-                <button class="nav-pill" onclick="document.getElementById('list-anime-watched').scrollIntoView({behavior: 'smooth'})">ANIME</button>
+                <button class="nav-pill" onclick="document.getElementById('list-anime').scrollIntoView({behavior: 'smooth'})">ANIME</button>
                 <button class="nav-pill" onclick="document.getElementById('list-movies').scrollIntoView({behavior: 'smooth'})">MOVIES</button>
             </div>
 
             <h2 id="list-drakor" style="color: #0095f6; font-size: 16px;"><i class="fas fa-tv"></i> Drama Korea</h2>
-            
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=18+Again+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>18 Again</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
+            <div id="drakor-list-area"></div>
 
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=A-Teen+2018+trailer" target="_blank" class="poster-link">
-                    <img src="https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>A-Teen (2018)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" target="_blank" class="poster-link">
-                    <img src="https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>A-Teen Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Backstreet+Rookie+trailer" target="_blank" class="poster-link">
-                    <img src="https://asianwiki.com/images/7/76/Backstreet_Rookie-mp1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Backstreet Rookie</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Be+My+Boyfriend+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDTutGnLhJBDKFV0bA79NiBdwieE8P3ksPSw&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Be My Boyfriend</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Big+Mouth+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://m.media-amazon.com/images/M/MV/BNWNhNWEzNjMtMDhjMi00MmZlLWIzMjAtNjA1OGRiYjIzOWUxXkEyXkFqcGc@._V1_.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Big Mouth</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Cheer+Up+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://www.viu.com/ott/id/articles/wp-content/uploads/2022/10/nonton-streaming-download-drakor-sub-indo-cheer-up-slide-banner.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Cheer Up!</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Class+of+Lies+trailer" target="_blank" class="poster-link">
-                    <img src="https://m.media-amazon.com/images/S/pv-target-images/f4f8ca1f1de2e63aaa8eeaf28ffcb256d1697c4016c78b9da2f1ba76fd74fbb3.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Class of Lies</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Death's+Game+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJEdSAcQrrJ79kf5SNXVR-I4ZskvPDbIBYaw&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Death's Game</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Decibel+movie+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGo74nBIqO-osjr6rDmMMf8qezyXwKgX75wA&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Decibel (Movie)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Descendants+of+The+Sun+trailer" target="_blank" class="poster-link">
-                    <img src="https://awsimages.detik.net.id/community/media/visual/2016/02/02/e7532f1b-916f-4aed-a600-e8b5f06612f6_43.jpg?w=1200" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Descendants of The Sun</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Doctor+Stranger+trailer" target="_blank" class="poster-link">
-                    <img src="https://thumbor.prod.vidiocdn.com/eV3XUvcqRc_YH8FpbZomg1hvpXQ=/filters:quality(70)/vidio-media-production/uploads/image/source/4469/68fb3a.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Doctor Stranger</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Dream+High+1+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Dream High S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/317328747/s718/season-1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Taxi Driver Season 1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/317328789/s718/season-2.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Taxi Driver Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Extracurricular+trailer" target="_blank" class="poster-link">
-                    <img src="https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Extracurricular</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Gaus+Electronics+trailer" target="_blank" class="poster-link">
-                    <img src="https://upload.wikimedia.org/wikipedia/id/a/a7/Gaus_Electronics.jpeg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Gaus Electronics</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Happiness+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQys1gg_MGWtpKxu1OosuO0oNTUZI6L_3IA&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Happiness</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.9/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Healer+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://thumbor.prod.vidiocdn.com/fyv8k0Wjr0lfIldRltbmZiMeQQc=/1280x720/filters:quality(70)/vidio-media-production/uploads/image/source/19734/cc00b7.png" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Healer</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Hometown+Cha-Cha-Cha+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx9Dry4pwvB9U_UtdkI67T71swlvrfiW3Qtw&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Hometown Cha-Cha-Cha</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Itaewon+Class+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/309693915/s166/season-1" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Itaewon Class</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=The+Law+Cafe+trailer" target="_blank" class="poster-link">
-                    <img src="https://www.viu.com/ott/id/articles/wp-content/uploads/2022/09/nonton-streaming-download-drakorindo-the-law-cafe-sub-indo-viu-slide-banner-1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>The Law Cafe</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Live+On+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/e/e5/Live_On_2020.jpeg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Live On</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Love+Alarm+Season+1+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/242976356/s718/season-1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Love Alarm Season 1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.7/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Love+Alarm+Season+2+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/242975212/s718/season-2.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Love Alarm Season 2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 5.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Love+All+Play+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/273442197/s718/love-all-play-2022.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Love All Play</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Love+Next+Door+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/320425339/s718/moms-friends-son.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Love Next Door</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=May+I+Help+You+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHy_TYrm8p0pnIj6m_9_pMTprbk5QuGBI7g&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>May I Help You</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.6/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=My+ID+is+Gangnam+Beauty+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/73748693/s718/my-id-is-gangnam-beauty.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>My ID is Gangnam Beauty</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=My+Dearest+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/329308076/s718/my-dearest-nemesis.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>My Dearest</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=My+Strange+Hero+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuqWo9qLB0GD13kXQdubP1devsdx13G-BARQ&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>My Strange Hero</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.3/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Pinocchio+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgiRa39Be2uo1UrPKC35-KKHrGIzUcki_05Q&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Pinocchio</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Police+University+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7fttRF2z9lZpeg8d2iDxxEvrPztO343iLQg&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Police University</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Reborn+Rich+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/301799123/s332/season-1" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Reborn Rich</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Rookie+Cops+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/304485170/s718/rookie-cops.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Rookie Cops</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Season+of+Blossom+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/320889973/s718/seasons-of-blossom.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Season of Blossom</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Start-Up+korean+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/210477473/s718/start-up.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Start-Up</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Suspicious+Partner+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRATgY72BBKz_uYIzpsMMPcDN2YYYbDzVswow&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Suspicious Partner</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=The+K2+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvEjyRSl6-CYDmNBi_BrUUpZRX9DH3dpwjQg&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>The K2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.8/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=The+Killer's+Shopping+List+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/333041978/s166/the-killers-shopping-list" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>The Killer's Shopping List</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 6.7/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=The+Uncanny+Counter+S1+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/241493625/s718/season-1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>The Uncanny Counter S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=The+Uncanny+Counter+S2+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIabVEfCPUymkJKsotXyuJAhjj8xLvwq9pOQ&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>The Uncanny Counter S2</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.5/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=True+Beauty+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7blTSjV-hI46VkJndc4Qzmf36ICpa9tnMlA&s" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>True Beauty</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Queen+of+Tears+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/316813600/s718/season-1.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Queen of Tears</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.2/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Revenge+of+Others+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/301420055/s718/revenge-of-others.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Revenge of Others</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
-                    <p>Status: Watched</p>
-                </p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Squid+Game+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/305500204/s718/squid-game.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Squid Game S1</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Vincenzo+drama+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/331241208/s332/season-3" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Vincenzo</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.4/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=What's+Wrong+with+Secretary+Kim+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/64498447/s718/whats-wrong-with-secretary-kim.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>What's Wrong with Secretary Kim?</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=While+You+Were+Sleeping+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/21495298/s718/while-you-were-sleeping.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>While You Were Sleeping</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.3/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>W (Two Worlds)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.0/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <h2 id="list-anime-watched" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched</h2>
-             <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=anime+ao+haru+ride+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Ao Haru Ride</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
-
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=anime+blue+box+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/320452799/s718/blue-box.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Ao no Hako (Blue Box)</h3>
-                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
+            <h2 id="list-anime" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched</h2>
+            <div id="anime-list-area"></div>
 
             <h2 id="list-movies" style="color: #00f2fe; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
-            <div class="movie-card">
-                <a href="https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/185896545/s718/spiderman.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Spiderman (2002)</h3>
-                    <div class="rating"> 7.4/10</div>
-                    <p>Status: Watched</p>
-                </div>
-            </div>
+            <div id="movies-list-area"></div>
         </div>
 
         <div id="section-plan" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
             
-            <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg" class="movie-poster">
-                </a>
-                <div class="movie-info">
-                    <h3>Frankenstein (2025)</h3>
-                    <div class="rating">Upcoming (Netflix)</div>
-                    <p>Status: Plan to Watch</p></div>
-                </div>
-            </div>
+            <div id="plan-list-area"></div>
+        </div>
+
         </div>
 
     <script>
-        // FUNGSI UTAMA: MENYEMBUNYIKAN/MENAMPILKAN RUANGAN
+        /* ------------------------------------------------------------------
+           A. LOKASI DATA UTAMA (TEMPAT LO NGEDIT & NAMBAH FILM BARU)
+           ------------------------------------------------------------------ */
+        const MASTERPIECE_LIST = [
+            {
+                title: "Your Name",
+                poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg",
+                rating: "10/10",
+                trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ"
+            }
+        ];
+
+        const WATCHED_DRAKOR = [
+            // COPY BLOK INI UNTUK TAMBAH DRAKOR BARU
+            { title: "18 Again", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=18+Again+trailer" },
+            { title: "A-Teen (2018)", poster: "https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+2018+trailer" },
+            { title: "A-Teen Season 2", poster: "https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" },
+            { title: "Backstreet Rookie", poster: "https://asianwiki.com/images/7/76/Backstreet_Rookie-mp1.jpg", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=Backstreet+Rookie+trailer" },
+            { title: "Be My Boyfriend", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDTutGnLhJBDKFV0bA79NiBdwieE8P3ksPSw&s", rating: "7.2/10", trailer: "https://www.youtube.com/results?search_query=Be+My+Boyfriend+trailer" },
+            { title: "Big Mouth", poster: "https://images.justwatch.com/poster/298325680/s718/season-1.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=Big+Mouth+drama+trailer" },
+            { title: "Cheer Up!", poster: "https://www.viu.com/ott/id/articles/wp-content/uploads/2022/10/nonton-streaming-download-drakor-sub-indo-cheer-up-slide-banner.jpg", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=Cheer+Up+korean+drama+trailer" },
+            { title: "Class of Lies", poster: "https://m.media-amazon.com/images/S/pv-target-images/f4f8ca1f1de2e63aaa8eeaf28ffcb256d1697c4016c78b9da2f1ba76fd74fbb3.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Class+of+Lies+trailer" },
+            { title: "Death's Game", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJEdSAcQrrJ79kf5SNXVR-I4ZskvPDbIBYaw&s", rating: "8.5/10", trailer: "https://www.youtube.com/results?search_query=Death's+Game+trailer" },
+            { title: "Decibel (Movie)", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGo74nBIqO-osjr6rDmMMf8qezyXwKgX75wA&s", rating: "6.2/10", trailer: "https://www.youtube.com/results?search_query=Decibel+movie+trailer" },
+            { title: "Descendants of The Sun", poster: "https://awsimages.detik.net.id/community/media/visual/2016/02/02/e7532f1b-916f-4aed-a600-e8b5f06612f6_43.jpg?w=1200", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Descendants+of+The+Sun+trailer" },
+            { title: "Doctor Stranger", poster: "https://thumbor.prod.vidiocdn.com/eV3XUvcqRc_YH8FpbZomg1hvpXQ=/filters:quality(70)/vidio-media-production/uploads/image/source/4469/68fb3a.jpg", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=Doctor+Stranger+trailer" },
+            { title: "Dream High S1", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Dream+High+1+trailer" },
+            { title: "Taxi Driver Season 1", poster: "https://images.justwatch.com/poster/317328747/s718/season-1.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" },
+            { title: "Taxi Driver Season 2", poster: "https://images.justwatch.com/poster/317328789/s718/season-2.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" },
+            { title: "Extracurricular", poster: "https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg", rating: "7.6/19", trailer: "https://www.youtube.com/results?search_query=Extracurricular+trailer" },
+            { title: "Gaus Electronics", poster: "https://upload.wikimedia.org/wikipedia/id/a/a7/Gaus_Electronics.jpeg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Gaus+Electronics+trailer" },
+            { title: "Happiness", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQys1gg_MGWtpKxu1OosuO0oNTUZI6L_3IA&s", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=Happiness+korean+drama+trailer" },
+            { title: "Healer", poster: "https://thumbor.prod.vidiocdn.com/fyv8k0Wjr0lfIldRltbmZiMeQQc=/1280x720/filters:quality(70)/vidio-media-production/uploads/image/source/19734/cc00b7.png", rating: "8.5/10", trailer: "https://www.youtube.com/results?search_query=Healer+korean+drama+trailer" },
+            { title: "Hometown Cha-Cha-Cha", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx9Dry4pwvB9U_UtdkI67T71swlvrfiW3Qtw&s", rating: "8.4/10", trailer: "https://www.youtube.com/results?search_query=Hometown+Cha-Cha-Cha+trailer" },
+            { title: "Itaewon Class", poster: "https://images.justwatch.com/poster/309693915/s166/season-1", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Itaewon+Class+trailer" },
+            { title: "The Law Cafe", poster: "https://www.viu.com/ott/id/articles/wp-content/uploads/2022/09/nonton-streaming-download-drakorindo-the-law-cafe-sub-indo-viu-slide-banner-1.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=The+Law+Cafe+trailer" },
+            { title: "Live On", poster: "https://upload.wikimedia.org/wikipedia/en/e/e5/Live_On_2020.jpeg", rating: "7.1/10", trailer: "https://www.youtube.com/results?search_query=Live+On+korean+drama+trailer" },
+            { title: "Love Alarm Season 1", poster: "https://images.justwatch.com/poster/242976356/s718/season-1.jpg", rating: "6.7/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+1+trailer" },
+            { title: "Love Alarm Season 2", poster: "https://images.justwatch.com/poster/242975212/s718/season-2.jpg", rating: "5.0/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+2+trailer" },
+            { title: "Love All Play", poster: "https://images.justwatch.com/poster/273442197/s718/love-all-play-2022.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Love+All+Play+trailer" },
+            { title: "Love Next Door", poster: "https://images.justwatch.com/poster/320425339/s718/moms-friends-son.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=Love+Next+Door+trailer" },
+            { title: "May I Help You", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHy_TYrm8p0pnIj6m_9_pMTprbk5QuGBI7g&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=May+I+Help+You+trailer" },
+            { title: "My ID is Gangnam Beauty", poster: "https://images.justwatch.com/poster/73748693/s718/my-id-is-gangnam-beauty.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=My+ID+is+Gangnam+Beauty+trailer" },
+            { title: "My Dearest", poster: "https://images.justwatch.com/poster/329308076/s718/my-dearest-nemesis.jpg", rating: "8.4/10", trailer: "https://www.youtube.com/results?search_query=My+Dearest+trailer" },
+            { title: "My Strange Hero", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuqWo9qLB0GD13kXQdubP1devsdx13G-BARQ&s", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=My+Strange+Hero+trailer" },
+            { title: "Pinocchio", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgiRa39Be2uo1UrPKC35-KKHrGIzUcki_05Q&s", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=Pinocchio+korean+drama+trailer" },
+            { title: "Police University", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7fttRF2z9lZpeg8d2iDxxEvrPztO343iLQg&s", rating: "7.1/10", trailer: "https://www.youtube.com/results?search_query=Police+University+trailer" },
+            { title: "Reborn Rich", poster: "https://images.justwatch.com/poster/301799123/s332/season-1", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=Reborn+Rich+trailer" },
+            { title: "Rookie Cops", poster: "https://images.justwatch.com/poster/304485170/s718/rookie-cops.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=Rookie+Cops+trailer" },
+            { title: "Season of Blossom", poster: "https://images.justwatch.com/poster/320889973/s718/seasons-of-blossom.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=Season+of+Blossom+trailer" },
+            { title: "Start-Up", poster: "https://images.justwatch.com/poster/210477473/s718/start-up.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Start-Up+korean+drama+trailer" },
+            { title: "Suspicious Partner", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRATgY72BBKz_uYIzpsMMPcDN2YYYbDzVswow&s", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Suspicious+Partner+trailer" },
+            { title: "The K2", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvEjyRSl6-CYDmNBi_BrUUpZRX9DH3dpwjQg&s", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=The+K2+trailer" },
+            { title: "The Killer's Shopping List", poster: "https://images.justwatch.com/poster/333041978/s166/the-killers-shopping-list", rating: "6.7/10", trailer: "https://www.youtube.com/results?search_query=The+Killer's+Shopping+List+trailer" },
+            { title: "The Uncanny Counter S1", poster: "https://images.justwatch.com/poster/241493625/s718/season-1.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S1+trailer" },
+            { title: "The Uncanny Counter S2", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIabVEfCPUymkJKsotXyuJAhjj8xLvwq9pOQ&s", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S2+trailer" },
+            { title: "True Beauty", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7blTSjV-hI46VkJndc4Qzmf36ICpa9tnMlA&s", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=True+Beauty+drama+trailer" },
+            { title: "Queen of Tears", poster: "https://images.justwatch.com/poster/316813600/s718/season-1.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Queen+of+Tears+trailer" },
+            { title: "Revenge of Others", poster: "https://images.justwatch.com/poster/301420055/s718/revenge-of-others.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=Revenge+of+Others+trailer" },
+            { title: "Squid Game S1", poster: "https://images.justwatch.com/poster/305500204/s718/squid-game.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Squid+Game+trailer" },
+            { title: "Vincenzo", poster: "https://images.justwatch.com/poster/331241208/s332/season-3", rating: "8.4/10", trailer: "https://www.youtube.com/results?search_query=Vincenzo+drama+trailer" },
+            { title: "What's Wrong with Secretary Kim?", poster: "https://images.justwatch.com/poster/64498447/s718/whats-wrong-with-secretary-kim.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=What's+Wrong+with+Secretary+Kim+trailer" },
+            { title: "While You Were Sleeping", poster: "https://images.justwatch.com/poster/21495298/s718/while-you-were-sleeping.jpg", rating: "8.3/10", trailer: "https://www.youtube.com/results?search_query=While+You+Were+Sleeping+trailer" },
+            { title: "W (Two Worlds)", poster: "https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" }
+        ];
+
+        const WATCHED_ANIME = [
+            // COPY BLOK INI UNTUK TAMBAH ANIME BARU
+            { title: "Ao Haru Ride", poster: "https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=anime+ao+haru+ride+trailer" },
+            { title: "Ao no Hako (Blue Box)", poster: "https://images.justwatch.com/poster/320452799/s718/blue-box.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=anime+blue+box+trailer" }
+        ];
+
+        const WATCHED_MOVIES = [
+            // COPY BLOK INI UNTUK TAMBAH MOVIE BARU
+            { title: "Spiderman (2002)", poster: "https://images.justwatch.com/poster/185896545/s718/spiderman.jpg", rating: "7.4/10", trailer: "https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" },
+        ];
+
+        const PLAN_TO_WATCH_LIST = [
+            // COPY BLOK INI UNTUK TAMBAH WISHLIST BARU
+            { title: "Squid Game S2", poster: "https://images.justwatch.com/poster/323020483/s332/season-2", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" },
+            { title: "Frankenstein (2025)", poster: "https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" }
+        ];
+
+        /* ------------------------------------------------------------------
+           B. LOGIKA PENCETAK LIST (JANGAN DIUBAH)
+           ------------------------------------------------------------------ */
+
+        // Fungsi ini yang bertugas mengubah data JSON menjadi kartu film HTML
+        function renderList(dataArray, targetId) {
+            let htmlContent = '';
+            // Loop data satu per satu
+            dataArray.forEach(movie => {
+                // Template HTML untuk setiap film
+                htmlContent += `
+                    <div class="movie-card">
+                        <a href="${movie.trailer}" target="_blank" class="poster-link">
+                            <img src="${movie.poster}" class="movie-poster">
+                        </a>
+                        <div class="movie-info">
+                            <h3>${movie.title}</h3>
+                            <div class="rating"><i class="fas fa-star"></i> ${movie.rating}</div>
+                            <p>Status: Watched</p>
+                        </div>
+                    </div>
+                `;
+            });
+            // Masukkan hasil cetakan ke dalam wadah HTML (div id=...)
+            document.getElementById(targetId).innerHTML = htmlContent;
+        }
+
+        // Panggil fungsi render untuk semua list saat halaman dimuat
+        function initializeWatchedSections() {
+            renderList(MASTERPIECE_LIST, 'masterpiece-list-area');
+            renderList(WATCHED_DRAKOR, 'drakor-list-area');
+            renderList(WATCHED_ANIME, 'anime-list-area');
+            renderList(WATCHED_MOVIES, 'movies-list-area');
+            renderList(PLAN_TO_WATCH_LIST, 'plan-list-area');
+            // PENTING: Tambahkan renderList() di sini jika lo buat array data baru
+        }
+
+        /* ------------------------------------------------------------------
+           C. LOGIKA NAVIGASI (HISTORY FIX) - JANGAN DIUBAH
+           ------------------------------------------------------------------ */
 
         // Fungsi ini dipanggil saat lo klik salah satu PINTU (Masterpiece/Watched/Plan)
         function bukaPintu(idRuangan) {
-            // FIX BUG HISTORY MOBILE: Kita tambahin langkah baru di history browser.
-            // Ini membuat browser menganggap kita pindah halaman, sehingga tombol back HP bisa berfungsi 
-            // untuk kembali ke tampilan sebelumnya (pintu-utama).
+            // FIX BUG HISTORY MOBILE: Tambah langkah baru di history browser
             history.pushState({ sectionId: idRuangan }, "", `#${idRuangan}`);
-            
             tampilkanRuangan(idRuangan);
         }
 
-        // Fungsi ini dipanggil saat lo klik tombol "Kembali ke Kategori" di dalam ruangan.
+        // Fungsi ini dipanggil saat lo klik tombol "Kembali ke Kategori"
         function tutupPintu() {
-            // FIX BUG HISTORY MOBILE: Daripada hanya mengubah tampilan, kita panggil history.back().
-            // Ini memicu onpopstate, yang kemudian akan menjalankan tampilkanRuangan('pintu-utama').
-            // Ini memastikan urutan history browser benar.
+            // FIX BUG HISTORY MOBILE: Panggil history.back() agar gestur HP berfungsi
             history.back();
         }
 
         // Fungsi internal untuk menampilkan ruangan yang diminta
         function tampilkanRuangan(idRuangan) {
-            // Sembunyikan semua section
+            // Sembunyikan semua section (PENTING: Tambahkan ID section baru di sini)
             document.getElementById('pintu-utama').style.display = 'none';
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
@@ -870,9 +392,8 @@
             const sectionToShow = document.getElementById(idRuangan);
             if (sectionToShow) {
                 sectionToShow.style.display = 'block';
-                window.scrollTo(0, 0); // Scroll ke atas biar rapi
+                window.scrollTo(0, 0);
             } else if (idRuangan === 'pintu-utama') {
-                // Kasus spesial jika kita ingin menampilkan dashboard utama
                 document.getElementById('pintu-utama').style.display = 'block';
                 window.scrollTo(0, 0);
             }
@@ -880,13 +401,9 @@
 
         // FUNGSI UTAMA FIX BUG HISTORY MOBILE (Dipicu saat lo swipe back/tekan tombol back HP)
         window.onpopstate = function(event) {
-            // Cek apakah ada informasi section di langkah history saat ini
             if (event.state && event.state.sectionId) {
-                // Jika ada, tampilkan section itu (misal dari Plan ke Watched - jika ada multi-step)
                 tampilkanRuangan(event.state.sectionId);
             } else {
-                // Jika tidak ada state (artinya browser ingin kembali ke awal URL file ini),
-                // kita tampilkan kembali dashboard utama.
                 document.getElementById('pintu-utama').style.display = 'block';
                 document.getElementById('section-masterpiece').style.display = 'none';
                 document.getElementById('section-watched').style.display = 'none';
@@ -895,17 +412,16 @@
             }
         };
 
-        // Memastikan tampilan awal benar saat pertama kali di-load
+        // Panggil inisialisasi list dan history saat halaman selesai dimuat
         document.addEventListener('DOMContentLoaded', (event) => {
-            const hash = window.location.hash.substring(1); // Ambil hash tanpa '#'
+            initializeWatchedSections(); // Cetak semua list dari JSON
+            
+            // Logika History Fix saat pertama kali di-load
+            const hash = window.location.hash.substring(1); 
             if (hash && hash !== 'pintu-utama') {
-                // Jika ada hash saat load (misal dari refresh di sub-section), langsung tampilkan section itu
                 tampilkanRuangan(hash);
             } else {
-                // Jika tidak ada hash (pertama kali masuk dari index.html), pastikan dashboard utama tampil.
                 document.getElementById('pintu-utama').style.display = 'block';
-                // Kita push state 'pintu-utama' di awal agar ada langkah di history sebelum exit.
-                // Ini adalah FIX BUG agar gestur back dari dashboard utama tidak langsung ke index.html
                 history.replaceState({ sectionId: 'pintu-utama' }, "", window.location.pathname);
             }
         });

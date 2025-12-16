@@ -152,7 +152,7 @@
         }
         .dash-card:hover .overlay { background: rgba(0,0,0,0.2); }
 
-        /* Navigasi Internal */
+        /* Navigasi Internal (Pill Kategori) */
         .internal-nav {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -178,6 +178,76 @@
         @keyframes fadeInContent {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =================================================================
+           2. STYLING BARU: SEARCH BAR & SORTING
+           ================================================================= */
+        .controls-area {
+            display: flex;
+            flex-direction: column; 
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 12px 12px 12px 40px; /* Tambah padding kiri untuk icon */
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            pointer-events: auto; /* Harus bisa di-ketik */
+        }
+
+        #search-input::placeholder {
+            color: #bbb;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            font-size: 14px;
+            pointer-events: none; /* Jangan menghalangi klik input */
+        }
+
+        #sort-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            -webkit-appearance: none; /* Hilangkan default style dropdown */
+            -moz-appearance: none;
+            appearance: none;
+            /* Tambahkan icon panah custom */
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='white' d='M5 8l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            box-sizing: border-box;
+            outline: none;
+            pointer-events: auto; /* Harus bisa di-klik */
+        }
+        /* Style option agar warnanya tidak ikut background select */
+        #sort-select option {
+            background-color: #1a1a1a;
+            color: white;
         }
     </style>
 </head>
@@ -217,6 +287,19 @@
             <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 15px;">Watched ✅</h1>
             
+            <div class="controls-area">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Cari Film/Series...">
+                </div>
+                <select id="sort-select" onchange="filterAndSort()">
+                    <option value="title-asc">Urutkan: Judul (A-Z)</option>
+                    <option value="title-desc">Judul (Z-A)</option>
+                    <option value="rating-desc">Rating (Tertinggi)</option>
+                    <option value="rating-asc">Rating (Terendah)</option>
+                </select>
+            </div>
+
             <div class="internal-nav">
                 <button class="nav-pill" onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
                 <button class="nav-pill" onclick="document.getElementById('list-anime').scrollIntoView({behavior: 'smooth'})">ANIME</button>
@@ -239,24 +322,20 @@
             
             <div id="plan-list-area"></div>
         </div>
-
-        </div>
+    </div>
 
     <script>
         /* ------------------------------------------------------------------
            A. LOKASI DATA UTAMA (TEMPAT LO NGEDIT & NAMBAH FILM BARU)
            ------------------------------------------------------------------ */
+        // STRUKTUR DATA: { title: "...", poster: "LINK_GAMBAR", rating: "...", trailer: "LINK_YOUTUBE/SEARCH" }
+
         const MASTERPIECE_LIST = [
-            {
-                title: "Your Name",
-                poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg",
-                rating: "10/10",
-                trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ"
-            }
+            { title: "Your Name", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "10/10", trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" }
         ];
 
-        const WATCHED_DRAKOR = [
-            // COPY BLOK INI UNTUK TAMBAH DRAKOR BARU
+        // PENTING: Untuk keperluan filtering dan sorting, kita akan memproses data ini.
+        let WATCHED_DRAKOR = [
             { title: "18 Again", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=18+Again+trailer" },
             { title: "A-Teen (2018)", poster: "https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+2018+trailer" },
             { title: "A-Teen Season 2", poster: "https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" },
@@ -272,7 +351,7 @@
             { title: "Dream High S1", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Dream+High+1+trailer" },
             { title: "Taxi Driver Season 1", poster: "https://images.justwatch.com/poster/317328747/s718/season-1.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" },
             { title: "Taxi Driver Season 2", poster: "https://images.justwatch.com/poster/317328789/s718/season-2.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" },
-            { title: "Extracurricular", poster: "https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg", rating: "7.6/19", trailer: "https://www.youtube.com/results?search_query=Extracurricular+trailer" },
+            { title: "Extracurricular", poster: "https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Extracurricular+trailer" },
             { title: "Gaus Electronics", poster: "https://upload.wikimedia.org/wikipedia/id/a/a7/Gaus_Electronics.jpeg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Gaus+Electronics+trailer" },
             { title: "Happiness", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQys1gg_MGWtpKxu1OosuO0oNTUZI6L_3IA&s", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=Happiness+korean+drama+trailer" },
             { title: "Healer", poster: "https://thumbor.prod.vidiocdn.com/fyv8k0Wjr0lfIldRltbmZiMeQQc=/1280x720/filters:quality(70)/vidio-media-production/uploads/image/source/19734/cc00b7.png", rating: "8.5/10", trailer: "https://www.youtube.com/results?search_query=Healer+korean+drama+trailer" },
@@ -309,58 +388,132 @@
             { title: "W (Two Worlds)", poster: "https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" }
         ];
 
-        const WATCHED_ANIME = [
-            // COPY BLOK INI UNTUK TAMBAH ANIME BARU
+        let WATCHED_ANIME = [
             { title: "Ao Haru Ride", poster: "https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=anime+ao+haru+ride+trailer" },
-            { title: "Ao no Hako (Blue Box)", poster: "https://images.justwatch.com/poster/320452799/s718/blue-box.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=anime+blue+box+trailer" }
+            { title: "Ao no Hako (Blue Box)", poster: "https://images.justwatch.com/poster/320452799/s718/blue-box.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=anime+blue+box+trailer" },
+            { title: "Bocchi the Rock!", poster: "https://images.justwatch.com/poster/327015330/s718/bocchi-the-rock.jpg", rating: "8.8/10", trailer: "https://www.youtube.com/results?search_query=bocchi+the+rock+trailer" },
+            { title: "Clannad", poster: "https://images.justwatch.com/poster/155821013/s718/clannad.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=clannad+anime+trailer" },
+            { title: "Fruits Basket (2019)", poster: "https://images.justwatch.com/poster/297628939/s718/fruits-basket-2019.jpg", rating: "8.5/10", trailer: "https://www.youtube.com/results?search_query=fruits+basket+2019+trailer" },
+            { title: "Kimi no Na wa (Your Name)", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "9.0/10", trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" },
+            { title: "Shigatsu wa Kimi no Uso (Your Lie in April)", poster: "https://images.justwatch.com/poster/155821017/s718/your-lie-in-april.jpg", rating: "8.7/10", trailer: "https://www.youtube.com/results?search_query=your+lie+in+april+trailer" },
+            { title: "Tonikawa: Over the Moon for You", poster: "https://images.justwatch.com/poster/312927330/s718/tonikawa-over-the-moon-for-you.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=tonikawa+over+the+moon+for+you+trailer" }
         ];
 
-        const WATCHED_MOVIES = [
-            // COPY BLOK INI UNTUK TAMBAH MOVIE BARU
+        let WATCHED_MOVIES = [
             { title: "Spiderman (2002)", poster: "https://images.justwatch.com/poster/185896545/s718/spiderman.jpg", rating: "7.4/10", trailer: "https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" },
+            { title: "Inception", poster: "https://images.justwatch.com/poster/70300437/s718/inception.jpg", rating: "8.8/10", trailer: "https://youtu.be/YoHD9XEInc0?si=U1XlQKXoQm1j1F3i" },
+            { title: "Interstellar", poster: "https://images.justwatch.com/poster/70300439/s718/interstellar.jpg", rating: "8.6/10", trailer: "https://youtu.be/zSWdZVtXT7E?si=U4fG3pQk9K5lY0b3" },
+            { title: "The Dark Knight", poster: "https://images.justwatch.com/poster/70300441/s718/the-dark-knight.jpg", rating: "9.0/10", trailer: "https://youtu.be/EXeTwQWrcwY?si=V1bFr2SWP1I6kF7O" },
+            { title: "The Matrix", poster: "https://images.justwatch.com/poster/70300449/s718/the-matrix.jpg", rating: "8.7/10", trailer: "https://youtu.be/vKQi3bBA1y8?si=U6v5b3jVbJz1bX2D" }
         ];
 
         const PLAN_TO_WATCH_LIST = [
-            // COPY BLOK INI UNTUK TAMBAH WISHLIST BARU
             { title: "Squid Game S2", poster: "https://images.justwatch.com/poster/323020483/s332/season-2", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" },
             { title: "Frankenstein (2025)", poster: "https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" }
         ];
 
         /* ------------------------------------------------------------------
-           B. LOGIKA PENCETAK LIST (JANGAN DIUBAH)
+           B. LOGIKA PENCETAK LIST DENGAN FILTER DAN SORTING BARU
            ------------------------------------------------------------------ */
 
-        // Fungsi ini yang bertugas mengubah data JSON menjadi kartu film HTML
-        function renderList(dataArray, targetId) {
-            let htmlContent = '';
-            // Loop data satu per satu
-            dataArray.forEach(movie => {
-                // Template HTML untuk setiap film
-                htmlContent += `
-                    <div class="movie-card">
-                        <a href="${movie.trailer}" target="_blank" class="poster-link">
-                            <img src="${movie.poster}" class="movie-poster">
-                        </a>
-                        <div class="movie-info">
-                            <h3>${movie.title}</h3>
-                            <div class="rating"><i class="fas fa-star"></i> ${movie.rating}</div>
-                            <p>Status: Watched</p>
-                        </div>
-                    </div>
-                `;
-            });
-            // Masukkan hasil cetakan ke dalam wadah HTML (div id=...)
-            document.getElementById(targetId).innerHTML = htmlContent;
+        /**
+         * Helper untuk mengubah rating string ("8.5/10") menjadi float (8.5).
+         * @param {string} ratingStr 
+         * @returns {number}
+         */
+        function parseRating(ratingStr) {
+            const match = ratingStr.match(/(\d+\.?\d*)/); // Cari angka floating point
+            return match ? parseFloat(match[0]) : 0; // Jika tidak ketemu, anggap 0
         }
 
-        // Panggil fungsi render untuk semua list saat halaman dimuat
-        function initializeWatchedSections() {
+        /**
+         * Fungsi inti untuk memfilter, mengurutkan, dan mencetak list.
+         * Dipanggil setiap ada perubahan di Search atau Sort.
+         */
+        function filterAndSort() {
+            // 1. Ambil nilai dari input pengguna
+            const searchText = document.getElementById('search-input').value.toLowerCase();
+            const sortCriteria = document.getElementById('sort-select').value;
+            
+            // 2. Loop melalui setiap kategori Watched dan terapkan Filter/Sort
+            const categories = [
+                { data: WATCHED_DRAKOR, id: 'drakor-list-area' },
+                { data: WATCHED_ANIME, id: 'anime-list-area' },
+                { data: WATCHED_MOVIES, id: 'movies-list-area' }
+            ];
+
+            categories.forEach(category => {
+                let filteredData = category.data;
+
+                // A. FILTERING (Mencari berdasarkan teks)
+                if (searchText) {
+                    filteredData = category.data.filter(movie =>
+                        movie.title.toLowerCase().includes(searchText)
+                    );
+                }
+
+                // B. SORTING (Mengurutkan berdasarkan kriteria)
+                filteredData.sort((a, b) => {
+                    if (sortCriteria === 'title-asc') {
+                        // Urutkan Judul A-Z
+                        return a.title.localeCompare(b.title);
+                    } else if (sortCriteria === 'title-desc') {
+                        // Urutkan Judul Z-A
+                        return b.title.localeCompare(a.title);
+                    } else if (sortCriteria === 'rating-desc') {
+                        // Urutkan Rating Tertinggi ke Terendah
+                        return parseRating(b.rating) - parseRating(a.rating);
+                    } else if (sortCriteria === 'rating-asc') {
+                        // Urutkan Rating Terendah ke Tertinggi
+                        return parseRating(a.rating) - parseRating(b.rating);
+                    }
+                    return 0; // Default: No change
+                });
+
+                // C. RENDERING (Cetak hasil filter/sort ke HTML)
+                renderList(filteredData, category.id);
+            });
+        }
+        
+        // Fungsi ini masih sama (untuk mencetak list ke HTML), tapi sekarang dipanggil oleh filterAndSort()
+        function renderList(dataArray, targetId) {
+            const targetElement = document.getElementById(targetId);
+            let htmlContent = '';
+            
+            if (dataArray.length === 0) {
+                 htmlContent = `<p style="text-align: center; color: #ff5555; margin-top: 20px; pointer-events: none;">Yah, tidak ada hasil di kategori ini yang cocok dengan pencarianmu.</p>`;
+            } else {
+                // Loop data satu per satu
+                dataArray.forEach(movie => {
+                    htmlContent += `
+                        <div class="movie-card">
+                            <a href="${movie.trailer}" target="_blank" class="poster-link">
+                                <img src="${movie.poster}" class="movie-poster">
+                            </a>
+                            <div class="movie-info">
+                                <h3>${movie.title}</h3>
+                                <div class="rating"><i class="fas fa-star"></i> ${movie.rating}</div>
+                                <p>Status: Watched</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            targetElement.innerHTML = htmlContent;
+        }
+
+        // Fungsi inisialisasi awal (Dipanggil saat halaman pertama dimuat)
+        function initializeSections() {
+            // Inisialisasi list yang tidak perlu Search/Sort
             renderList(MASTERPIECE_LIST, 'masterpiece-list-area');
-            renderList(WATCHED_DRAKOR, 'drakor-list-area');
-            renderList(WATCHED_ANIME, 'anime-list-area');
-            renderList(WATCHED_MOVIES, 'movies-list-area');
             renderList(PLAN_TO_WATCH_LIST, 'plan-list-area');
-            // PENTING: Tambahkan renderList() di sini jika lo buat array data baru
+
+            // Inisialisasi Watched list dengan default sort/filter (A-Z)
+            filterAndSort();
+
+            // Pasang Event Listener ke Search Bar
+            document.getElementById('search-input').addEventListener('keyup', filterAndSort);
         }
 
         /* ------------------------------------------------------------------
@@ -369,18 +522,10 @@
 
         // Fungsi ini dipanggil saat lo klik salah satu PINTU (Masterpiece/Watched/Plan)
         function bukaPintu(idRuangan) {
-            // FIX BUG HISTORY MOBILE: Tambah langkah baru di history browser
             history.pushState({ sectionId: idRuangan }, "", `#${idRuangan}`);
             tampilkanRuangan(idRuangan);
         }
 
-        // Fungsi ini dipanggil saat lo klik tombol "Kembali ke Kategori"
-        function tutupPintu() {
-            // FIX BUG HISTORY MOBILE: Panggil history.back() agar gestur HP berfungsi
-            history.back();
-        }
-
-        // Fungsi internal untuk menampilkan ruangan yang diminta
         function tampilkanRuangan(idRuangan) {
             // Sembunyikan semua section (PENTING: Tambahkan ID section baru di sini)
             document.getElementById('pintu-utama').style.display = 'none';
@@ -388,7 +533,6 @@
             document.getElementById('section-watched').style.display = 'none';
             document.getElementById('section-plan').style.display = 'none';
 
-            // Tampilkan section yang diinginkan
             const sectionToShow = document.getElementById(idRuangan);
             if (sectionToShow) {
                 sectionToShow.style.display = 'block';
@@ -399,7 +543,7 @@
             }
         }
 
-        // FUNGSI UTAMA FIX BUG HISTORY MOBILE (Dipicu saat lo swipe back/tekan tombol back HP)
+        // FUNGSI UTAMA FIX BUG HISTORY MOBILE
         window.onpopstate = function(event) {
             if (event.state && event.state.sectionId) {
                 tampilkanRuangan(event.state.sectionId);
@@ -414,7 +558,7 @@
 
         // Panggil inisialisasi list dan history saat halaman selesai dimuat
         document.addEventListener('DOMContentLoaded', (event) => {
-            initializeWatchedSections(); // Cetak semua list dari JSON
+            initializeSections(); // Cetak semua list DENGAN LOGIKA BARU
             
             // Logika History Fix saat pertama kali di-load
             const hash = window.location.hash.substring(1); 

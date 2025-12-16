@@ -6,9 +6,12 @@
     <title>Airlangga | Watchlist 🍿</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        /* =================================================================
+           1. STYLING DASAR DAN ANIMASI
+           ================================================================= */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-        /* Animasi Masuk Awal (Sama kaya Profile) */
+        /* Animasi Masuk Awal Halaman */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -33,10 +36,10 @@
             max-width: 500px; 
             width: 100%; 
             text-align: center;
-            animation: fadeInUp 1s ease-out; /* Jalankan animasi saat load */
+            animation: fadeInUp 1s ease-out; /* Animasi saat halaman pertama kali dibuka */
         }
         
-        /* Teks Untouchable */
+        /* Teks Untouchable (Tidak bisa di-select/klik selain link) */
         h1, h2, h3, p, span, .rating { 
             user-select: none; 
             pointer-events: none; 
@@ -57,13 +60,13 @@
             text-align: left;
         }
 
-        /* Poster Clickable */
+        /* Poster Clickable untuk Trailer */
         .poster-link {
             display: block;
             line-height: 0;
             transition: transform 0.2s;
             -webkit-tap-highlight-color: transparent;
-            pointer-events: auto;
+            pointer-events: auto; /* Memastikan hanya poster yang bisa diklik */
         }
         .poster-link:active { transform: scale(0.92); }
 
@@ -79,6 +82,7 @@
         .movie-info p { margin: 5px 0 0; font-size: 12px; color: #aaa; }
         .rating { color: #ffca28; font-size: 12px; }
 
+        /* Tombol Kembali (Back Button) */
         .back-btn {
             text-decoration: none;
             color: white;
@@ -95,7 +99,7 @@
             pointer-events: auto;
         }
 
-        /* Gaya Pintu Utama (Menu Dashboard) */
+        /* Gaya Pintu Utama (Dashboard Kategori) */
         .dash-container {
             display: flex;
             flex-direction: column;
@@ -112,7 +116,7 @@
             align-items: center;
             justify-content: center;
             border: 1px solid rgba(255,255,255,0.2);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi Pop-up */
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             position: relative;
             overflow: hidden;
@@ -120,7 +124,7 @@
             pointer-events: auto;
         }
 
-        /* Hover & Active Pop-Up Effect (Sama kaya Linkhub) */
+        /* Efek Hover Pop-Up */
         @media (hover: hover) {
             .dash-card:hover { 
                 transform: scale(1.03); 
@@ -185,7 +189,7 @@
             <h1>My Archive 🍿</h1>
             
             <div class="dash-container">
-                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://images.justwatch.com/backdrop/338408445/s1440/guide.png');">
+                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://images4.alphacoders.com/687/thumb-1920-687986.jpg');">
                     <div class="overlay"></div>
                     <span>MASTERPIECE (10/10) 🏆</span>
                 </div>
@@ -199,18 +203,19 @@
                     <div class="overlay"></div>
                     <span>PLAN TO WATCH ⏳</span>
                 </div>
-            </div>
+
+                </div>
         </div>
 
         <div id="section-masterpiece" style="display: none;" class="fade-in">
-            <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kategori</button>
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Masterpiece 🏆</h1>
             <div class="movie-card">
-                <a href="https://youtu.be/AzCAwdp1uIQ" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/331740548/s718/k-pop-demon-hunters.jpg" class="movie-poster">
+                <a href="https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" target="_blank" class="poster-link">
+                    <img src="https://images.justwatch.com/poster/201594223/s718/your-name.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
-                    <h3>KPop Demon Hunters</h3>
+                    <h3>Your Name</h3>
                     <div class="rating"><i class="fas fa-star"></i> 10/10</div>
                     <p>Status: Masterpiece</p>
                 </div>
@@ -218,7 +223,7 @@
         </div>
 
         <div id="section-watched" style="display: none;" class="fade-in">
-            <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kategori</button>
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 15px;">Watched ✅</h1>
             
             <div class="internal-nav">
@@ -721,6 +726,7 @@
                     <h3>Revenge of Others</h3>
                     <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
                     <p>Status: Watched</p>
+                </p>
                 </div>
             </div>
 
@@ -780,68 +786,129 @@
             </div>
 
             <h2 id="list-anime-watched" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched</h2>
-            <p style="font-size: 11px; opacity: 0.5;">Belum ada isi... (akan diupdate secara bertahap)</p>
+             <div class="movie-card">
+                <a href="https://www.youtube.com/results?search_query=anime+ao+haru+ride+trailer" target="_blank" class="poster-link">
+                    <img src="https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg" class="movie-poster">
+                </a>
+                <div class="movie-info">
+                    <h3>Ao Haru Ride</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 7.7/10</div>
+                    <p>Status: Watched</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <a href="https://www.youtube.com/results?search_query=anime+blue+box+trailer" target="_blank" class="poster-link">
+                    <img src="https://images.justwatch.com/poster/320452799/s718/blue-box.jpg" class="movie-poster">
+                </a>
+                <div class="movie-info">
+                    <h3>Ao no Hako (Blue Box)</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 8.1/10</div>
+                    <p>Status: Watched</p>
+                </div>
+            </div>
 
             <h2 id="list-movies" style="color: #00f2fe; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
             <div class="movie-card">
-                <a href="https://youtu.be/x--N03NO130?si=WHphDErKeCI3FUn_" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/338421824/s718/frankenstein-0.jpg" class="movie-poster">
+                <a href="https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" target="_blank" class="poster-link">
+                    <img src="https://images.justwatch.com/poster/185896545/s718/spiderman.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
-                    <h3>Frankenstein (2025)</h3>
-                    <div class="rating">Upcoming</div>
+                    <h3>Spiderman (2002)</h3>
+                    <div class="rating"> 7.4/10</div>
+                    <p>Status: Watched</p>
                 </div>
             </div>
         </div>
 
         <div id="section-plan" style="display: none;" class="fade-in">
-            <button class="back-btn" onclick="tutupPintu()"><i class="fas fa-chevron-left"></i> Kategori</button>
+            <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
+            
             <div class="movie-card">
-                <a href="https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" target="_blank" class="poster-link">
-                    <img src="https://images.justwatch.com/poster/323020483/s332/season-2" class="movie-poster">
+                <a href="https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" target="_blank" class="poster-link">
+                    <img src="https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg" class="movie-poster">
                 </a>
                 <div class="movie-info">
-                    <h3>Squid Game S2</h3>
-                    <div class="rating">Upcoming</div>
-                    <p>Status: Plan to Watch</p>
+                    <h3>Frankenstein (2025)</h3>
+                    <div class="rating">Upcoming (Netflix)</div>
+                    <p>Status: Plan to Watch</p></div>
                 </div>
             </div>
         </div>
 
-    </div>
-
     <script>
+        // FUNGSI UTAMA: MENYEMBUNYIKAN/MENAMPILKAN RUANGAN
+
+        // Fungsi ini dipanggil saat lo klik salah satu PINTU (Masterpiece/Watched/Plan)
         function bukaPintu(idRuangan) {
-            history.pushState({ sectionId: idRuangan }, "");
+            // FIX BUG HISTORY MOBILE: Kita tambahin langkah baru di history browser.
+            // Ini membuat browser menganggap kita pindah halaman, sehingga tombol back HP bisa berfungsi 
+            // untuk kembali ke tampilan sebelumnya (pintu-utama).
+            history.pushState({ sectionId: idRuangan }, "", `#${idRuangan}`);
+            
             tampilkanRuangan(idRuangan);
         }
 
+        // Fungsi ini dipanggil saat lo klik tombol "Kembali ke Kategori" di dalam ruangan.
+        function tutupPintu() {
+            // FIX BUG HISTORY MOBILE: Daripada hanya mengubah tampilan, kita panggil history.back().
+            // Ini memicu onpopstate, yang kemudian akan menjalankan tampilkanRuangan('pintu-utama').
+            // Ini memastikan urutan history browser benar.
+            history.back();
+        }
+
+        // Fungsi internal untuk menampilkan ruangan yang diminta
         function tampilkanRuangan(idRuangan) {
+            // Sembunyikan semua section
             document.getElementById('pintu-utama').style.display = 'none';
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
             document.getElementById('section-plan').style.display = 'none';
 
-            document.getElementById(idRuangan).style.display = 'block';
-            window.scrollTo(0, 0);
+            // Tampilkan section yang diinginkan
+            const sectionToShow = document.getElementById(idRuangan);
+            if (sectionToShow) {
+                sectionToShow.style.display = 'block';
+                window.scrollTo(0, 0); // Scroll ke atas biar rapi
+            } else if (idRuangan === 'pintu-utama') {
+                // Kasus spesial jika kita ingin menampilkan dashboard utama
+                document.getElementById('pintu-utama').style.display = 'block';
+                window.scrollTo(0, 0);
+            }
         }
 
-        function tutupPintu() {
-            document.getElementById('section-masterpiece').style.display = 'none';
-            document.getElementById('section-watched').style.display = 'none';
-            document.getElementById('section-plan').style.display = 'none';
-            document.getElementById('pintu-utama').style.display = 'block';
-            window.scrollTo(0, 0);
-        }
-
+        // FUNGSI UTAMA FIX BUG HISTORY MOBILE (Dipicu saat lo swipe back/tekan tombol back HP)
         window.onpopstate = function(event) {
+            // Cek apakah ada informasi section di langkah history saat ini
             if (event.state && event.state.sectionId) {
+                // Jika ada, tampilkan section itu (misal dari Plan ke Watched - jika ada multi-step)
                 tampilkanRuangan(event.state.sectionId);
             } else {
-                tutupPintu();
+                // Jika tidak ada state (artinya browser ingin kembali ke awal URL file ini),
+                // kita tampilkan kembali dashboard utama.
+                document.getElementById('pintu-utama').style.display = 'block';
+                document.getElementById('section-masterpiece').style.display = 'none';
+                document.getElementById('section-watched').style.display = 'none';
+                document.getElementById('section-plan').style.display = 'none';
+                window.scrollTo(0, 0);
             }
         };
+
+        // Memastikan tampilan awal benar saat pertama kali di-load
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const hash = window.location.hash.substring(1); // Ambil hash tanpa '#'
+            if (hash && hash !== 'pintu-utama') {
+                // Jika ada hash saat load (misal dari refresh di sub-section), langsung tampilkan section itu
+                tampilkanRuangan(hash);
+            } else {
+                // Jika tidak ada hash (pertama kali masuk dari index.html), pastikan dashboard utama tampil.
+                document.getElementById('pintu-utama').style.display = 'block';
+                // Kita push state 'pintu-utama' di awal agar ada langkah di history sebelum exit.
+                // Ini adalah FIX BUG agar gestur back dari dashboard utama tidak langsung ke index.html
+                history.replaceState({ sectionId: 'pintu-utama' }, "", window.location.pathname);
+            }
+        });
     </script>
 
 </body>

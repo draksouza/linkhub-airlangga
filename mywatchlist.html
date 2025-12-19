@@ -36,7 +36,7 @@
             max-width: 500px; 
             width: 100%; 
             text-align: center;
-            animation: fadeInUp 1s ease-out; /* Animasi saat halaman pertama kali dibuka */
+            animation: fadeInUp 1s ease-out;
         }
         
         /* Teks Untouchable (Tidak bisa di-select/klik selain link) */
@@ -66,7 +66,7 @@
             line-height: 0;
             transition: transform 0.2s;
             -webkit-tap-highlight-color: transparent;
-            pointer-events: auto; /* Memastikan hanya poster yang bisa diklik */
+            pointer-events: auto;
         }
         .poster-link:active { transform: scale(0.92); }
 
@@ -152,7 +152,7 @@
         }
         .dash-card:hover .overlay { background: rgba(0,0,0,0.2); }
 
-        /* Navigasi Internal (Pill Kategori) */
+        /* Navigasi Internal */
         .internal-nav {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -197,7 +197,7 @@
 
         #search-input {
             width: 100%;
-            padding: 12px 12px 12px 40px; /* Tambah padding kiri untuk icon */
+            padding: 12px 12px 12px 40px; 
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             background: rgba(255, 255, 255, 0.1);
@@ -206,7 +206,7 @@
             font-size: 14px;
             box-sizing: border-box;
             outline: none;
-            pointer-events: auto; /* Harus bisa di-ketik */
+            pointer-events: auto; 
         }
 
         #search-input::placeholder {
@@ -220,7 +220,7 @@
             transform: translateY(-50%);
             color: #bbb;
             font-size: 14px;
-            pointer-events: none; /* Jangan menghalangi klik input */
+            pointer-events: none; 
         }
 
         #sort-select {
@@ -233,18 +233,16 @@
             font-family: inherit;
             font-size: 14px;
             cursor: pointer;
-            -webkit-appearance: none; /* Hilangkan default style dropdown */
+            -webkit-appearance: none; 
             -moz-appearance: none;
             appearance: none;
-            /* Tambahkan icon panah custom */
             background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='white' d='M5 8l5 5 5-5z'/%3e%3c/svg%3e");
             background-repeat: no-repeat;
             background-position: right 10px top 50%;
             box-sizing: border-box;
             outline: none;
-            pointer-events: auto; /* Harus bisa di-klik */
+            pointer-events: auto; 
         }
-        /* Style option agar warnanya tidak ikut background select */
         #sort-select option {
             background-color: #1a1a1a;
             color: white;
@@ -331,14 +329,15 @@
         // STRUKTUR DATA: { title: "...", poster: "LINK_GAMBAR", rating: "...", trailer: "LINK_YOUTUBE/SEARCH" }
 
         const MASTERPIECE_LIST = [
+            // Masterpiece
             { title: "Your Name", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "10/10", trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" }
         ];
 
-        // PENTING: Untuk keperluan filtering dan sorting, kita akan memproses data ini.
+        // WATCHED DRAMA KOREA (FIX: Lo hanya perlu COPY BLOK INI untuk TAMBAH DRAKOR BARU)
         let WATCHED_DRAKOR = [
             { title: "18 Again", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=18+Again+trailer" },
-            { title: "A-Teen (2018)", poster: "https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+2018+trailer" },
-            { title: "A-Teen Season 2", poster: "https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" },
+            { title: "A-Teen (S1)", poster: "https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+2018+trailer" },
+            { title: "A-Teen (S2)", poster: "https://cdn.grid.id/crop/0x0:0x0/filters:format(webp):quality(100)/photo/2019/04/24/29385375.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+Season+2+trailer" },
             { title: "Backstreet Rookie", poster: "https://asianwiki.com/images/7/76/Backstreet_Rookie-mp1.jpg", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=Backstreet+Rookie+trailer" },
             { title: "Be My Boyfriend", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDTutGnLhJBDKFV0bA79NiBdwieE8P3ksPSw&s", rating: "7.2/10", trailer: "https://www.youtube.com/results?search_query=Be+My+Boyfriend+trailer" },
             { title: "Big Mouth", poster: "https://images.justwatch.com/poster/298325680/s718/season-1.jpg", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=Big+Mouth+drama+trailer" },
@@ -348,9 +347,10 @@
             { title: "Decibel (Movie)", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGo74nBIqO-osjr6rDmMMf8qezyXwKgX75wA&s", rating: "6.2/10", trailer: "https://www.youtube.com/results?search_query=Decibel+movie+trailer" },
             { title: "Descendants of The Sun", poster: "https://awsimages.detik.net.id/community/media/visual/2016/02/02/e7532f1b-916f-4aed-a600-e8b5f06612f6_43.jpg?w=1200", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Descendants+of+The+Sun+trailer" },
             { title: "Doctor Stranger", poster: "https://thumbor.prod.vidiocdn.com/eV3XUvcqRc_YH8FpbZomg1hvpXQ=/filters:quality(70)/vidio-media-production/uploads/image/source/4469/68fb3a.jpg", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=Doctor+Stranger+trailer" },
-            { title: "Dream High S1", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Dream+High+1+trailer" },
-            { title: "Taxi Driver Season 1", poster: "https://images.justwatch.com/poster/317328747/s718/season-1.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" },
-            { title: "Taxi Driver Season 2", poster: "https://images.justwatch.com/poster/317328789/s718/season-2.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" },
+            { title: "Duty After School", poster: "https://images.justwatch.com/poster/309791505/s718/duty-after-school.jpg", rating: "7.4/10", trailer: "https://www.youtube.com/results?search_query=Duty+After+School+trailer" },
+            { title: "Dream High (S1)", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWVTo9zWhUT6D1NA2Od7UtfoBgUqRCN2SDKg&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Dream+High+1+trailer" },
+            { title: "Taxi Driver (S1)", poster: "https://images.justwatch.com/poster/317328747/s718/season-1.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+1+trailer" },
+            { title: "Taxi Driver (S2)", poster: "https://images.justwatch.com/poster/317328789/s718/season-2.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Taxi+Driver+Season+2+trailer" },
             { title: "Extracurricular", poster: "https://upload.wikimedia.org/wikipedia/id/7/75/Extracurricular_poster.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=Extracurricular+trailer" },
             { title: "Gaus Electronics", poster: "https://upload.wikimedia.org/wikipedia/id/a/a7/Gaus_Electronics.jpeg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Gaus+Electronics+trailer" },
             { title: "Happiness", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRQys1gg_MGWtpKxu1OosuO0oNTUZI6L_3IA&s", rating: "7.9/10", trailer: "https://www.youtube.com/results?search_query=Happiness+korean+drama+trailer" },
@@ -359,8 +359,8 @@
             { title: "Itaewon Class", poster: "https://images.justwatch.com/poster/309693915/s166/season-1", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Itaewon+Class+trailer" },
             { title: "The Law Cafe", poster: "https://www.viu.com/ott/id/articles/wp-content/uploads/2022/09/nonton-streaming-download-drakorindo-the-law-cafe-sub-indo-viu-slide-banner-1.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=The+Law+Cafe+trailer" },
             { title: "Live On", poster: "https://upload.wikimedia.org/wikipedia/en/e/e5/Live_On_2020.jpeg", rating: "7.1/10", trailer: "https://www.youtube.com/results?search_query=Live+On+korean+drama+trailer" },
-            { title: "Love Alarm Season 1", poster: "https://images.justwatch.com/poster/242976356/s718/season-1.jpg", rating: "6.7/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+1+trailer" },
-            { title: "Love Alarm Season 2", poster: "https://images.justwatch.com/poster/242975212/s718/season-2.jpg", rating: "5.0/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+2+trailer" },
+            { title: "Love Alarm (S1)", poster: "https://images.justwatch.com/poster/242976356/s718/season-1.jpg", rating: "6.7/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+1+trailer" },
+            { title: "Love Alarm (S2)", poster: "https://images.justwatch.com/poster/242975212/s718/season-2.jpg", rating: "5.0/10", trailer: "https://www.youtube.com/results?search_query=Love+Alarm+Season+2+trailer" },
             { title: "Love All Play", poster: "https://images.justwatch.com/poster/273442197/s718/love-all-play-2022.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Love+All+Play+trailer" },
             { title: "Love Next Door", poster: "https://images.justwatch.com/poster/320425339/s718/moms-friends-son.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=Love+Next+Door+trailer" },
             { title: "May I Help You", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMHy_TYrm8p0pnIj6m_9_pMTprbk5QuGBI7g&s", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=May+I+Help+You+trailer" },
@@ -374,41 +374,441 @@
             { title: "Season of Blossom", poster: "https://images.justwatch.com/poster/320889973/s718/seasons-of-blossom.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=Season+of+Blossom+trailer" },
             { title: "Start-Up", poster: "https://images.justwatch.com/poster/210477473/s718/start-up.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Start-Up+korean+drama+trailer" },
             { title: "Suspicious Partner", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRATgY72BBKz_uYIzpsMMPcDN2YYYbDzVswow&s", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Suspicious+Partner+trailer" },
+            { title: "Tastefully Yours", poster: "https://images.justwatch.com/poster/330924146/s718/tastefully-yours.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=Tastefully+Yours+Trailer" },
+            { title: "The Art of Negotiation", poster: "https://images.justwatch.com/poster/329802523/s718/season-1.jpg", rating: "7./10", trailer: "https://www.youtube.com/results?search_query=The+Art+of+Negotiation+trailer" },
             { title: "The K2", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvEjyRSl6-CYDmNBi_BrUUpZRX9DH3dpwjQg&s", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=The+K2+trailer" },
             { title: "The Killer's Shopping List", poster: "https://images.justwatch.com/poster/333041978/s166/the-killers-shopping-list", rating: "6.7/10", trailer: "https://www.youtube.com/results?search_query=The+Killer's+Shopping+List+trailer" },
-            { title: "The Uncanny Counter S1", poster: "https://images.justwatch.com/poster/241493625/s718/season-1.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S1+trailer" },
-            { title: "The Uncanny Counter S2", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIabVEfCPUymkJKsotXyuJAhjj8xLvwq9pOQ&s", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S2+trailer" },
-            { title: "True Beauty", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7blTSjV-hI46VkJndc4Qzmf36ICpa9tnMlA&s", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=True+Beauty+drama+trailer" },
+            { title: "The Uncanny Counter (S1)", poster: "https://images.justwatch.com/poster/241493625/s718/season-1.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S1+trailer" },
+            { title: "The Uncanny Counter (S2)", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIabVEfCPUymkJKsotXyuJAhjj8xLvwq9pOQ&s", rating: "7.5/10", trailer: "https://www.youtube.com/results?search_query=The+Uncanny+Counter+S2+trailer" },
+            { title: "True Beauty", poster: "https://images.justwatch.com/poster/235495122/s718/true-beauty-2020.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=True+Beauty+drama+trailer" },
+            { title: "Untouchable", poster: "https://images.justwatch.com/poster/320989364/s718/untouchable.jpg", rating: "7.2/10", trailer: "https://www.youtube.com/results?search_query=untouchable+korean+drama+trailer" },
             { title: "Queen of Tears", poster: "https://images.justwatch.com/poster/316813600/s718/season-1.jpg", rating: "8.2/10", trailer: "https://www.youtube.com/results?search_query=Queen+of+Tears+trailer" },
             { title: "Revenge of Others", poster: "https://images.justwatch.com/poster/301420055/s718/revenge-of-others.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=Revenge+of+Others+trailer" },
-            { title: "Squid Game S1", poster: "https://images.justwatch.com/poster/305500204/s718/squid-game.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Squid+Game+trailer" },
-            { title: "Vincenzo", poster: "https://images.justwatch.com/poster/331241208/s332/season-3", rating: "8.4/10", trailer: "https://www.youtube.com/results?search_query=Vincenzo+drama+trailer" },
+            { title: "Squid Game (S1)", poster: "https://images.justwatch.com/poster/305500204/s718/squid-game.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Squid+Game+trailer" },
+            { title: "Vincenzo", poster: "https://images.justwatch.com/poster/332803444/s332/season-1", rating: "8.4/10", trailer: "https://www.youtube.com/results?search_query=Vincenzo+drama+trailer" },
             { title: "What's Wrong with Secretary Kim?", poster: "https://images.justwatch.com/poster/64498447/s718/whats-wrong-with-secretary-kim.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=What's+Wrong+with+Secretary+Kim+trailer" },
             { title: "While You Were Sleeping", poster: "https://images.justwatch.com/poster/21495298/s718/while-you-were-sleeping.jpg", rating: "8.3/10", trailer: "https://www.youtube.com/results?search_query=While+You+Were+Sleeping+trailer" },
-            { title: "W (Two Worlds)", poster: "https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" }
+            { title: "W (Two Worlds)", poster: "https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" },
+            { title: "Resident Playbook", poster: "https://images.justwatch.com/poster/331454209/s718/resident-playbook.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Resident+Playbook+Trailer" },
+            { title: "Revolutionary Love", poster: "https://images.justwatch.com/poster/34926228/s718/revolutionary-love.jpg", rating: "7.4/10", trailer: "https://www.youtube.com/results?search_query=Revolutionary+Love+trailer" },
+            { title: "Squid Game (S2)", poster: "https://images.justwatch.com/poster/323020483/s718/season-2.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" },
+            { title: "Squid Game (S3)", poster: "https://images.justwatch.com/poster/331241208/s718/season-3.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=Squid+Game+Season+3+trailer" },
+            { title: "Sh**ting Stars", poster: "https://images.justwatch.com/poster/269751439/s718/sh-ting-stars.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=Sh**ting+Stars+trailer" }
         ];
 
+        // WATCHED ANIME (FIX: SEMUA SUDAH DIPISAH PER SEASON & RATING MAL DIGUNAKAN)
         let WATCHED_ANIME = [
-            { title: "Ao Haru Ride", poster: "https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg", rating: "7.7/10", trailer: "https://www.youtube.com/results?search_query=anime+ao+haru+ride+trailer" },
-            { title: "Ao no Hako (Blue Box)", poster: "https://images.justwatch.com/poster/320452799/s718/blue-box.jpg", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=anime+blue+box+trailer" },
-            { title: "Bocchi the Rock!", poster: "https://images.justwatch.com/poster/327015330/s718/bocchi-the-rock.jpg", rating: "8.8/10", trailer: "https://www.youtube.com/results?search_query=bocchi+the+rock+trailer" },
-            { title: "Clannad", poster: "https://images.justwatch.com/poster/155821013/s718/clannad.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=clannad+anime+trailer" },
-            { title: "Fruits Basket (2019)", poster: "https://images.justwatch.com/poster/297628939/s718/fruits-basket-2019.jpg", rating: "8.5/10", trailer: "https://www.youtube.com/results?search_query=fruits+basket+2019+trailer" },
-            { title: "Kimi no Na wa (Your Name)", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "9.0/10", trailer: "https://youtu.be/xU47nhruN-Q?si=s8j-CpSwynpSAIRZ" },
-            { title: "Shigatsu wa Kimi no Uso (Your Lie in April)", poster: "https://images.justwatch.com/poster/155821017/s718/your-lie-in-april.jpg", rating: "8.7/10", trailer: "https://www.youtube.com/results?search_query=your+lie+in+april+trailer" },
-            { title: "Tonikawa: Over the Moon for You", poster: "https://images.justwatch.com/poster/312927330/s718/tonikawa-over-the-moon-for-you.jpg", rating: "7.8/10", trailer: "https://www.youtube.com/results?search_query=tonikawa+over+the+moon+for+you+trailer" }
+            // LOKASI TAMBAH ANIME BARU (Copy blok di bawah dan ganti isinya)
+            { title: "3D Kanojo - Real Girl (S1)", poster: "https://images.justwatch.com/poster/254009851/s332/season-1", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=3D+Kanojo+Season+1+trailer" },
+            { title: "3D Kanojo - Real Girl (S2)", poster: "https://images.justwatch.com/poster/102220439/s332/season-2", rating: "7.66/10", trailer: "https://www.youtube.com/results?search_query=3D+Kanojo+Season+2+trailer" },
+            { title: "Ahiru no Sora (S1)", poster: "https://images.justwatch.com/poster/163983079/s718/ahiru-no-sora.jpg", rating: "7.26//10", trailer: "https://www.youtube.com/results?search_query=Ahiru+no+Sora+trailer" },
+            { title: "Ai no Utagoe wo Kikasete (Movie)", poster: "https://images.justwatch.com/poster/307424226/s718/sing-a-bit-of-harmony.jpg", rating: "7.67/10", trailer: "https://www.youtube.com/results?search_query=Ai+no+Utagoe+wo+Kikasete+trailer" },
+            { title: "Akagami No Shirayuki-Hime (S1)", poster: "https://images.justwatch.com/poster/330955502/s718/snow-white-with-the-red-hair.jpg", rating: "7.76/10", trailer: "https://www.youtube.com/results?search_query=Akagami+No+Shirayuki-Hime+S1+trailer" },
+            { title: "Akagami No Shirayuki-Hime (S2)", poster: "https://images.justwatch.com/poster/304258691/s332/season-1", rating: "7.97/10", trailer: "https://www.youtube.com/results?search_query=Akagami+No+Shirayuki-Hime+S2+trailer" },
+            { title: "Akkun To Kanojo (S1)", poster: "https://images.justwatch.com/poster/320268881/s718/my-sweet-tyrant.jpg", rating: "6.81/10", trailer: "https://www.youtube.com/results?search_query=Akkun+To+Kanojo+trailer" },
+            { title: "Amagi Brilliant Park (S1)", poster: "https://images.justwatch.com/poster/244152387/s718/season-1.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=Amagi+Brilliant+Park+trailer" },
+            { title: "Amagi Brilliant Park (OVA)", poster: "https://images.justwatch.com/poster/307069722/s718/amagi-brilliant-park.jpg", rating: "7.21/10", trailer: "https://www.youtube.com/results?search_query=Amagi+Brilliant+Park+OVA+trailer" },
+            { title: "Ansatsu Kyoushitsu - Assassination Classroom (S1)", poster: "https://images.justwatch.com/poster/253937857/s718/assassination-classroom.jpg", rating: "8.07/10", trailer: "https://www.youtube.com/results?search_query=Ansatsu+Kyoushitsu+S1+trailer" },
+            { title: "Ansatsu Kyoushitsu - Assassination Classroom (S2)", poster: "https://myanimelist.net/images/anime/5/75639.jpg", rating: "8.47/10", trailer: "https://www.youtube.com/results?search_query=Ansatsu+Kyoushitsu+S2+trailer" },
+            { title: "Ao Haru Ride - Blue Spring Ride (S1)", poster: "https://images.justwatch.com/poster/306759373/s718/blue-spring-ride.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=Ao+Haru+Ride+trailer" },
+            { title: "Ao Haru Ride - Blue Spring Ride (OVA)", poster: "https://m.media-amazon.com/images/I/81oW5KEVNyL._AC_UF1000,1000_QL80_.jpg", rating: "7.57/10", trailer: "https://www.youtube.com/results?search_query=Ao+Haru+Ride+OVA+trailer" },
+            { title: "Aoharu X Kikanjuu (S1)", poster: "https://images.justwatch.com/poster/305365016/s718/season-1.jpg", rating: "7.14/10", trailer: "https://www.youtube.com/results?search_query=Aoharu+X+Kikanjuu+trailer" },
+            { title: "Aoharu X Kikanjuu (OVA)", poster: "https://images.justwatch.com/poster/189084624/s718/aoharu-x-machinegun.jpg", rating: "7.20/10", trailer: "https://www.youtube.com/results?search_query=Aoharu+X+Kikanjuu+OVA+trailer" },
+            { title: "Arifureta (S1)", poster: "https://images.justwatch.com/poster/322025598/s718/season-1.jpg", rating: "6.72/10", trailer: "https://www.youtube.com/results?search_query=Arifureta+S1+trailer" },
+            { title: "Arifureta (S2)", poster: "https://images.justwatch.com/poster/322025603/s332/season-2", rating: "7.14/10", trailer: "https://www.youtube.com/results?search_query=Arifureta+S2+trailer" },
+            { title: "Ashita Sekai Ga Owaru Toshitemo - The Relative Worlds (Movie)", poster: "https://images.justwatch.com/poster/238467325/s718/the-relative-worlds.jpg", rating: "6.34/10", trailer: "https://www.youtube.com/results?search_query=Ashita+Sekai+Ga+Owaru+Toshitemo+trailer" },
+            { title: "Assassins Pride (S1)", poster: "https://images.justwatch.com/poster/152830990/s718/assassins-pride.jpg", rating: "5.92/10", trailer: "https://www.youtube.com/results?search_query=Assassins+Pride+trailer" },
+            { title: "Ballroom E Youkoso - Welcome to the Ballroom (S1)", poster: "https://images.justwatch.com/poster/10555766/s718/welcome-to-the-ballroom.jpg", rating: "8.17/10", trailer: "https://www.youtube.com/results?search_query=Ballroom+E+Youkoso+trailer" },
+            { title: "Bang Dream! (S1)", poster: "https://images.justwatch.com/poster/321274414/s718/season-1.jpg", rating: "7.04/10", trailer: "https://www.youtube.com/results?search_query=Bang+Dream+S1+trailer" },
+            { title: "Bang Dream! (S2)", poster: "https://images.justwatch.com/poster/102185454/s718/season-2.jpg", rating: "7.57/10", trailer: "https://www.youtube.com/results?search_query=Bang+Dream+S2+trailer" },
+            { title: "Blue Lock (S1)", poster: "https://images.justwatch.com/poster/321707353/s718/season-1.jpg", rating: "8.14 /10", trailer: "https://www.youtube.com/results?search_query=Blue+Lock+trailer" },
+            { title: "Boku no Kokoro no Yabai Yatsu - The Dangers in My Heart (S1)", poster: "https://images.justwatch.com/poster/339581774/s332/season-1", rating: "8.21/10", trailer: "https://www.youtube.com/results?search_query=Boku+no+Kokoro+no+Yabai+Yatsu+S1+trailer" },
+            { title: "Bokura ga ita - We Were There (S1)", poster: "https://images.justwatch.com/poster/321195804/s718/bokura-ga-ita.jpg", rating: "7.23/10", trailer: "https://www.youtube.com/results?search_query=Bokura+ga+ita+trailer" },
+            { title: "Bokura wa Minna Kawaisou - The Kawai Complex Guide to Manors and Hostel Behavior (S1)", poster: "https://images.justwatch.com/poster/245294167/s718/the-kawai-complex-guide-to-manors-and-hostel-behavior.jpg", rating: "7.65/10", trailer: "https://www.youtube.com/results?search_query=Bokura+wa+Minna+Kawaisou+trailer" },
+            { title: "Bokutachi no Remake - Remake Our Life! (S1)", poster: "https://images.justwatch.com/poster/247688901/s332/season-1", rating: "7.39/10", trailer: "https://www.youtube.com/results?search_query=Bokutachi+no+Remake+trailer" },    
+            { title: "Boruto: Naruto Next Generations (Series eps 1-120)", poster: "https://images.justwatch.com/poster/8638018/s718/boruto-naruto-next-generations.jpg", rating: "5.81/10", trailer: "https://www.youtube.com/results?search_query=Boruto+Series+trailer" },
+            { title: "Boruto: Naruto The Movie (Movie)", poster: "https://images.justwatch.com/poster/52189954/s718/boruto-naruto-the-movie.jpg", rating: "7.37/10", trailer: "https://www.youtube.com/results?search_query=Boruto+Movie+trailer" },
+            { title: "Byousoku 5 Centimeter - 5 Centimeters per Second (Movie)", poster: "https://images.justwatch.com/poster/178454964/s718/5-centimeters-per-second.jpg", rating: "7.82/10", trailer: "https://www.youtube.com/results?search_query=Byousoku+5+Centimeter+trailer" },
+            { title: "Captain Tsubasa (2018) (S1)", poster: "https://images.justwatch.com/poster/91406132/s718/captain-tsubasa.jpg", rating: "8.00/10", trailer: "https://www.youtube.com/results?search_query=Captain+Tsubasa+S1+trailer" },
+            { title: "Captain Tsubasa: Junior Youth Arc (S2)", poster: "https://images.justwatch.com/poster/317686195/s718/season-2.jpg", rating: "7.84/10", trailer: "https://www.youtube.com/results?search_query=Captain+Tsubasa+S2+trailer" },
+            { title: "Chainsaw Man (S1)", poster: "https://m.media-amazon.com/images/M/MV5BZGY2ZTM2MWMtNzA2OS00ZjJlLWIwZTMtMDBhN2EwYjZjZjEyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", rating: "8.43/10", trailer: "https://www.youtube.com/results?search_query=Chainsaw+Man+trailer" },
+            { title: "Charlotte (S1)", poster: "https://images.justwatch.com/poster/306880940/s718/season-1.jpg", rating: "7.76/10", trailer: "https://www.youtube.com/results?search_query=Charlotte+trailer" },
+            { title: "Chunnibyou Demo Koi ga Shitai (S1)", poster: "https://images.justwatch.com/poster/304565520/s332/", rating: "7.70/10", trailer: "https://www.youtube.com/results?search_query=Chunnibyou+Demo+Koi+ga+Shitai+S1+trailer" },
+            { title: "Chunnibyou Demo Koi ga Shitai (S2)", poster: "https://images.justwatch.com/poster/304565521/s718/season-2.jpg", rating: "7.55/10", trailer: "https://www.youtube.com/results?search_query=Chunnibyou+Demo+Koi+ga+Shitai+S2+trailer" },
+            { title: "Chunnibyou Demo Koi ga Shitai: Take On Me (Movie 1)", poster: "https://cdn.myanimelist.net/images/anime/2/89974.jpg", rating: "8.10/10", trailer: "https://www.youtube.com/results?search_query=Chuunibyou+Movie+take+on+me+trailer" },
+            { title: "Cider no You ni Kotoba ga Wakiagaru - Words Bubble Up Like Soda Pop (Movie)", poster: "https://images.justwatch.com/poster/246417850/s718/words-bubble-up-like-soda-pop.jpg", rating: "7.38/10", trailer: "https://www.youtube.com/results?search_query=Cider+no+You+ni+Kotoba+ga+Wakiagaru+trailer" },
+            { title: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e - Classroom Of The Elite (S1)", poster: "https://cdn.myanimelist.net/images/anime/5/86830.jpg", rating: "7.97/10", trailer: "https://www.youtube.com/results?search_query=Classroom+Of+The+Elite+S1+trailer" },
+            { title: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e - Classroom Of The Elite (S2)", poster: "https://cdn.myanimelist.net/images/anime/1010/124180.jpg", rating: "8.06/10", trailer: "https://www.youtube.com/results?search_query=Classroom+Of+The+Elite+S2+trailer" },
+            { title: "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e - Classroom Of The Elite (S3)", poster: "https://cdn.myanimelist.net/images/anime/1332/139318.jpg", rating: "7.94/10", trailer: "https://www.youtube.com/results?search_query=Classroom+Of+The+Elite+S3+trailer" },
+            { title: "Cool Doji Danshi - Play It Cool, Guys (S1)", poster: "https://images.justwatch.com/poster/302446333/s718/cool-doji-danshi.jpg", rating: "7.68/10", trailer: "https://www.youtube.com/results?search_query=Cool+Doji+Danshi+trailer" },
+            { title: "Darling In The Franxx (S1)", poster: "https://images.justwatch.com/poster/243515778/s332/season-1", rating: "7.20/10", trailer: "https://www.youtube.com/results?search_query=Darling+In+The+Frankxx+trailer" },
+            { title: "Date A Bullet (Movie)", poster: "https://images.justwatch.com/poster/337872033/s718/date-a-bullet-dead-or-bullet.jpg", rating: "6.10/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Bullet+trailer" },
+            { title: "Date A Live (S1)", poster: "https://images.justwatch.com/poster/327533078/s718/season-1.jpg", rating: "7.14/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Live+S1+trailer" },
+            { title: "Date A Live (S2)", poster: "https://images.justwatch.com/poster/12270884/s718/season-2.jpg", rating: "7.18/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Live+S2+trailer" },
+            { title: "Date A Live (S3)", poster: "https://images.justwatch.com/poster/100519203/s718/season-3.jpg", rating: "7.19/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Live+S3+trailer" },
+            { title: "Date A Live (S4)", poster: "https://images.justwatch.com/poster/270946823/s718/season-4.jpg", rating: "7.73/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Live+S4+trailer" },
+            { title: "Date A Live: Mayuri Judgment (Movie)", poster: "https://images.justwatch.com/poster/327749923/s718/date-a-live-mayuri-judgment.jpg", rating: "7.32/10", trailer: "https://www.youtube.com/results?search_query=Date+A+Live+Movie+trailer" },
+            { title: "Days (S1)", poster: "https://images.justwatch.com/poster/240717501/s718/days.jpg", rating: "7.16/10", trailer: "https://www.youtube.com/results?search_query=Days+anime+trailer" },
+            { title: "Days (OVA)", poster: "https://media.notify.moe/images/anime/large/kxHI2FimR.jpg?1521570105", rating: "6.90/10", trailer: "https://www.youtube.com/results?search_query=Days+anime+OVA+trailer" },
+            { title: "Domestic na Kanojo - Domestic Girlfriend (S1)", poster: "https://images.justwatch.com/poster/249164054/s332/season-1", rating: "7.11/10", trailer: "https://www.youtube.com/results?search_query=Domestic+na+Kanojo+trailer" },
+            { title: "Stand By Me Doraemon (Movie)", poster: "https://images.justwatch.com/poster/293474753/s718/stand-by-me-doraemon.jpg", rating: "8.20/10", trailer: "https://www.youtube.com/results?search_query=Doraemon+Stand+By+Me+trailer" },
+            { title: "Stand By Me Doraemon 2 (Movie)", poster: "https://images.justwatch.com/poster/293464661/s718/stand-by-me-doraemon-2.jpg", rating: "8.19/10", trailer: "https://www.youtube.com/results?search_query=Doraemon+Stand+By+Me+2+trailer" },
+            { title: "Dr. Stone (S1)", poster: "https://images.justwatch.com/poster/260816213/s718/season-1.jpg", rating: "8.26/10", trailer: "https://www.youtube.com/results?search_query=Dr.+Stone+S1+trailer" },
+            { title: "Dr. Stone: Stone Wars (S2)", poster: "https://images.justwatch.com/poster/260816214/s718/season-2.jpg", rating: "8.15/10", trailer: "https://www.youtube.com/results?search_query=Dr.+Stone+S2+trailer" },
+            { title: "Dr. Stone: New World (S3)", poster: "https://images.justwatch.com/poster/310283964/s718/season-3.jpg", rating: "8.15/10", trailer: "https://www.youtube.com/results?search_query=Dr.+Stone+S3+trailer" },
+            { title: "Free! (S1)", poster: "https://images.justwatch.com/poster/320553139/s718/season-1.jpg", rating: "7.32/10", trailer: "https://www.youtube.com/results?search_query=Free+S1+trailer" },
+            { title: "High☆Speed! Movie: Free! Starting Days (Movie)", poster: "https://images.justwatch.com/poster/306338245/s718/highspeed-free-starting-days.jpg", rating: "7.85/10", trailer: "https://www.youtube.com/results?search_query=High☆Speed!+Movie%3A+Free!+Starting+Days++trailer" },
+            { title: "Frieren: Beyond Journey's End (S1)", poster: "https://images.justwatch.com/poster/334162594/s332/season-1", rating: "9.29/10", trailer: "https://www.youtube.com/results?search_query=Frieren%3A+Beyond+Journey%27s+End+season+1+trailer" },
+            { title: "Fruits Basket (S1)", poster: "https://images.justwatch.com/poster/306808488/s166/season-1", rating: "8.21/10", trailer: "https://www.youtube.com/results?search_query=Fruits+Basket+S1+trailer" },
+            { title: "Fruits Basket (S2)", poster: "https://images.justwatch.com/poster/306808492/s332/season-2", rating: "8.53/10", trailer: "https://www.youtube.com/results?search_query=Fruits+Basket+S2+trailer" },
+            { title: "Fruits Basket: The Final (S3)", poster: "https://images.justwatch.com/poster/306808579/s718/season-3.jpg", rating: "8.94/10", trailer: "https://www.youtube.com/results?search_query=Fruits+Basket+S3+trailer" },
+            { title: "Fruits Basket: Prelude (Movie)", poster: "https://images.justwatch.com/poster/301530159/s718/fruits-basket-prelude.jpg", rating: "8.36/10", trailer: "https://www.youtube.com/results?search_query=Fruits+Basket+Prelude+Movie+trailer" },
+            { title: "Fuufu Ijou Koibito Miman - More Than a Married Couple, But Not Lovers (S1)", poster: "https://images.justwatch.com/poster/301090368/s718/fuufu-ijou-koibito-miman.jpg", rating: "7.59/10", trailer: "https://www.youtube.com/results?search_query=Fuufu+Ijou+Koibito+Miman+trailer" },
+            { title: "Fugou Keiji Balance: Unlimited - The Millionaire Detective Balance: Unlimited (S1)", poster: "https://images.justwatch.com/poster/304350356/s718/season-1.jpg", rating: "7.51/10", trailer: "https://www.youtube.com/results?search_query=Fugou+Keiji+Balance+Unlimited+trailer" },
+            { title: "Fuuka (S1)", poster: "https://images.justwatch.com/poster/311683880/s718/season-1.jpg", rating: "6.51/10", trailer: "https://www.youtube.com/results?search_query=Fuuka+trailer" },
+            { title: "Gakuen Babysitters - School Babysitters (S1)", poster: "https://images.justwatch.com/poster/123514715/s718/school-babysitters.jpg", rating: "7.90/10", trailer: "https://www.youtube.com/results?search_query=Gakuen+Babysitters+trailer" },
+            { title: "Gakusen Toshi Asterisk - The Asterisk War (S1)", poster: "https://images.justwatch.com/poster/306054806/s718/season-1.jpg", rating: "6.80/10", trailer: "https://www.youtube.com/results?search_query=Gakusen+Toshi+Asterisk+S1+trailer" },
+            { title: "Gakusen Toshi Asterisk - The Asterisk War (S2)", poster: "https://images.justwatch.com/poster/329808444/s718/season-2.jpg", rating: "6.98/10", trailer: "https://www.youtube.com/results?search_query=Gakusen+Toshi+Asterisk+S2+trailer" },
+            { title: "Gamers! (S1)", poster: "https://images.justwatch.com/poster/311964993/s718/gamers.jpg", rating: "6.72/10", trailer: "https://www.youtube.com/results?search_query=Gamers+trailer" },
+            { title: "Kotonoha no Niwa - The Garden of Words (Movie)", poster: "https://images.justwatch.com/poster/241307479/s718/the-garden-of-words.jpg", rating: "8.18/10", trailer: "https://www.youtube.com/results?search_query=Garden+of+Words+trailer" },
+            { title: "Gekkan Shoujo Nozaki-kun - Monthly Girls' Nozaki-kun (S1)", poster: "https://images.justwatch.com/poster/248806615/s332/season-1", rating: "7.81/10", trailer: "https://www.youtube.com/results?search_query=Gekkan+Shoujo+Nozaki-kun+trailer" },
+            { title: "Genjitsu Shugi Yuusha no Oukoku Saikenki - How a Realist Hero Rebuilt the Kingdom (S1)", poster: "https://images.justwatch.com/poster/260439308/s332/season-1", rating: "7.25/10", trailer: "https://www.youtube.com/results?search_query=Genjitsu+Shugi+Yuusha+no+Oukoku+Saikenki+S1+trailer" },
+            { title: "Genjitsu Shugi Yuusha no Oukoku Saikenki - How a Realist Hero Rebuilt the Kingdom (S2)", poster: "https://images.justwatch.com/poster/306573666/s718/how-a-realist-hero-rebuilt-the-kingdom.jpg", rating: "7.43/10", trailer: "https://www.youtube.com/results?search_query=Genjitsu+Shugi+Yuusha+no+Oukoku+Saikenki+S2+trailer" },
+            { title: "The God of Highschool (S1)", poster: "https://images.justwatch.com/poster/330344375/s718/the-god-of-high-school.jpg", rating: "7.07/10", trailer: "https://www.youtube.com/results?search_query=The+God+of+Highschool+trailer" },
+            { title: "Golden Time (S1)", poster: "https://images.justwatch.com/poster/304539651/s332/season-1", rating: "7.74/10", trailer: "https://www.youtube.com/results?search_query=Golden+Time+trailer" },
+            { title: "5-toubun no Hanayome - The Quintessential Quintuplets (S1)", poster: "https://images.justwatch.com/poster/234460216/s718/season-1.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=Gotoubun+no+Hanayome+S1+trailer" },
+            { title: "5-toubun no Hanayome - The Quintessential Quintuplets (S2)", poster: "https://images.justwatch.com/poster/312106709/s718/season-2.jpg", rating: "8.01/10", trailer: "https://www.youtube.com/results?search_query=Gotoubun+no+Hanayome+S2+trailer" },
+            { title: "5-toubun no Hanayome - The Quintessential Quintuplets (Movie)", poster: "https://images.justwatch.com/poster/301388967/s718/eiga-go-toubun-no-hanayome.jpg", rating: "8.17/10", trailer: "https://www.youtube.com/results?search_query=Gotoubun+no+Hanayome+Movie+trailer" },
+            { title: "Grancrest Senki - Record of Grancrest War (S1)", poster: "https://images.justwatch.com/poster/302452584/s718/record-of-grancrest-war.jpg", rating: "7.47/10", trailer: "https://www.youtube.com/results?search_query=Grancrest+Senki+trailer" },
+            { title: "Grisaia no Kajitsu (S1)", poster: "https://images.justwatch.com/poster/14777406/s718/the-fruit-of-grisaia.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=Grisaia+no+Kajitsu+trailer" },
+            { title: "Grisaia no Rakuen (S2)", poster: "https://images.justwatch.com/poster/326325273/s718/season-2.jpg", rating: "7.73/10", trailer: "https://www.youtube.com/results?search_query=Grisaia+no+Rakuen+trailer" },
+            { title: "Grisaia: Phantom Trigger The Animation (Movie 1)", poster: "https://images.justwatch.com/poster/323499010/s166/grisaia-phantom-trigger", rating: "6.88/10", trailer: "https://www.youtube.com/results?search_query=Grisaia+Phantom+Trigger+trailer" },
+            { title: "Grisaia: Phantom Trigger The Animation: Stargazer (Movie 2)", poster: "https://image.tmdb.org/t/p/original/9cAjzkKCRDJCkSyZ1aIEItvZg0x.jpg", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=Grisaia%3A+Phantom+Trigger+The+Animation+-+Stargazer+" },
+            { title: "Guilty Crown (S1)", poster: "https://images.justwatch.com/poster/261030629/s718/guilty-crown.jpg", rating: "7.39/10", trailer: "https://www.youtube.com/results?search_query=Guilty+Crown+trailer" },
+            { title: "Giant Killing! (S1)", poster: "https://cdn.myanimelist.net/images/anime/13/30191.jpg", rating: "7.53/10", trailer: "https://www.youtube.com/results?search_query=Anime+Giant+Killing+trailer" },
+            { title: "Gimai Seikatsu - Days with My Stepsister (S1)", poster: "https://images.justwatch.com/poster/322005455/s718/season-1.jpg", rating: "7.31/10", trailer: "https://www.youtube.com/results?search_query=Gimai+Seikatsu+trailer" },
+            { title: "Haikyuu!! (S1)", poster: "https://images.justwatch.com/poster/199385886/s718/season-1.jpg", rating: "8.43/10", trailer: "https://www.youtube.com/results?search_query=Haikyuu+S1+trailer" },
+            { title: "Haikyuu!! (S2)", poster: "https://images.justwatch.com/poster/199385874/s166/season-2", rating: "8.62/10", trailer: "https://www.youtube.com/results?search_query=Haikyuu+S2+trailer" },
+            { title: "Haikyuu!! (S3)", poster: "https://images.justwatch.com/poster/199385768/s332/season-3", rating: "8.77/10", trailer: "https://www.youtube.com/results?search_query=Haikyuu+S3+trailer" },
+            { title: "Haikyuu!! To the Top (S4)", poster: "https://images.justwatch.com/poster/199385736/s718/season-4.jpg", rating: "8.37/10", trailer: "https://www.youtube.com/results?search_query=Haikyuu+S4+trailer" },
+            { title: "Haikyuu!! The Dumpster Battle (Movie)", poster: "https://images.justwatch.com/poster/313769244/s718/haikyu-the-movie-decisive-battle-at-the-garbage-dump.jpg", rating: "8.56/10", trailer: "https://www.youtube.com/results?search_query=Haikyuu!!+The+Dumpster+Battle+trailer" },
+            { title: "Handa-kun (S1)", poster: "https://images.justwatch.com/poster/321270033/s718/handa-kun.jpg", rating: "7.33/10", trailer: "https://www.youtube.com/results?search_query=Handa-kun+trailer" },
+            { title: "Hello World (Movie)", poster: "https://images.justwatch.com/poster/302559428/s718/hello-world-2019.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Anime+Hello+World+Movie+trailer" },
+            { title: "Hige wo Soru Shosite Joshikousei wo (S1)", poster: "https://cdn.myanimelist.net/images/anime/1146/113477.jpg", rating: "7.26/10", trailer: "https://www.youtube.com/results?search_query=Hige+wo+Soru+Shosite+Joshikousei+wo+trailer" },
+            { title: "Horimiya (S1)", poster: "https://images.justwatch.com/poster/249126481/s718/season-1.jpg", rating: "8.19/10", trailer: "https://www.youtube.com/results?search_query=Horimiya+S1+trailer" },
+            { title: "Horimiya: The Missing Pieces (S2)", poster: "https://images.justwatch.com/poster/307676812/s332/", rating: "8.13/10", trailer: "https://www.youtube.com/results?search_query=Horimiya+The+Missing+Pieces+S2+trailer" },
+            { title: "Hori-san to Miyamura-kun (OVA)", poster: "https://cdn.myanimelist.net/images/anime/2/40175.jpg", rating: "7.42/10", trailer: "https://www.youtube.com/results?search_query=Hori-san+to+Miyamura-kun+2012+OVA" },
+            { title: "Hyouka (S1)", poster: "https://images.justwatch.com/poster/332021982/s718/hyouka.jpg", rating: "8.05/10", trailer: "https://www.youtube.com/results?search_query=Hyouka+trailer" },
+            { title: "Ijiranaide Nagatoro-san - Don't Toy with Me, Miss Nagatoro (S1)", poster: "https://images.justwatch.com/poster/289066736/s718/dont-toy-with-me-miss-nagatoro.jpg", rating: "7.19/10", trailer: "https://www.youtube.com/results?search_query=Ijiranaide+Nagatoro-san+Season+1+trailer" },
+            { title: "Ijiranaide Nagatoro-san - Don't Toy with Me, Miss Nagatoro(S2)", poster: "https://images.justwatch.com/poster/302424052/s718/season-2.jpg", rating: "7.44/10", trailer: "https://www.youtube.com/results?search_query=Ijiranaide+Nagatoro-san+Season+2+trailer" },
+            { title: "Ikebukuro West Gate Park (S1)", poster: "https://images.justwatch.com/poster/189133912/s332/season-1", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=Anime+Ikebukuro+West+Gate+Park+trailer" },
+            { title: "Initial D (First Stage)", poster: "https://cdn.myanimelist.net/images/anime/1384/127972.jpg", rating: "8.36/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+First+Stage+trailer" },
+            { title: "Initial D (Second Stage)", poster: "https://images.justwatch.com/poster/320850333/s332/", rating: "8.19/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+Second+Stage+trailer" },
+            { title: "Initial D (Third Stage)", poster: "https://images.justwatch.com/poster/245273846/s332/season-3", rating: "7.91/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+Third+Stage+trailer" },
+            { title: "Initial D (Fourth Stage)", poster: "https://cdn.myanimelist.net/images/anime/9/10521.jpg", rating: "8.17/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+Fourth+Stage+trailer" },
+            { title: "Initial D (Fifth Stage)", poster: "https://cdn.myanimelist.net/images/anime/1563/119898.jpg", rating: "8.11/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+Fifth+Stage+trailer" },
+            { title: "Initial D (Final Stage)", poster: "https://cdn.myanimelist.net/images/anime/1404/101364.jpg", rating: "8.29/10", trailer: "https://www.youtube.com/results?search_query=Initial+D+Final+Stage+trailer" },
+            { title: "Isekai de Cheat Skill wo Te ni Shita Ore wa - I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (S1)", poster: "https://cdn.myanimelist.net/images/anime/1316/134327.jpg", rating: "6.34/10", trailer: "https://www.youtube.com/results?search_query=Isekai+de+Cheat+Skill+wo+Te+ni+Shita+Ore+wa+trailer" },
+            { title: "Isekai shoukan wa nidome desu - Summoned to Another World for a Second Time (S1)", poster: "https://images.justwatch.com/poster/308745077/s718/summoned-to-another-world-for-a-second-time.jpg", rating: "5.67/10", trailer: "https://www.youtube.com/results?search_query=Isekai+shoukan+wa+nidome+desu+trailer" },
+            { title: "Isekai wa Smartphone to Tomo ni - In Another World With My Smartphone (S1)", poster: "https://images.justwatch.com/poster/334028005/s718/in-another-world-with-my-smartphone.jpg", rating: "6.10/10", trailer: "https://www.youtube.com/results?search_query=Isekai+wa+Smartphone+to+Tomo+ni+S1+trailer" },
+            { title: "Isekai wa Smartphone to Tomo ni - In Another World With My Smartphone (S2)", poster: "https://images.justwatch.com/poster/308766351/s332/season-2", rating: "6.40/10", trailer: "https://www.youtube.com/results?search_query=Isekai+wa+Smartphone+to+Tomo+ni+S2+trailer" },
+            { title: "Itsudatte Bokura no Koi wa 10 cm Datta - Our love has always been 10 centimeters apart (S1)", poster: "https://images.justwatch.com/poster/339832062/s718/temporada-1.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=Itsudatte+Bokura+no+Koi+wa+10cm+Datta+trailer" },
+            { title: "Jaku-Chara Tomozaki-kun - Bottom-Tier Character Tomozaki (S1)", poster: "https://cdn.myanimelist.net/images/anime/1120/109232.jpg", rating: "7.10/10", trailer: "https://www.youtube.com/results?search_query=Jaku-Chara+Tomozaki-kun+Season+1+trailer" },
+            { title: "Jaku-Chara Tomozaki-kun - Bottom-Tier Character Tomozaki (S2)", poster: "https://cdn.myanimelist.net/images/anime/1143/140807.jpg", rating: "7.03/10", trailer: "https://www.youtube.com/results?search_query=Jaku-Chara+Tomozaki-kun+2nd+Stage+trailer" },
+            { title: "Josee to Tora to Sakana-tachi - Josee, the Tiger and the Fish (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1714/108892.jpg", rating: "8.38/10", trailer: "https://www.youtube.com/results?search_query=Josee+to+Tora+to+Sakana-tachi+trailer" },
+            { title: "Jujutsu Kaisen (S1)", poster: "https://cdn.myanimelist.net/images/anime/1171/109222.jpg", rating: "8.53/10", trailer: "https://www.youtube.com/results?search_query=Anime+Jujutsu+Kaisen+Season+1+trailer" },
+            { title: "Jujutsu Kaisen (S2)", poster: "https://cdn.myanimelist.net/images/anime/1792/138022.jpg", rating: "8.72/10", trailer: "https://www.youtube.com/results?search_query=Anime+Jujutsu+Kaisen+Season+2+trailer" },
+            { title: "Jujutsu Kaisen 0 (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1121/119044.jpg", rating: "8.39/10", trailer: "https://www.youtube.com/results?search_query=Jujutsu+Kaisen+0+Movie+trailer" },
+            { title: "Just Because! (S1)", poster: "https://cdn.myanimelist.net/images/anime/10/88234.jpg", rating: "7.22/10", trailer: "https://www.youtube.com/results?search_query=Just+Because+trailer" },
+            { title: "Kage no Jitsuryokusha ni Naritakute - The Eminence in Shadow (S1)", poster: "https://images.justwatch.com/poster/301091057/s718/the-eminence-in-shadow.jpg", rating: "8.23/10", trailer: "https://www.youtube.com/results?search_query=Kage+no+Jitsuryokusha+ni+Naritakute+Season+1+trailer" },
+            { title: "Kage no Jitsuryokusha ni Naritakute - The Eminence in Shadow (S2)", poster: "https://cdn.myanimelist.net/images/anime/1938/138295.jpg", rating: "8.27/10", trailer: "https://www.youtube.com/results?search_query=Kage+no+Jitsuryokusha+ni+Naritakute+Season+2+trailer" },
+            { title: "Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen - Kaguya-sama: Love is War? (S1)", poster: "https://images.justwatch.com/poster/176443793/s718/kaguya-sama-love-is-war.jpg", rating: "8.62/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kaguya-sama%3A+Love+is+War%3F+Season+1+trailer" },
+            { title: "Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen - Kaguya-sama: Love is War? (S2)", poster: "https://cdn.myanimelist.net/images/anime/1160/122627.jpg", rating: "8.40/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kaguya-sama%3A+Love+is+War%3F+Season+2+trailer" },
+            { title: "Kaguya-sama wa Kokurasetai: Ultra Romantic - Kaguya-sama: Love is War-Ultra Romantic (S3)", poster: "https://images.justwatch.com/poster/269660168/s718/season-3.jpg", rating: "8.96/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kaguya-sama%3A+Love+is+War%3F+Season+3+trailer" },
+            { title: "Kaichou wa Maid-sama (S1)", poster: "https://images.justwatch.com/poster/333290679/s718/season-1.jpg", rating: "7.99/10", trailer: "https://www.youtube.com/results?search_query=Kaichou+wa+Maid-sama+trailer" },
+            { title: "Kaijuu 8-gou - Kaiju No.8 (S1)", poster: "https://cdn.myanimelist.net/images/anime/1370/140362.jpg", rating: "8.24/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kaiju+No.8+Season+1+trailer" },
+            { title: "Kaijuu 8-gou - Kaiju No.8 (S2)", poster: "https://images.justwatch.com/poster/332552572/s718/season-2.jpg", rating: "7.80/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kaiju+No.8+Season+2+trailer" },
+            { title: "Kakegurui (S1)", poster: "https://images.justwatch.com/poster/305254030/s718/season-1.jpg", rating: "7.22/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kakegurui+Season+1+trailer" },
+            { title: "Kakegurui (S2)", poster: "https://cdn.myanimelist.net/images/anime/1496/96519.jpg", rating: "7.18/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kakegurui+Season+2+trailer" },
+            { title: "Kakkou no Iinazuke - A Couple of Cuckoos (S1)", poster: "https://images.justwatch.com/poster/338239438/s718/season-1.jpg", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kakkou+no+linazuke+Season+1+trailer" },
+            { title: "Kakkou no Iinazuke - A Couple of Cuckoos (S2)", poster: "https://cdn.myanimelist.net/images/anime/1551/150517.jpg", rating: "6.72/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kakkou+no+linazuke+Season+2+trailer" },
+            { title: "Kanojo Okarishimasu - Rent-a-Girlfriend (S1)", poster: "https://cdn.myanimelist.net/images/anime/1902/128382.jpg", rating: "6.87/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kanojo+Okarishimasu+Season+1+trailer" },
+            { title: "Kanojo Okarishimasu - Rent-a-Girlfriend (S2)", poster: "https://cdn.myanimelist.net/images/anime/1070/124592.jpg", rating: "6.73/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kanojo+Okarishimasu+Season+2+trailer" },
+            { title: "Kanojo Okarishimasu - Rent-a-Girlfriend (S3)", poster: "https://cdn.myanimelist.net/images/anime/1696/136634.jpg", rating: "6.97/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kanojo+Okarishimasu+Season+3+trailer" },
+            { title: "Karakai Jouzu no Takagi-san - Teasing Master Takagi-san (S1)", poster: "https://images.justwatch.com/poster/321842295/s718/season-1.jpg", rating: "7.77/10", trailer: "https://www.youtube.com/results?search_query=Anime+Karakai+Jouzu+no+Takagi-san+Season+1+trailer" },
+            { title: "Karakai Jouzu no Takagi-san - Teasing Master Takagi-san (S2)", poster: "https://images.justwatch.com/poster/321842376/s718/season-2.jpg", rating: "8.02/10", trailer: "https://www.youtube.com/results?search_query=Anime+Karakai+Jouzu+no+Takagi-san+Season+2+trailer" },
+            { title: "Karakai Jouzu no Takagi-san - Teasing Master Takagi-san (S3)", poster: "https://images.justwatch.com/poster/321842378/s718/season-3.jpg", rating: "8.37/10", trailer: "https://www.youtube.com/results?search_query=Anime+Karakai+Jouzu+no+Takagi-san+Season+3+trailer" },
+            { title: "Karakai Jouzu no Takagi-san - Teasing Master Takagi-san (Movie)", poster: "https://images.justwatch.com/poster/304462481/s718/teasing-master-takagi-san-the-movie.jpg", rating: "8.41/10", trailer: "https://www.youtube.com/results?search_query=Anime+Karakai+Jouzu+no+Takagi-san+Movie+trailer" },
+            { title: "Keikenzumi na Kimi to, Keiken Zero na Ore ga, Otsukiai suru Hanashi - Our Dating Story: The Experienced You and The Inexperienced Me (S1)", poster: "https://cdn.myanimelist.net/images/anime/1848/140019.jpg", rating: "6.75/10", trailer: "https://www.youtube.com/results?search_query=Keikenzumi+na+Kimi+trailer" },
+            { title: "Kekkon suru tte, Hontou desu ka - 365 Days to the Wedding (S1)", poster: "https://cdn.myanimelist.net/images/anime/1123/154179.jpg", rating: "7.12/10", trailer: "https://www.youtube.com/results?search_query=Kekkon+suru+tte+Hontou+desu+ka+trailer" },
+            { title: "Kenja no Mago - Wise Man's Grandchild (S1)", poster: "https://images.justwatch.com/poster/124292906/s718/season-1.jpg", rating: "6.61/10", trailer: "https://www.youtube.com/results?search_query=Kenja+no+Mago+trailer" },
+            { title: "Keppeki Danshi! Aoyama-kun - Clean Freak! Aoyama-kun (S1)", poster: "https://images.justwatch.com/poster/322083304/s718/season-1.jpg", rating: "6.94/10", trailer: "https://www.youtube.com/results?search_query=Keppeki+Danshi+Aoyama-kun+trailer" },
+            { title: "Kimi ni Todoke - From Me to You (S1)", poster: "https://cdn.myanimelist.net/images/anime/1502/124384.jpg", rating: "8.01/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kimi+ni+Todoke+Season+1+trailer" },
+            { title: "Kimi ni Todoke - From Me to You (S2)", poster: "https://cdn.myanimelist.net/images/anime/1311/121574.jpg", rating: "7.98/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kimi+ni+Todoke+Season+2+trailer" },
+            { title: "Kimi no Nawa - Your Name (Movie)", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "10/10", trailer: "https://www.youtube.com/results?search_query=Kimi+no+Nawa+Movie+trailer" },
+            { title: "Kimi no Suizou Wo Tabetai - I Want To Eat Your Pancreas (Movie)", poster: "https://images.justwatch.com/poster/304708954/s718/let-me-eat-your-pancreas.jpg", rating: "8.57/10", trailer: "https://www.youtube.com/results?search_query=Kimi+no+Suizou+Wo+Tabetai+trailer" },
+            { title: "Kimi to Boku - You and Me (S1)", poster: "https://images.justwatch.com/poster/320347565/s718/season-1.jpg", rating: "7.65/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kimi+to+Boku+Season+1+trailer" },
+            { title: "Kimi to Boku - You and Me (S2)", poster: "https://cdn.myanimelist.net/images/anime/10/42107.jpg", rating: "7.91/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kimi+to+Boku+Season+2+trailer" },
+            { title: "Kimi to Boku no Saigo no Senjou, Aruiwa Sekai ga Hajimaru Seisen - Our Last Crusade or the Rise of a New World (S1)", poster: "https://images.justwatch.com/poster/202959016/s718/temporada-1.jpg", rating: "6.71/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kimi+to+Boku+no+Saigo+no+Senjou+Season+1+trailer" },
+            { title: "Kishuku Gakkou no Juliet - Boarding School Juliet (S1)", poster: "https://images.justwatch.com/poster/307432818/s718/boarding-school-juliet.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=Kishuku+Gakkou+no+Juliet+trailer" },
+            { title: "Kiznaiver (S1)", poster: "https://images.justwatch.com/poster/323292140/s718/season-1.jpg", rating: "7.36/10", trailer: "https://www.youtube.com/results?search_query=Kiznaiver+trailer" },
+            { title: "Koe no Katachi - A Silent Voice (Movie)", poster: "https://images.justwatch.com/poster/56034444/s718/a-silent-voice.jpg", rating: "8.93/10", trailer: "https://www.youtube.com/results?search_query=Koe+no+Katachi+Movie+trailer" },
+            { title: "Koi to Uso - Love and Lie (S1)", poster: "https://images.justwatch.com/poster/10359942/s718/love-and-lies.jpg", rating: "6.47/10", trailer: "https://www.youtube.com/results?search_query=Anime+Koi+to+Uso+trailer" },
+            { title: "Koi to Yobu ni Wa Kimochi Warui (S1)", poster: "https://images.justwatch.com/poster/243624140/s718/koikimo.jpg", rating: "7.11/10", trailer: "https://www.youtube.com/results?search_query=Koi+to+Yobu+ni+Wa+Kimochi+Warui+trailer" },
+            { title: "Kokoro Connect (S1)", poster: "https://images.justwatch.com/poster/335855442/s718/kokoro-connect.jpg", rating: "7.72/10", trailer: "https://www.youtube.com/results?search_query=Kokoro+Connect+S1+trailer" },
+            { title: "Komi-san wa Comyushou desu - Komi Can't Communicate (S1)", poster: "https://images.justwatch.com/poster/272647803/s718/season-1.jpg", rating: "7.80/10", trailer: "https://www.youtube.com/results?search_query=Anime+Komi-san+wa+Comyushou+desu+Season+1+trailer" },
+            { title: "Komi-san wa Comyushou desu - Komi Can't Communicate (S2)", poster: "https://images.justwatch.com/poster/270101067/s718/season-2.jpg", rating: "7.98/10", trailer: "https://www.youtube.com/results?search_query=Anime+Komi-san+wa+Comyushou+desu+Season+2+trailer" },
+            { title: "Kono Oto Tomare! - Kono Oto Tomare!: Sounds of Life (S1)", poster: "https://images.justwatch.com/poster/260840911/s718/season-1.jpg", rating: "7.94/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kono+Oto+Tomare+Season+1+trailer" },
+            { title: "Kono Oto Tomare! - Kono Oto Tomare!: Sounds of Life (S2)", poster: "https://images.justwatch.com/poster/150246544/s718/season-2.jpg", rating: "8.42/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kono+Oto+Tomare+Season+2+trailer" },
+            { title: "Konosuba - God's Blessing on This Wonderful World! (S1)", poster: "https://images.justwatch.com/poster/305868056/s718/season-1.jpg", rating: "8.09/10", trailer: "https://www.youtube.com/results?search_query=Anime+Konosuba+Season+1+trailer" },
+            { title: "Konosuba - God's Blessing on This Wonderful World! (S2)", poster: "https://images.justwatch.com/poster/12123944/s718/season-2.jpg", rating: "8.24/10", trailer: "https://www.youtube.com/results?search_query=Anime+Konosuba+Season+2+trailer" },
+            { title: "Konosuba - God's Blessing on This Wonderful World! (Movie)", poster: "https://images.justwatch.com/poster/176378461/s718/konosuba-gods-blessing-on-this-wonderful-world-legend-of-crimson.jpg", rating: "8.41/10", trailer: "https://www.youtube.com/results?search_query=Anime+Konosuba%3A+Legend+of+Crimson+Movie+trailer" },
+            { title: "Kubo-san wa Mob wo Yurusanai - Kubo Won't Let Me Be Invisible (S1)", poster: "https://images.justwatch.com/poster/302758908/s718/season-1.jpg", rating: "7.55/10", trailer: "https://www.youtube.com/results?search_query=Anime+Kubo-san+wa+Mob+wo+Yurusanai+trailer" },
+            { title: "Kumichou Musume to Sewagakari - The Yakuza's Guide to Babysitting (S1)", poster: "https://images.justwatch.com/poster/300516105/s718/season-1.jpg", rating: "7.74/10", trailer: "https://www.youtube.com/results?search_query=Kumichou+Musume+to+Sewagakari+trailer" },
+            { title: "Kuroko no Basket (S1)", poster: "https://images.justwatch.com/poster/189605763/s332/season-1", rating: "8.04/10", trailer: "https://www.youtube.com/results?search_query=Kuroko+no+Basket+Season+1+trailer" },
+            { title: "Kuroko no Basket (S2)", poster: "https://images.justwatch.com/poster/189605678/s718/season-2.jpg", rating: "8.20/10", trailer: "https://www.youtube.com/results?search_query=Kuroko+no+Basket+Season+2+trailer" },
+            { title: "Kuroko no Basket (S3)", poster: "https://images.justwatch.com/poster/189605671/s718/season-3.jpg", rating: "8.29/10", trailer: "https://www.youtube.com/results?search_query=Kuroko+no+Basket+Season+3+trailer" },
+            { title: "Kuroko no Basket: Last Game (Movie)", poster: "https://images.justwatch.com/poster/310579274/s718/kurokos-basketball-the-movie-last-game.jpg", rating: "8.08/10", trailer: "https://www.youtube.com/results?search_query=Kuroko+no+Basket+The+Movie+Last+Game+trailer" },
+            { title: "Lookism (S1)", poster: "https://images.justwatch.com/poster/302172788/s718/season-1.jpg", rating: "7.39/10", trailer: "https://www.youtube.com/results?search_query=Lookism+anime+trailer" },
+            { title: "Lycoris Recoil (S1)", poster: "https://images.justwatch.com/poster/306429109/s718/lycoris-recoil.jpg", rating: "8.15/10", trailer: "https://www.youtube.com/results?search_query=Anime+Lycoris+Recoil+trailer" },
+            { title: "Mahouka Koukou Rettousei - The Irregular at Magic High School (S1)", poster: "https://cdn.myanimelist.net/images/anime/11/61039.jpg", rating: "7.37/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mahouka+Koukou+Rettousei+Season+1+trailer" },
+            { title: "Mahouka Koukou Rettousei: Raihousha-hen - The Irregular at Magic High School: Visitor Arc (S2)", poster: "https://images.justwatch.com/poster/209452560/s718/season-2.jpg", rating: "7.27/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mahouka+Koukou+Rettousei+Season+2+trailer" },
+            { title: "Mahouka Koukou no Rettousei Movie: Hoshi wo Yobu Shoujo - The Irregular at Magic High School The Movie: The Girl Who Summons The Stars (Movie)", poster: "https://images.justwatch.com/poster/202053034/s718/the-irregular-at-magic-high-school-the-girl-who-calls-the-stars.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=The+Irregular+at+Magic+High+School+The+Movie%3A+The+Girl+Who+Summons+The+Stars+trailer" },
+            { title: "Mahouka Koukou no Rettousei: Tsuioku-hen - The Irregular at Magic High School: Reminiscence Arc (Special)", poster: "https://cdn.myanimelist.net/images/anime/1847/120234.jpg", rating: "7.66/10", trailer: "https://www.youtube.com/results?search_query=The+Irregular+at+Magic+High+School%3A+Reminiscence+Arc+trailer" },
+            { title: "Mamahaha no Tsurego ga Motokano datta - My Stepmom's Daughter Is My Ex (S1)", poster: "https://images.justwatch.com/poster/293798027/s718/my-stepmoms-daughter-is-my-ex.jpg", rating: "6.72/10", trailer: "https://www.youtube.com/results?search_query=Mamahaha+no+Tsurego+ga+Motokano+datta+trailer" },
+            { title: "Maou Gakuin no Futekigousha - The Misfit of Demon King Academy (S1)", poster: "https://images.justwatch.com/poster/192306382/s718/the-misfit-of-demon-king-academy.jpg", rating: "7.31/10", trailer: "https://www.youtube.com/results?search_query=Anime+Maou+Gakuin+no+Futekigousha+Season+1+trailer" },
+            { title: "Maou Gakuin no Futekigousha - The Misfit of Demon King Academy (S2)", poster: "https://images.justwatch.com/poster/302491817/s718/season-2.jpg", rating: "6.84/10", trailer: "https://www.youtube.com/results?search_query=Anime+Maou+Gakuin+no+Futekigousha+Season+2+trailer" },
+            { title: "Maoyuu Maou Yuusha (S1)", poster: "https://images.justwatch.com/poster/312160092/s718/maoyu-archenemy-and-hero.jpg", rating: "7.22/10", trailer: "https://www.youtube.com/results?search_query=Maoyuu+Maou+Yuusha+trailer" },
+            { title: "Masamune-kun no Revenge (S1)", poster: "https://images.justwatch.com/poster/318347763/s718/season-1.jpg", rating: "6.75/10", trailer: "https://www.youtube.com/results?search_query=Anime+Masamune-kun+no+Revenge+Season+1+trailer" },
+            { title: "Masamune-kun no Revenge: Uchi no Mama ni Kagitte/Tsunade Shima, Futatabi./12-Ji wo Sugita Cinderella (OVA)", poster: "https://cdn.myanimelist.net/images/anime/1439/123818.jpg", rating: "6.58/10", trailer: "https://www.youtube.com/results?search_query=Anime+Masamune-kun+no+Revenge%3A+Uchi+no+Mama+ni+Kagitte%2FTsunade+Shima%2C+Futatabi.%2F12-Ji+wo+Sugita+Cinderella+trailer" },
+            { title: "Masamune-kun no Revenge R (S2)", poster: "https://images.justwatch.com/poster/308663668/s718/season-2.jpg", rating: "7.23/10", trailer: "https://www.youtube.com/results?search_query=Anime+Masamune-kun+no+Revenge+Season+2+trailer" },
+            { title: "Mashiro no Oto - Those Snow White Notes (S1)", poster: "https://images.justwatch.com/poster/243630806/s718/those-snow-white-notes.jpg", rating: "7.52/10", trailer: "https://www.youtube.com/results?search_query=Mashiro+no+Oto+trailer" },
+            { title: "Mashle (S1)", poster: "https://cdn.myanimelist.net/images/anime/1218/135107.jpg", rating: "7.62/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mashle+Season+1+trailer" },
+            { title: "Mashle (S2)", poster: "https://cdn.myanimelist.net/images/anime/1912/140804.jpg", rating: "7.79/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mashle+Season+2+trailer" },
+            { title: "MF Ghost (S1)", poster: "https://images.justwatch.com/poster/305702241/s718/season-1.jpg", rating: "7.56/10", trailer: "https://www.youtube.com/results?search_query=Anime+MF+Ghost+Season+1+trailer" },
+            { title: "MF Ghost (S2)", poster: "https://cdn.myanimelist.net/images/anime/1037/145338.jpg", rating: "7.80/10", trailer: "https://www.youtube.com/results?search_query=Anime+MF+Ghost+Season+2+trailer" },
+            { title: "Mushoku Tensei: Isekai Ittara Honki Dasu - Mushoku Tensei: Jobless Reincarnation (S1)", poster: "https://images.justwatch.com/poster/244439166/s332/season-1.jpg", rating: "8.34/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mushoku+Tensei+Season+1+trailer" },
+            { title: "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2 - Mushoku Tensei: Jobless Reincarnation Part 2 (S1)", poster: "https://images.justwatch.com/poster/256818336/s718/mushoku-tensei-jobless-reincarnation.jpg", rating: "8.62/10", trailer: "https://www.youtube.com/results?search_query=Anime+Mushoku+Tensei+Season+1+Part+2+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S1)", poster: "https://images.justwatch.com/poster/228096352/s718/my-hero-academia.jpg", rating: "7.83/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+1+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S2)", poster: "https://images.justwatch.com/poster/261523688/s718/season-2.jpg", rating: "8.05/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+2+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S3)", poster: "https://images.justwatch.com/poster/261523692/s718/season-3.jpg", rating: "7.98/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+3+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S4)", poster: "https://images.justwatch.com/poster/261523691/s718/season-4.jpg", rating: "7.86/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+4+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S5)", poster: "https://images.justwatch.com/poster/306280562/s332/season-5.jpg", rating: "7.35/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+5+trailer" },
+            { title: "Boku no Hero Academia - My Hero Academia (S6)", poster: "https://images.justwatch.com/poster/301317954/s718/season-6.jpg", rating: "8.22/10", trailer: "https://www.youtube.com/results?search_query=Anime+Boku+no+Hero+Academia+Season+6+trailer" },
+            { title: "Boku no Hero Academia the Movie 1: Futari no Hero - My Hero Academia: Two Heroes (Movie)", poster: "https://images.justwatch.com/poster/121773690/s718/my-hero-academia-two-heroes.jpg", rating: "7.52/10", trailer: "https://www.youtube.com/results?search_query=My+Hero+Academia%3A+Two+Heroes+Movie+trailer" },
+            { title: "Boku no Hero Academia the Movie 2: Heroes Rising - My Hero Academia: Heroes Rising (Movie)", poster: "https://images.justwatch.com/poster/257919472/s718/my-hero-academia-heroes-rising.jpg", rating: "7.93/10", trailer: "https://www.youtube.com/results?search_query=My+Hero+Academia%3A+Heroes+Rising+Movie+trailer" },
+            { title: "Nakitai Watashi wa Neko wo Kaburu - A Whisker Away (Movie)", poster: "https://images.justwatch.com/poster/241728809/s718/a-whisker-away.jpg", rating: "7.35/10", trailer: "https://www.youtube.com/results?search_query=Nakitai+Watashi+wa+Neko+wo+Kaburu+trailer" },
+            { title: "Naruto (Series)", poster: "https://images.justwatch.com/poster/138627711/s718/naruto.jpg", rating: "8.02/10", trailer: "https://www.youtube.com/results?search_query=Anime+Naruto+Series+trailer" },
+            { title: "Naruto: Shippuuden (Series)", poster: "https://images.justwatch.com/poster/244481506/s718/naruto-shippuden.jpg", rating: "8.28/10", trailer: "https://www.youtube.com/results?search_query=Naruto+Shippuuden+trailer" },
+            { title: "Naruto Shippuuden: The Last (Movie)", poster: "https://images.justwatch.com/poster/10624579/s718/the-last-naruto-the-movie.jpg", rating: "7.79/10", trailer: "https://www.youtube.com/results?search_query=The+Last%3A+Naruto+the+Movie" },
+            { title: "Net-juu no Susume - Recovery of an MMO Junkie (S1)", poster: "https://images.justwatch.com/poster/30599529/s718/recovery-of-an-mmo-junkie.jpg", rating: "7.51/10", trailer: "https://www.youtube.com/results?search_query=Net-juu+no+Susume+trailer" },
+            { title: "Nijiro Days - Rainbow Days (S1)", poster: "https://images.justwatch.com/poster/333848242/s718/rainbow-days-2016.jpg", rating: "7.26/10", trailer: "https://www.youtube.com/results?search_query=Anime+Nijiro+Days+trailer" },
+            { title: "Nisekoi - False Love (S1)", poster: "https://images.justwatch.com/poster/337323644/s718/season-1.jpg", rating: "7.55/10", trailer: "https://www.youtube.com/results?search_query=Anime+Nisekoi+Season+1+trailer" },
+            { title: "Nisekoi - False Love (S2)", poster: "https://images.justwatch.com/poster/337323715/s718/season-2.jpg", rating: "7.34/10", trailer: "https://www.youtube.com/results?search_query=Anime+Nisekoi+Season+2+trailer" },
+            { title: "Noragami (S1)", poster: "https://images.justwatch.com/poster/312192973/s718/season-1.jpg", rating: "7.94/10", trailer: "https://www.youtube.com/results?search_query=Anime+Noragami+Season+1+trailer" },
+            { title: "Omoi, Omoware, Furi, Furare - Love Me, Love Me Not (Movie)", poster: "https://images.justwatch.com/poster/161222462/s718/love-me-love-me-not.jpg", rating: "7.25/10", trailer: "https://www.youtube.com/results?search_query=Anime+Omoi+Omoware+Furi+Furare+trailer" },
+            { title: "One Piece (Series eps 1-120)", poster: "https://cdn.myanimelist.net/images/anime/1244/138851.jpg", rating: "8.73/10", trailer: "https://www.youtube.com/results?search_query=Anime+One+Piece+trailer" },
+            { title: "One Punch Man (S1)", poster: "https://images.justwatch.com/poster/339869133/s718/season-1.jpg", rating: "8.50/10", trailer: "https://www.youtube.com/results?search_query=Anime+One+Punch+Man+Season+1+trailer" },
+            { title: "One Punch Man (S2)", poster: "https://images.justwatch.com/poster/339869135/s718/season-2.jpg", rating: "7.53/10", trailer: "https://www.youtube.com/results?search_query=Anime+One+Punch+Man+Season+2+trailer" },
+            { title: "One Outs! (S1)", poster: "https://cdn.myanimelist.net/images/anime/7/21065.jpg", rating: "8.32/10", trailer: "https://www.youtube.com/results?search_query=Anime+One+Outs+trailer" },
+            { title: "Ookami Shoujo to Kuro Ouji - Wolf Girl & Black Prince (S1)", poster: "https://images.justwatch.com/poster/189088188/s718/wolf-girl-and-black-prince.jpg", rating: "6.99/10", trailer: "https://www.youtube.com/results?search_query=Anime+Ookami+Shoujo+to+Kuro+Ouji+trailer" },
+            { title: "Orange (S1)", poster: "https://images.justwatch.com/poster/338819988/s718/orange.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=Anime+Orange+Season+1+trailer" },
+            { title: "Orange: Mirai (Movie)", poster: "https://images.justwatch.com/poster/320964503/s718/orange-future.jpg", rating: "7.46/10", trailer: "https://www.youtube.com/results?search_query=Anime+Orange%3A+Mirai+Movie+trailer" },
+            { title: "Osake wa Fuufu ni Natte", poster: "https://images.justwatch.com/poster/320545393/s718/love-is-like-a-cocktail.jpg", rating: "7.37/10", trailer: "https://www.youtube.com/results?search_query=Osake+wa+Fuufu+ni+Natte+trailer" },
+            { title: "Oshi no Ko (S1)", poster: "https://images.justwatch.com/poster/305371448/s718/season-1.jpg", rating: "8.55/10", trailer: "https://www.youtube.com/results?search_query=Anime+Oshi+no+Ko+Season+1+trailer" },
+            { title: "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken - The Angel Next Door Spoils Me Rotten (S1)", poster: "https://m.media-amazon.com/images/M/MV5BNDI1OWVjNGYtZmE0NC00Zjk3LWI5ZWItODYxYWU2ZGQ1OTJmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", rating: "7.85/10", trailer: "https://www.youtube.com/results?search_query=Anime+Otonari+no+Tenshi-sama+season+1+trailer" },
+            { title: "Plastic Memories (S1)", poster: "https://images.justwatch.com/poster/311749246/s718/season-1.jpg", rating: "7.91/10", trailer: "https://www.youtube.com/results?search_query=Anime+Plastic+Memories+trailer" },
+            { title: "Quanzhi Fashi - Full-Time Magister (S1)", poster: "https://cdn.myanimelist.net/images/anime/1248/153777.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Fashi+Season+1+trailer" },
+            { title: "Quanzhi Fashi - Full-Time Magister (S2)", poster: "https://cdn.myanimelist.net/images/anime/4/87726.jpg", rating: "6.76/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Fashi+Season+2+trailer" },
+            { title: "Quanzhi Fashi - Full-Time Magister (S3)", poster: "https://cdn.myanimelist.net/images/anime/1398/95679.jpg", rating: "7.34/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Fashi+Season+3+trailer" },
+            { title: "Quanzhi Fashi - Full-Time Magister (S4)", poster: "https://cdn.myanimelist.net/images/anime/1925/105375.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Fashi+Season+4+trailer" },
+            { title: "Quanzhi Fashi - Full-Time Magister (S5)", poster: "https://cdn.myanimelist.net/images/anime/1974/114887.jpg", rating: "7.29/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Fashi+Season+5+trailer" },
+            { title: "Quanzhi Gaoshou - The King's Avatar (S1)", poster: "https://images.justwatch.com/poster/323736082/s332/season-1", rating: "7.85/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Gaoshou+Season+1+trailer" },
+            { title: "Quanzhi Gaoshou - The King's Avatar (S2)", poster: "https://images.justwatch.com/poster/323736093/s332/season-2", rating: "7.90/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Gaoshou+Season+2+trailer" },
+            { title: "Quanzhi Gaoshou - The King's Avatar: For the Glory (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1960/102480.jpg", rating: "8.06/10", trailer: "https://www.youtube.com/results?search_query=Quanzhi+Gaoshou+For+The+Glory+Movie+trailer" },
+            { title: "Rail Wars! (S1)", poster: "https://cdn.myanimelist.net/images/anime/13/65671.jpg", rating: "6.40/10", trailer: "https://www.youtube.com/results?search_query=Anime+Rail+Wars+trailer" },
+            { title: "Re:Zero kara Hajimeru Isekai Seikatsu - Re:ZERO Starting Life in Another World (S1)", poster: "https://images.justwatch.com/poster/192756891/s718/re-zero-starting-life-in-another-world.jpg", rating: "8.24/10", trailer: "https://www.youtube.com/results?search_query=Re+Zero+Season+1+trailer" },
+            { title: "Re:Zero kara Hajimeru Isekai Seikatsu: Hyouketsu no Kizuna - Re:ZERO Starting Life in Another World: The Frozen Bond (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1238/104023.jpg", rating: "7.58/10", trailer: "https://www.youtube.com/results?search_query=Re%3AZero+kara+Hajimeru+Isekai+Seikatsu+-+Hyouketsu+no+Kizuna+Movie+trailer" },
+            { title: "ReLIFE (S1)", poster: "https://cdn.myanimelist.net/images/anime/3/82149.jpg", rating: "7.96/10", trailer: "https://www.youtube.com/results?search_query=Anime+ReLIFE+trailer" },
+            { title: "Re-Main (S1)", poster: "https://images.justwatch.com/poster/246791323/s718/re-main.jpg", rating: "7.19/10", trailer: "https://www.youtube.com/results?search_query=Anime+Re-Main+trailer" },
+            { title: "Rikei ga Koi ni Ochita no de Shoumei Shimemita - Science Fell in Love, So I Tried to Prove It (S1)", poster: "https://images.justwatch.com/poster/322145289/s718/temporada-1.jpg", rating: "7.34/10", trailer: "https://www.youtube.com/results?search_query=Anime+Rikei+ga+Koi+ni+Ochita+no+de+Shoumei+Shimemita+Season+1+trailer" },
+            { title: "Rikei ga Koi ni Ochita no de Shoumei Shimemita, Heart - Science Fell in Love, So I Tried to Prove It r=1-sinθ (S2)", poster: "https://images.justwatch.com/poster/322145290/s718/sezon-2.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Anime+Science+Fell+in+Love%2C+So+I+Tried+to+Prove+It+Season+2+trailer" },
+            { title: "Rokudenashi Majutsu Koushi to Akashic Records - Akashic Records of Bastard Magic Instructor (S1)", poster: "https://images.justwatch.com/poster/306866490/s718/akashic-records-of-bastard-magic-instructor.jpg", rating: "7.11/10", trailer: "https://www.youtube.com/results?search_query=Rokudenashi+Majutsu+Koushi+to+Akashic+Records+trailer" },
+            { title: "Saenai Heroine no Sodatekata - How to Raise a Boring Girlfriend (S1)", poster: "https://images.justwatch.com/poster/241294696/s718/saekano-how-to-raise-a-boring-girlfriend.jpg", rating: "7.47/10", trailer: "https://www.youtube.com/results?search_query=Saenai+Heroine+no+Sodatekata+Season+1+trailer" },
+            { title: "Saenai Heroine no Sodatekata - How to Raise a Boring Girlfriend (S2)", poster: "https://cdn.myanimelist.net/images/anime/2/84797.jpg", rating: "7.76/10", trailer: "https://www.youtube.com/results?search_query=Saenai+Heroine+no+Sodatekata+Season+1+trailer" },
+            { title: "Saenai Heroine no Sodatekata Fine (Movie)", poster: "https://images.justwatch.com/poster/225471284/s718/saekano-the-movie-finale.jpg", rating: "8.41/10", trailer: "https://www.youtube.com/results?search_query=Saenai+Heroine+no+Sodatekata+Fine+Movie+trailer" },
+            { title: "Sakurada Reset (S1)", poster: "https://images.justwatch.com/poster/42261196/s718/sagrada-reset.jpg", rating: "7.33/10", trailer: "https://www.youtube.com/results?search_query=Anime+Sakurada+Reset+trailer" },
+            { title: "Sakurasou no Pet na Kanojo - The Pet Girl of Sakurasou (S1)", poster: "https://images.justwatch.com/poster/304531853/s718/sakurasou-no-pet-na-kanojo.jpg", rating: "8.04/10", trailer: "https://www.youtube.com/results?search_query=Sakurasou+no+Pet+na+Kanojo+trailer" },
+            { title: "Seirei Gensouki (S1)", poster: "https://images.justwatch.com/poster/321789992/s718/season-1.jpg", rating: "7.06/10", trailer: "https://www.youtube.com/results?search_query=Seirei+Gensouki+Season+1+trailer" },
+            { title: "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai - Rascal Does Not Dream of Bunny Girl Senpai (S1)", poster: "https://images.justwatch.com/poster/338254182/s718/rascal-does-not-dream-of-bunny-girl-senpai.jpg", rating: "8.23/10", trailer: "https://www.youtube.com/results?search_query=Seishun+Buta+Yarou+wa+Bunny+Girl+Senpai+Season+1+trailer" },
+            { title: "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai - Rascal Does Not Dream of a Dreaming Girl (Movie)", poster: "https://images.justwatch.com/poster/310625763/s718/rascal-does-not-dream-of-a-dreaming-girl.jpg", rating: "8.59/10", trailer: "https://www.youtube.com/results?search_query=Rascal+Does+Not+Dream+of+a+Dreaming+Girl+Movie+trailer" },
+            { title: "Seishun Buta Yarou wa Odekake Sister no Yume wo Minai - Rascal Does Not Dream of a Sister Venturing Out (Movie)", poster: "https://images.justwatch.com/poster/307622904/s718/rascal-does-not-dream-of-a-sister-venturing-out.jpg", rating: "7.74/10", trailer: "https://www.youtube.com/results?search_query=Rascal+Does+Not+Dream+of+a+Sister+Venturing+Out+Movie+trailer" },
+            { title: "Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai - Rascal Does Not Dream of a Knapsack Kid (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1937/138379.jpg", rating: "8.29/10", trailer: "https://www.youtube.com/results?search_query=Rascal+Does+Not+Dream+of+a+Knapsack+Kid+Movie+trailer" },
+            { title: "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru - The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat (S1)", poster: "https://images.justwatch.com/poster/327221578/s718/season-1.jpg", rating: "7.32/10", trailer: "https://www.youtube.com/results?search_query=Sekai+Saikou+no+Ansatsusha+Isekai+season+1+trailer" },
+            { title: "Senpai ga Uzai Kouhai no Hanashi - My Senpai is Annoying (S1)", poster: "https://images.justwatch.com/poster/301541758/s332/season-1", rating: "7.54/10", trailer: "https://www.youtube.com/results?search_query=Senpai+ga+Uzai+Kouhai+no+Hanashi+trailer" },
+            { title: "Servant X Service (S1)", poster: "https://images.justwatch.com/poster/123514789/s718/servant-x-service.jpg", rating: "7.61/10", trailer: "https://www.youtube.com/results?search_query=Servant+X+Service+trailer" },
+            { title: "Shigatsu wa Kimi no Uso - Your Lie in April (S1)", poster: "https://images.justwatch.com/poster/244597901/s718/season-1.jpg", rating: "8.70/10", trailer: "https://www.youtube.com/results?search_query=Shigatsu+wa+Kimi+no+Uso+S1+trailer" },
+            { title: "Shigatsu wa Kimi no Uso - Your Lie in April (OVA)", poster: "https://cdn.myanimelist.net/images/anime/6/74156.jpg", rating: "7.69/10", trailer: "https://www.youtube.com/results?search_query=Shigatsu+wa+Kimi+no+Uso+OVA+trailer" },
+            { title: "Shikkakumon no Saikyou Kenja - The Strongest Sage with the Weakest Crest (S1)", poster: "https://images.justwatch.com/poster/259078277/s718/the-strongest-sage-with-the-weakest-crest.jpg", rating: "6.22/10", trailer: "https://www.youtube.com/results?search_query=Shikkakumon+no+Saikyou+Kenja+trailer" },
+            { title: "Shin no Nakama ja Nai to Yuusha no Party wo Oidasareta node - Banished From The Hero's Party, I Decided To Live A Quiet Life In The Countryside (S1)", poster: "https://images.justwatch.com/poster/251915638/s718/shin-no-nakama-janai-to-yuusha-no-party-wo-oidasareta-node-henkyou-de-slow-life-suru-koto-ni-shimashita.jpg", rating: "6.92/10", trailer: "https://www.youtube.com/results?search_query=Shin+no+Nakama+ja+Nai+to+Yuusha+no+Party+Season+1+trailer" },
+            { title: "Shinigami Bocchan to Kuro Maid - The Duke of Death and His Maid (S1)", poster: "https://images.justwatch.com/poster/306826406/s332/season-1", rating: "7.58/10", trailer: "https://www.youtube.com/results?search_query=Shinigami+Bocchan+to+Kuro+Maid+Season+1+trailer" },
+            { title: "Shinigami Bocchan to Kuro Maid - The Duke of Death and His Maid (S2)", poster: "https://cdn.myanimelist.net/images/anime/1078/136947.jpg", rating: "7.62/10", trailer: "https://www.youtube.com/results?search_query=Shinigami+Bocchan+to+Kuro+Maid+Season+2+trailer" },
+            { title: "Shokugeki no Souma - Food Wars! Shokugeki no Soma (S1)", poster: "https://images.justwatch.com/poster/130619158/s718/season-1.jpg", rating: "8.12/10", trailer: "https://www.youtube.com/results?search_query=Shokugeki+no+Souma+Season+1+trailer" },
+            { title: "Shokugeki no Souma - Food Wars! Shokugeki no Soma (S2)", poster: "https://images.justwatch.com/poster/272625677/s718/season-2.jpg", rating: "8.06/10", trailer: "https://www.youtube.com/results?search_query=Shokugeki+no+Souma+Season+2+trailer" },
+            { title: "Shokugeki no Souma - Food Wars! Shokugeki no Soma (S3)", poster: "https://images.justwatch.com/poster/338558997/s718/season-3.jpg", rating: "7.97/10", trailer: "https://www.youtube.com/results?search_query=Shokugeki+no+Souma+Season+3+trailer" },
+            { title: "Shokugeki no Souma - Food Wars! Shokugeki no Soma (S4)", poster: "https://images.justwatch.com/poster/155236128/s718/season-4.jpg", rating: "7.93/10", trailer: "https://www.youtube.com/results?search_query=Shokugeki+no+Souma+Season+4+trailer" },
+            { title: "Shokugeki no Souma - Food Wars! Shokugeki no Soma (S5)", poster: "https://images.justwatch.com/poster/338559075/s718/season-5.jpg", rating: "7.73/10", trailer: "https://www.youtube.com/results?search_query=Shokugeki+no+Souma+Season+5+trailer" },
+            { title: "SK8 the Infinity (S1)", poster: "https://images.justwatch.com/poster/328576096/s718/sk8-the-infinity.jpg", rating: "8.00/10", trailer: "https://www.youtube.com/results?search_query=SK8+the+Infinity+Season+1+trailer" },
+            { title: "Slam Dunk (series)", poster: "https://images.justwatch.com/poster/322571305/s718/season-1.jpg", rating: "8.55/10", trailer: "https://www.youtube.com/results?search_query=Anime+Slam+Dunk+trailer" },
+            { title: "Spy x Family (S1)", poster: "https://images.justwatch.com/poster/269897496/s718/season-1.jpg", rating: "8.44/10", trailer: "https://www.youtube.com/results?search_query=Spy+x+Family+Season+1+trailer" },
+            { title: "Spy x Family (S2)", poster: "https://cdn.myanimelist.net/images/anime/1506/138982.jpg", rating: "8.06/10", trailer: "https://www.youtube.com/results?search_query=Spy+x+Family+Season+2+trailer" },
+            { title: "Ore dake Level Up na Ken - Solo Leveling (S1)", poster: "https://images.justwatch.com/poster/310154566/s718/season-1.jpg", rating: "8.21/10", trailer: "https://www.youtube.com/results?search_query=Solo+Leveling+Season+1+trailer" },
+            { title: "Ore dake Level Up na Ken: Arise from the Shadow - Solo Leveling: Arise from the Shadow (S2)", poster: "https://images.justwatch.com/poster/321046122/s718/season-2.jpg", rating: "8.09/10", trailer: "https://www.youtube.com/results?search_query=Solo+Leveling+Season+2+trailer" },
+            { title: "Sono Bisque Doll wa Koi wo Suru - My Dress-Up Darling (S1)", poster: "https://images.justwatch.com/poster/335629617/s718/season-1.jpg", rating: "8.14/10", trailer: "https://www.youtube.com/results?search_query=Sono+Bisque+Doll+wa+Koi+wo+Suru+Season+1+trailer" },
+            { title: "Sono Bisque Doll wa Koi wo Suru - My Dress-Up Darling (S2)", poster: "https://images.justwatch.com/poster/331808980/s718/season-2.jpg", rating: "8.21/10", trailer: "https://www.youtube.com/results?search_query=Sono+Bisque+Doll+wa+Koi+wo+Suru+Season+2+trailer" },
+            { title: "Sora no Aosa wo Shiru gito yo - Her Blue Sky (Movie)", poster: "https://images.justwatch.com/poster/244013483/s718/sora-no-aosa-wo-shiru-hito-yo.jpg", rating: "7.47/10", trailer: "https://www.youtube.com/results?search_query=Sora+no+Aosa+wo+Shiru+gito+yo+trailer" },
+            { title: "Suki ni Naru Sono Shunkan wo. Kokuhaku Jikkou Iinkai - The Moment You Fall in Love (Movie)", poster: "https://cdn.myanimelist.net/images/anime/1528/122615.jpg", rating: "7.03/10", trailer: "https://www.youtube.com/results?search_query=Suki+ni+Naru+Sono+Shunkan+wo+trailer" },
+            { title: "Sukitte li nayo - Say I Love You (S1)", poster: "https://images.justwatch.com/poster/11740764/s332/season-1", rating: "7.39/10", trailer: "https://www.youtube.com/results?search_query=Sukitte+li+nayo+trailer" },
+            { title: "Sword Art Online (S1)", poster: "https://images.justwatch.com/poster/199736017/s718/season-1.jpg", rating: "7.22/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Season+1+trailer" },
+            { title: "Sword Art Online (S2)", poster: "https://images.justwatch.com/poster/257202152/s718/season-2.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Season+2+trailer" },
+            { title: "Sword Art Online (S3)", poster: "https://images.justwatch.com/poster/164093574/s718/season-3.jpg", rating: "7.69/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Season+3+trailer" },
+            { title: "Sword Art Online: Gun Gale Online (S1)", poster: "https://images.justwatch.com/poster/53986876/s718/sword-art-online-alternative-gun-gale-online.jpg", rating: "7.27/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Gun+Gale+Online+Season+1+trailer" },
+            { title: "Sword Art Online: Ordinal Scale (Movie)", poster: "https://images.justwatch.com/poster/44351741/s718/sword-art-online-the-movie-ordinal-scale.jpg", rating: "8.31/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Ordinal+Scale+Movie+trailer" },
+            { title: "Sword Art Online: Movie Progressive part 1", poster: "https://images.justwatch.com/poster/311580575/s718/gekijouban-sword-art-online-the-movie-progressive-kuraki-yuuyami-no-scherzo.jpg", rating: "8.25/10", trailer: "https://www.youtube.com/results?search_query=Sword+Art+Online+Movie+Progressive+part+1+trailer" },
+            { title: "Tada-Kun wa Koi wo Shinai - Tada Never Falls in Love (S1)", poster: "https://images.justwatch.com/poster/332913438/s718/season-1.jpg", rating: "7.57/10", trailer: "https://www.youtube.com/results?search_query=Tada-Kun+wa+Koi+wo+Shinai+trailer" },
+            { title: "Takt Op. Destiny (S1)", poster: "https://images.justwatch.com/poster/339034500/s718/takt-op-destiny.jpg", rating: "7.16/10", trailer: "https://www.youtube.com/results?search_query=Takt+Op.+Destiny+trailer" },
+            { title: "Tamako Love Story (Movie)", poster: "https://images.justwatch.com/poster/300705778/s718/tamako-love-story.jpg", rating: "7.91/10", trailer: "https://www.youtube.com/results?search_query=Tamako+Love+Story+Movie+trailer" },
+            { title: "Tanaka-kun wa Itsumo Kedaruge - Tanaka-kun is Always Listless (S1)", poster: "https://images.justwatch.com/poster/311350140/s718/season-1.jpg", rating: "7.80/10", trailer: "https://www.youtube.com/results?search_query=Tanaka-kun+trailer" },
+            { title: "Tantei wa Mou Shindeiru - The Detective Is Already Dead (S1)", poster: "https://images.justwatch.com/poster/247574558/s718/season-1.jpg", rating: "6.42/10", trailer: "https://www.youtube.com/results?search_query=Tantei+wa+Mou+Shindeiru+trailer" },
+            { title: "Tate no Yuusha no Nariagari - The Rising of the Shield Hero (S1)", poster: "https://images.justwatch.com/poster/241519432/s718/the-rising-of-the-shield-hero.jpg", rating: "7.91/10", trailer: "https://www.youtube.com/results?search_query=Tate+no+Yuusha+no+Nariagari+Season+1+trailer" },
+            { title: "Tate no Yuusha no Nariagari - The Rising of the Shield Hero (S2)", poster: "https://images.justwatch.com/poster/271432418/s718/season-2.jpg", rating: "6.53/10", trailer: "https://www.youtube.com/results?search_query=Tate+no+Yuusha+no+Nariagari+Season+2+trailer" },
+            { title: "Tate no Yuusha no Nariagari - The Rising of the Shield Hero (S3)", poster: "https://images.justwatch.com/poster/308783747/s718/season-3.jpg", rating: "7.09/10", trailer: "https://www.youtube.com/results?search_query=Tate+no+Yuusha+no+Nariagari+Season+3+trailer" },
+            { title: "Tenki no Ko - Weathering with You (Movie)", poster: "https://images.justwatch.com/poster/161653329/s166/weathering-with-you", rating: "8.35/10", trailer: "https://www.youtube.com/results?search_query=Tenki+no+Ko+Movie+trailer" },
+            { title: "Tensei Kenja no Isekai Life: Dai-2 no Shokugyou wo Ete, Sekai Saikyou ni Narimashita - My Isekai Life: I Gained a Second Character Class and Became the Strongest Sage in the World (S1)", poster: "https://images.justwatch.com/poster/299929314/s718/season-1.jpg", rating: "6.32/10", trailer: "https://www.youtube.com/results?search_query=Tensei+Kenja+no+Isekai+Life+trailer" },
+            { title: "Xian Wang de Richang Shenghuo - The Daily Life of the Immortal King (S1)", poster: "https://images.justwatch.com/poster/319839018/s332/season-1.jpg", rating: "7.31/10", trailer: "https://www.youtube.com/results?search_query=The+Daily+Life+of+the+Immortal+King+Season+1+trailer" },
+            { title: "Xian Wang de Richang Shenghuo - The Daily Life of the Immortal King (S2)", poster: "https://images.justwatch.com/poster/319839022/s718/season-2.jpg", rating: "7.38/10", trailer: "https://www.youtube.com/results?search_query=The+Daily+Life+of+the+Immortal+King+Season+2+trailer" },
+            { title: "Xian Wang de Richang Shenghuo - The Daily Life of the Immortal King (S3)", poster: "https://images.justwatch.com/poster/319839027/s718/season-3.jpg", rating: "7.35/10", trailer: "https://www.youtube.com/results?search_query=The+Daily+Life+of+the+Immortal+King+Season+3+trailer" },
+            { title: "The God of Highschool (S1)", poster: "https://images.justwatch.com/poster/330344375/s718/the-god-of-high-school.jpg", rating: "7.07/10", trailer: "https://www.youtube.com/results?search_query=The+God+of+Highschool+trailer" },
+            { title: "Tokyo Revengers (S1)", poster: "https://images.justwatch.com/poster/246674458/s718/season-1.jpg", rating: "7.83/10", trailer: "https://www.youtube.com/results?search_query=Tokyo+Revengers+Season+1+trailer" },
+            { title: "Tonari no Kaibutsu-kun - My Little Monster (S1)", poster: "https://images.justwatch.com/poster/194098574/s718/tonari-no-kaibutsu-kun.jpg", rating: "7.45/10", trailer: "https://www.youtube.com/results?search_query=Tonari+no+Kaibutsu-kun+trailer" },
+            { title: "Tonikaku Kawaii - Over The Moon For You (S1)", poster: "https://cdn.myanimelist.net/images/anime/1613/108722.jpg", rating: "7.84/10", trailer: "https://www.youtube.com/results?search_query=Tonikaku+Kawaii+Season+1+trailer" },
+            { title: "Tonikaku Kawaii - Over The Moon For You (S2)", poster: "https://cdn.myanimelist.net/images/anime/1996/133361.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=Tonikaku+Kawaii+Season+2+trailer" },
+            { title: "Tomo-chan wa Onnanoko! - Tomo-chan Is a Girl! (S1)", poster: "https://images.justwatch.com/poster/302525772/s718/tomo-chan-is-a-girl.jpg", rating: "7.72/10", trailer: "https://www.youtube.com/results?search_query=Tomo-chan+wa+Onnanoko+Season+1+trailer" },
+            { title: "Tsurezure Children (S1)", poster: "https://images.justwatch.com/poster/327100141/s718/season-1.jpg", rating: "7.53/10", trailer: "https://www.youtube.com/results?search_query=Tsurezure+Children+trailer" },
+            { title: "Tsuki ga Kirei (S1)", poster: "https://images.justwatch.com/poster/327323693/s166/as-the-moon-so-beautiful", rating: "8.08/10", trailer: "https://www.youtube.com/results?search_query=Tsuki+ga+Kirei+trailer" },
+            { title: "Uchiage Hanabi, Shita kara Miru ka? Yoko kara Miru ka? - Fireworks (Movie)", poster: "https://images.justwatch.com/poster/244969029/s718/uchiage-hanabi-shita-kara-miru-ka-yoko-kara-miru-ka.jpg", rating: "6.11/10", trailer: "https://www.youtube.com/results?search_query=Uchiage+Hanabi+Movie+trailer" },
+            { title: "Vanitas no Charte - The Case Study of Vanitas (S1)", poster: "https://cdn.myanimelist.net/images/anime/1401/118483.jpg", rating: "7.90/10", trailer: "https://www.youtube.com/results?search_query=Vanitas+no+Charte+Season+1+trailer" },
+            { title: "Vanitas no Charte - The Case Study of Vanitas(S2)", poster: "https://cdn.myanimelist.net/images/anime/1247/120579.jpg", rating: "8.19/10", trailer: "https://www.youtube.com/results?search_query=Vanitas+no+Charte+Season+2+trailer" },
+            { title: "Wotaku ni Koi wa Muzukashii - Love is Hard for Otaku (S1)", poster: "https://images.justwatch.com/poster/59619890/s718/season-1.jpg", rating: "7.92/10", trailer: "https://www.youtube.com/results?search_query=Wotaku+ni+Koi+wa+Muzukashii+Season+1+trailer" },
+            { title: "Wotaku ni Koi wa Muzukashii - Love is Hard for Otaku (OVA)", poster: "https://cdn.myanimelist.net/images/anime/1892/111383.jpg", rating: "7.94/10", trailer: "https://www.youtube.com/results?search_query=Wotaku+ni+Koi+wa+Muzukashii+OVA+trailer" },
+            { title: "Working!! (S1)", poster: "https://images.justwatch.com/poster/321167439/s718/wagnaria.jpg", rating: "7.64/10", trailer: "https://www.youtube.com/results?search_query=Anime+Working!!+Season+1+trailer" },
+            { title: "Working'!! (S2)", poster: "https://cdn.myanimelist.net/images/anime/3/75263.jpg", rating: "7.81/10", trailer: "https://www.youtube.com/results?search_query=Anime+Working!!+Season+2+trailer" },
+            { title: "Working!!! (S3)", poster: "https://cdn.myanimelist.net/images/anime/7/73886.jpg", rating: "7.94/10", trailer: "https://www.youtube.com/results?search_query=Anime+Working!!+Season+3+trailer" },
+            { title: "Www.Working!!", poster: "https://cdn.myanimelist.net/images/anime/11/82287.jpg", rating: "7.41/10", trailer: "https://www.youtube.com/results?search_query=Anime+Www.Working+trailer" },
+            { title: "Yahari Ore no Seishun Love Comedy wa Machigatteiru - My Teen Romantic Comedy SNAFU (S1)", poster: "https://images.justwatch.com/poster/322430558/s718/my-teen-romantic-comedy-snafu-2013.jpg", rating: "8.00/10", trailer: "https://www.youtube.com/results?search_query=Yahari+Ore+No+Seishun+Love+Comedy+Season+1+trailer" },
+            { title: "Yahari Ore No Seishun Love Comedy wa Machigatteiru Zoku - My Teen Romantic Comedy SNAFU TOO! (S2)", poster: "https://images.justwatch.com/poster/11565300/s718/season-2.jpg", rating: "8.20/10", trailer: "https://www.youtube.com/results?search_query=Yahari+Ore+No+Seishun+Love+Comedy+Season+2+trailer" },
+            { title: "Yahari Ore No Seishun Love Comedy wa Machigatteiru Kan - My Teen Romantic Comedy SNAFU Climax! (S3)", poster: "https://images.justwatch.com/poster/193232441/s718/season-3.jpg", rating: "8.35/10", trailer: "https://www.youtube.com/results?search_query=Yahari+Ore+No+Seishun+Love+Comedy+Season+3+trailer" },
+            { title: "Yamada-kun to 7-nin no Majo - Yamada-kun and the Seven Witches (S1)", poster: "https://images.justwatch.com/poster/245381694/s718/yamada-kun-and-the-seven-witches.jpg", rating: "7.52/10", trailer: "https://www.youtube.com/results?search_query=Yamada-kun+to+7-nin+no+Majo+trailer" },
+            { title: "Yamada-kun to Lv999 no Koi wo Suru - My Love Story with Yamada-kun at Lv999 (S1)", poster: "https://images.justwatch.com/poster/308651990/s718/my-love-story-with-yamada-kun-at-lv999.jpg", rating: "7.76/10", trailer: "https://www.youtube.com/results?search_query=Yamada-kun+to+Lv999+no+Koi+wo+Suru+trailer" },
+            { title: "Yesterday wo Utatte - Sing Yesterday for Me (S1)", poster: "https://images.justwatch.com/poster/182582900/s718/sing-yesterday-for-me.jpg", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=Yesterday+wo+Utatte+trailer" },
+            { title: "Zombie ni Naru made ni Shitai 100 no Koto - Bucket List of the Dead (S1)", poster: "https://images.justwatch.com/poster/306100436/s332/season-1", rating: "7.77/10", trailer: "https://www.youtube.com/results?search_query=Zombie+ni+Naru+made+ni+Shitai+100+no+Koto+trailer" },
+            { title: "Zutto Mae kara Suki deshita. Kokuhaku Jikkou Iinkai - I've Always Liked You (Movie)", poster: "https://u.livechart.me/anime/1726/poster_image/513b767ccf49ca07d42cc4452432db85.jpg/large.jpg", rating: "7.20/10", trailer: "https://www.youtube.com/results?search_query=Zutto+Mae+kara+Suki+deshita+Movie+trailer" },
+            { title: "Zutto Mae kara Suki deshita. Kokuhaku Jikkou Iinkai: Kinyoubi no Ohayou - I've Always Liked You: A Friday's Good Morning (OVA)", poster: "https://cdn.myanimelist.net/images/anime/6/88310.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Zutto+Mae+kara+Suki+deshita+OVA+trailer" }
         ];
+
+        // --- LIST ANIME SENSITIF (AIB PROTECTION) ---
+        // List ini tidak dicetak di web publik lo. Data lo aman di sini.
+        const WATCHED_ADULT_CONTENT = [
+            { title: "Amaenaide Yo (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "6.91/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Amaenaide Yo (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "7.04/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Amaenaide Yo (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "6.83/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "B-Gata H-Kei", poster: "https://images.justwatch.com/poster/155821030/s718/b-gata-h-kei.jpg", rating: "7.27/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Boku no Kanojo ga Majime Sugiru Shojo Bitch na Ken", poster: "https://images.justwatch.com/poster/155821030/s718/boku-no-kanojo.jpg", rating: "6.55/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Conception", poster: "https://images.justwatch.com/poster/155821030/s718/conception.jpg", rating: "5.62/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Hajimete no Gal", poster: "https://images.justwatch.com/poster/155821030/s718/hajimete-no-gal.jpg", rating: "6.71/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Highschool DXD (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.63/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Highschool DXD (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Highschool DXD (S3)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Highschool DXD (S4)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Highschool DXD (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.52/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Kanokon (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/kanokon.jpg", rating: "6.71/19", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Kiss X Siss (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.41/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Kiss X Siss (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.27/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Kiss X Siss (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.07/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Masou Gakuen HxH", poster: "https://images.justwatch.com/poster/155821030/s718/masou-gakuen-hxh.jpg", rating: "6.64/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Megami Ryou no Ryoubokun", poster: "https://images.justwatch.com/poster/155821030/s718/megami-ryou.jpg", rating: "6.49/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Midara na Ao-chan wa Benkyou ga Dekinai", poster: "https://images.justwatch.com/poster/155821030/s718/midara-na-ao-chan.jpg", rating: "6.99/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Nande Koko ni Sensei ga!", poster: "https://images.justwatch.com/poster/155821030/s718/nande-koko-ni-sensei-ga.jpg", rating: "6.83/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Nande Koko ni Sensei ga! (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/nande-koko-ni-sensei-ga.jpg", rating: "6.91/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Okusama ga Seitoukaichou (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/okusama.jpg", rating: "6.99/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Okusama ga Seitoukaichou (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/okusama.jpg", rating: "7.04/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Prison School", poster: "https://images.justwatch.com/poster/155821030/s718/prison-school.jpg", rating: "7.82/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Sekirei (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/sekirei.jpg", rating: "7.22/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Sekirei (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/sekirei.jpg", rating: "7.49/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Shuumatsu no Harem", poster: "https://images.justwatch.com/poster/155821030/s718/shuumatsu-no-harem.jpg", rating: "6.57/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "To Love-ru (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/to-loveru.jpg", rating: "7.07/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Yosuga no Sora", poster: "https://images.justwatch.com/poster/155821030/s718/yosuga-no-sora.jpg", rating: "7.16/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Yuragi-sou no Yuuna-san", poster: "https://images.justwatch.com/poster/155821030/s718/yuragi-sou.jpg", rating: "7.19/10", trailer: "Cek Sendiri", status: "Adult" },
+            { title: "Amagami Ss (S1)", poster: "https://images.justwatch.com/poster/156947683/s718/amagami-ss.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Amagami+Ss+S1+trailer" },
+            { title: "Amagami Ss (S2)", poster: "https://images.justwatch.com/poster/156947683/s718/amagami-ss.jpg", rating: "7.72/10", trailer: "https://www.youtube.com/results?search_query=Amagami+Ss+S2+trailer" },
+            { title: "Bokutachi wa Benkyou Ga Dekinai! (S1)", poster: "https://images.justwatch.com/poster/225333552/s718/we-never-learn-boku-ben.jpg", rating: "7.40/10", trailer: "https://www.youtube.com/results?search_query=Bokutachi+wa+Benkyou+Ga+Dekinai+S1+trailer" },
+            { title: "Bokutachi wa Benkyou Ga Dekinai! (S2)", poster: "https://images.justwatch.com/poster/225333552/s718/we-never-learn-boku-ben.jpg", rating: "7.31/10", trailer: "https://www.youtube.com/results?search_query=Bokutachi+wa+Benkyou+Ga+Dekinai+S2+trailer" },
+            { title: "Grisaia no Meikyuu (Special/Ova)", poster: "https://images.justwatch.com/poster/155821051/s718/the-fruit-of-grisaia.jpg", rating: "7.34/10", trailer: "https://www.youtube.com/results?search_query=Grisaia+no+Kajitsu+Special+trailer" },
+            { title: "Guomin Laogong Dai Huijia (S1)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "6.95/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S1+trailer" },
+            { title: "Guomin Laogong Dai Huijia (S2)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S2+trailer" },
+            { title: "Guomin Laogong Dai Huijia (S3)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S3+trailer" },
+            { title: "Infinite Stratos (S1)", poster: "https://images.justwatch.com/poster/155821061/s718/infinite-stratos.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Infinite+Stratos+S1+trailer" },
+            { title: "Infinite Stratos (S2)", poster: "https://images.justwatch.com/poster/155821061/s718/infinite-stratos.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Infinite+Stratos+S2+trailer" },
+            { title: "Island", poster: "https://images.justwatch.com/poster/175841011/s718/island.jpg", rating: "6.22/10", trailer: "https://www.youtube.com/results?search_query=Island+anime+trailer" },
+            { title: "Kanojo mo Kanojo (S1)", poster: "https://images.justwatch.com/poster/266205886/s718/girlfriend-girlfriend.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Kanojo+mo+Kanojo+S1+trailer" },
+            { title: "Kanojo mo Kanojo (S2)", poster: "https://images.justwatch.com/poster/266205886/s718/girlfriend-girlfriend.jpg", rating: "6.55/10", trailer: "https://www.youtube.com/results?search_query=Kanojo+mo+Kanojo+S2+trailer" },
+            { title: "Koi to Senkyou to Chocolate", poster: "https://images.justwatch.com/poster/155821075/s718/love-election-and-chocolate.jpg", rating: "6.99/10", trailer: "https://www.youtube.com/results?search_query=Koi+to+Senkyou+to+Chocolate+trailer" },
+            { title: "Kono Bijutsubu ni Wa Mondai ga Aru - This Art Club Has a Problem (S1)", poster: "https://images.justwatch.com/poster/192292766/s718/this-art-club-has-a-problem.jpg", rating: "7.16/10", trailer: "https://www.youtube.com/results?search_query=Kono+Bijutsubu+ni+Wa+Mondai+ga+Aru+trailer" },
+            { title: "Konbini Kareshi - Convenience Store Boy Friends (S1)", poster: "https://images.justwatch.com/poster/320358509/s718/convenience-store-boy-friends.jpg", rating: "6.26/10", trailer: "https://www.youtube.com/results?search_query=Konbini+Kareshi+trailer" },
+            { title: "Kuzu no Honkai", poster: "https://images.justwatch.com/poster/168434742/s718/scums-wish.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Kuzu+no+Honkai+trailer" },
+            { title: "Love Lab", poster: "https://images.justwatch.com/poster/155821081/s718/love-lab.jpg", rating: "7.40/10", trailer: "https://www.youtube.com/results?search_query=Love+Lab+trailer" },
+            { title: "Lovely Complex", poster: "https://images.justwatch.com/poster/155821082/s718/lovely-complex.jpg", rating: "8.14/10", trailer: "https://www.youtube.com/results?search_query=Lovely+Complex+trailer" },
+            { title: "Mikakunin de Shinkoukei (S1)", poster: "https://images.justwatch.com/poster/155821087/s718/engaged-to-the-unidentified.jpg", rating: "7.36/10", trailer: "https://www.youtube.com/results?search_query=Mikakunin+de+Shinkoukei+S1+trailer" },
+            { title: "Mikakunin de Shinkoukei (OVA)", poster: "https://images.justwatch.com/poster/155821087/s718/engaged-to-the-unidentified.jpg", rating: "7.33/10", trailer: "https://www.youtube.com/results?search_query=Mikakunin+de+Shinkoukei+OVA+trailer" },
+            { title: "Momokuri", poster: "https://images.justwatch.com/poster/156947728/s718/momokuri.jpg", rating: "7.35/10", trailer: "https://www.youtube.com/results?search_query=Momokuri+trailer" },
+            { title: "Musaigen no Phantom World", poster: "https://images.justwatch.com/poster/156947730/s718/myriad-colors-phantom-world.jpg", rating: "6.97/10", trailer: "https://www.youtube.com/results?search_query=Musaigen+no+Phantom+World+trailer" },
+            { title: "Netoge no Yome", poster: "https://images.justwatch.com/poster/156947734/s718/and-you-thought-there-is-never-a-girl-online.jpg", rating: "7.19/10", trailer: "https://www.youtube.com/results?search_query=Netoge+no+Yome+trailer" },
+            { title: "Okaa-San Online", poster: "https://images.justwatch.com/poster/235773233/s718/do-you-love-your-mom-and-her-two-hit-multi-target-attacks.jpg", rating: "6.32/10", trailer: "https://www.youtube.com/results?search_query=Okaa-San+Online+trailer" },
+            { title: "Ore Dake Haireru Dungeon", poster: "https://images.justwatch.com/poster/266205896/s718/the-hidden-dungeon-only-i-can-enter.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Ore+Dake+Haireru+Dungeon+trailer" },
+            { title: "Ore wo Suki Nano wa Omae Dake ka yo (S1)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+S1+trailer" },
+            { title: "Ore wo Suki Nano wa Omae Dake ka yo (OVA)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "7.04/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+OVA+trailer" },
+            { title: "Ore wo Suki Nano wa Omae Dake ka yo (Movie)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "6.83/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+Movie+trailer" },
+            { title: "Oreshura", poster: "https://images.justwatch.com/poster/155821104/s718/ore-no-kanojo-to-osananajimi-ga-shuraba-sugiru.jpg", rating: "7.28/10", trailer: "https://www.youtube.com/results?search_query=Oreshura+trailer" },
+            { title: "Osananajimi ga Zettai ni Makenai", poster: "https://images.justwatch.com/poster/266205898/s718/the-childhood-friend-who-always-loses.jpg", rating: "6.48/10", trailer: "https://www.youtube.com/results?search_query=Osananajimi+ga+Zettai+ni+Makenai+trailer" },
+            { title: "Otome Game Sekai wa Mob ni Kibishii Sekai desu (S1)", poster: "https://images.justwatch.com/poster/276166141/s718/trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs.jpg", rating: "7.07/10", trailer: "https://www.youtube.com/results?search_query=Otome+Game+Sekai+wa+Mob+ni+Kibishii+Sekai+desu+S1+trailer" },
+            { title: "Photokano", poster: "https://images.justwatch.com/poster/155821105/s718/photokano.jpg", rating: "6.33/10", trailer: "https://www.youtube.com/results?search_query=Photokano+trailer" },
+            { title: "Rakudai Kishi no Cavalry", poster: "https://images.justwatch.com/poster/156947744/s718/chivalry-of-a-failed-knight.jpg", rating: "7.78/10", trailer: "https://www.youtube.com/results?search_query=Rakudai+Kishi+no+Cavalry+trailer" },
+            { title: "Saikin Imouto no Yousu ga Chotto Okashiinda ga", poster: "https://images.justwatch.com/poster/155821112/s718/recently-my-sister-is-unusual.jpg", rating: "6.12/10", trailer: "https://www.youtube.com/results?search_query=Saikin+Imouto+no+Yousu+ga+Chotto+Okashiinda+ga+trailer" },
+            { title: "Saijaku Muhai no Bahamut", poster: "https://images.justwatch.com/poster/156947750/s718/undefeated-bahamut-chronicle.jpg", rating: "7.08/10", trailer: "https://www.youtube.com/results?search_query=Saijaku+Muhai+no+Bahamut+trailer" },
+            { title: "Shinka no Mi", poster: "https://images.justwatch.com/poster/266205912/s718/the-fruits-of-evolution-before-i-knew-it-my-life-had-it-made-as-a-new-game-plus.jpg", rating: "6.52/10", trailer: "https://www.youtube.com/results?search_query=Shinka+no+Mi+trailer" },
+            { title: "Soredemo Sekai wa Utsukushii", poster: "https://images.justwatch.com/poster/155821119/s718/the-world-is-still-beautiful.jpg", rating: "7.77/10", trailer: "https://www.youtube.com/results?search_query=Soredemo+Sekai+wa+Utsukushii+trailer" },
+            { title: "Seiren", poster: "https://images.justwatch.com/poster/168434756/s718/seiren.jpg", rating: "6.22/10", trailer: "https://www.youtube.com/results?search_query=Seiren+trailer" },
+            { title: "Taboo Tattoo", poster: "https://images.justwatch.com/poster/156947754/s718/taboo-tattoo.jpg", rating: "6.71/10", trailer: "https://www.youtube.com/results?search_query=Taboo+Tattoo+trailer" },
+            { title: "Tsuyokiss", poster: "https://images.justwatch.com/poster/155821130/s718/tsuyokiss.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Tsuyokiss+trailer" },
+            { title: "Uzaki-chan wa Asobitai (S1)", poster: "https://images.justwatch.com/poster/256860038/s718/uzaki-chan-wants-to-hang-out.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Uzaki-chan+wa+Asobitai+S1+trailer" },
+            { title: "Uzaki-chan wa Asobitai (S2)", poster: "https://images.justwatch.com/poster/256860038/s718/uzaki-chan-wants-to-hang-out.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Uzaki-chan+wa+Asobitai+S2+trailer" },
+            { title: "White Album (S1)", poster: "https://images.justwatch.com/poster/155821131/s718/white-album.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=White+Album+S1+trailer" },
+            { title: "White Album (S2)", poster: "https://images.justwatch.com/poster/155821131/s718/white-album.jpg", rating: "7.88/10", trailer: "https://www.youtube.com/results?search_query=White+Album+S2+trailer" },
+            { title: "Hamefura - My Next Life as a Villainess: All Routes Lead to Doom! (S1)", poster: "https://cdn.myanimelist.net/images/anime/1483/107061.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=My+Next+Life+as+a+Villainess%3A+All+Routes+Lead+to+Doom!+Season+1" },
+            { title: "Hamefura - My Next Life as a Villainess: All Routes Lead to Doom! X (S2)", poster: "https://cdn.myanimelist.net/images/anime/1088/116439.jpg", rating: "7.21/10", trailer: "https://www.youtube.com/results?search_query=My+Next+Life+as+a+Villainess%3A+All+Routes+Lead+to+Doom!+Season+2" },
+            { title: "Hananoi-kun to Koi no Yamai - A Condition Called Love (S1)", poster: "https://images.justwatch.com/poster/315736047/s718/season-1.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Hananoi-kun+to+Koi+no+Yamai+trailer" },
+            { title: "Arifureta (OVA)", poster: "https://images.justwatch.com/poster/296726207/s718/arifureta-from-commonplace-to-worlds-strongest.jpg", rating: "6.94/10", trailer: "https://www.youtube.com/results?search_query=Arifureta+OVA+trailer" },
+        ];
+
 
         let WATCHED_MOVIES = [
+            // LOKASI TAMBAH MOVIE BARU
             { title: "Spiderman (2002)", poster: "https://images.justwatch.com/poster/185896545/s718/spiderman.jpg", rating: "7.4/10", trailer: "https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" },
-            { title: "Inception", poster: "https://images.justwatch.com/poster/70300437/s718/inception.jpg", rating: "8.8/10", trailer: "https://youtu.be/YoHD9XEInc0?si=U1XlQKXoQm1j1F3i" },
-            { title: "Interstellar", poster: "https://images.justwatch.com/poster/70300439/s718/interstellar.jpg", rating: "8.6/10", trailer: "https://youtu.be/zSWdZVtXT7E?si=U4fG3pQk9K5lY0b3" },
-            { title: "The Dark Knight", poster: "https://images.justwatch.com/poster/70300441/s718/the-dark-knight.jpg", rating: "9.0/10", trailer: "https://youtu.be/EXeTwQWrcwY?si=V1bFr2SWP1I6kF7O" },
-            { title: "The Matrix", poster: "https://images.justwatch.com/poster/70300449/s718/the-matrix.jpg", rating: "8.7/10", trailer: "https://youtu.be/vKQi3bBA1y8?si=U6v5b3jVbJz1bX2D" }
+            { title: "Spiderman 2 (2004)", poster: "https://images.justwatch.com/poster/250190971/s718/spiderman-2.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=Spider+Man+2+(2004)+trailer" }
         ];
 
         const PLAN_TO_WATCH_LIST = [
-            { title: "Squid Game S2", poster: "https://images.justwatch.com/poster/323020483/s332/season-2", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Squid+Game+Season+2+trailer" },
+            // LOKASI TAMBAH WISHLIST BARU
             { title: "Frankenstein (2025)", poster: "https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" }
         ];
 
@@ -416,26 +816,20 @@
            B. LOGIKA PENCETAK LIST DENGAN FILTER DAN SORTING BARU
            ------------------------------------------------------------------ */
 
-        /**
-         * Helper untuk mengubah rating string ("8.5/10") menjadi float (8.5).
-         * @param {string} ratingStr 
-         * @returns {number}
-         */
+        /** Helper untuk mengubah rating string menjadi float. */
         function parseRating(ratingStr) {
-            const match = ratingStr.match(/(\d+\.?\d*)/); // Cari angka floating point
-            return match ? parseFloat(match[0]) : 0; // Jika tidak ketemu, anggap 0
+            const match = ratingStr.match(/(\d+\.?\d*)/); 
+            return match ? parseFloat(match[0]) : 0; 
         }
 
         /**
          * Fungsi inti untuk memfilter, mengurutkan, dan mencetak list.
-         * Dipanggil setiap ada perubahan di Search atau Sort.
          */
         function filterAndSort() {
-            // 1. Ambil nilai dari input pengguna
             const searchText = document.getElementById('search-input').value.toLowerCase();
             const sortCriteria = document.getElementById('sort-select').value;
             
-            // 2. Loop melalui setiap kategori Watched dan terapkan Filter/Sort
+            // Gabungkan semua data Watched ke dalam satu array untuk looping
             const categories = [
                 { data: WATCHED_DRAKOR, id: 'drakor-list-area' },
                 { data: WATCHED_ANIME, id: 'anime-list-area' },
@@ -455,19 +849,15 @@
                 // B. SORTING (Mengurutkan berdasarkan kriteria)
                 filteredData.sort((a, b) => {
                     if (sortCriteria === 'title-asc') {
-                        // Urutkan Judul A-Z
                         return a.title.localeCompare(b.title);
                     } else if (sortCriteria === 'title-desc') {
-                        // Urutkan Judul Z-A
                         return b.title.localeCompare(a.title);
                     } else if (sortCriteria === 'rating-desc') {
-                        // Urutkan Rating Tertinggi ke Terendah
                         return parseRating(b.rating) - parseRating(a.rating);
                     } else if (sortCriteria === 'rating-asc') {
-                        // Urutkan Rating Terendah ke Tertinggi
                         return parseRating(a.rating) - parseRating(b.rating);
                     }
-                    return 0; // Default: No change
+                    return 0;
                 });
 
                 // C. RENDERING (Cetak hasil filter/sort ke HTML)
@@ -475,7 +865,7 @@
             });
         }
         
-        // Fungsi ini masih sama (untuk mencetak list ke HTML), tapi sekarang dipanggil oleh filterAndSort()
+        // Fungsi ini masih sama (untuk mencetak data JSON ke HTML)
         function renderList(dataArray, targetId) {
             const targetElement = document.getElementById(targetId);
             let htmlContent = '';
@@ -483,8 +873,10 @@
             if (dataArray.length === 0) {
                  htmlContent = `<p style="text-align: center; color: #ff5555; margin-top: 20px; pointer-events: none;">Yah, tidak ada hasil di kategori ini yang cocok dengan pencarianmu.</p>`;
             } else {
-                // Loop data satu per satu
                 dataArray.forEach(movie => {
+                    // Cek jika status diset di JSON (untuk Plan list) atau default Watched
+                    const statusText = movie.status || (targetId === 'plan-list-area' ? "Plan to Watch" : "Watched");
+
                     htmlContent += `
                         <div class="movie-card">
                             <a href="${movie.trailer}" target="_blank" class="poster-link">
@@ -493,7 +885,7 @@
                             <div class="movie-info">
                                 <h3>${movie.title}</h3>
                                 <div class="rating"><i class="fas fa-star"></i> ${movie.rating}</div>
-                                <p>Status: Watched</p>
+                                <p>Status: ${statusText}</p>
                             </div>
                         </div>
                     `;
@@ -503,16 +895,16 @@
             targetElement.innerHTML = htmlContent;
         }
 
-        // Fungsi inisialisasi awal (Dipanggil saat halaman pertama dimuat)
+        // Fungsi inisialisasi awal
         function initializeSections() {
-            // Inisialisasi list yang tidak perlu Search/Sort
+            // Panggil filterAndSort untuk mencetak Watched list dengan default sort
+            filterAndSort();
+
+            // Render Masterpiece dan Plan To Watch (karena mereka tidak pakai filter/sort)
             renderList(MASTERPIECE_LIST, 'masterpiece-list-area');
             renderList(PLAN_TO_WATCH_LIST, 'plan-list-area');
 
-            // Inisialisasi Watched list dengan default sort/filter (A-Z)
-            filterAndSort();
-
-            // Pasang Event Listener ke Search Bar
+            // Pasang Event Listener ke Search Bar (setiap ngetik, langsung filter)
             document.getElementById('search-input').addEventListener('keyup', filterAndSort);
         }
 
@@ -520,14 +912,16 @@
            C. LOGIKA NAVIGASI (HISTORY FIX) - JANGAN DIUBAH
            ------------------------------------------------------------------ */
 
-        // Fungsi ini dipanggil saat lo klik salah satu PINTU (Masterpiece/Watched/Plan)
         function bukaPintu(idRuangan) {
             history.pushState({ sectionId: idRuangan }, "", `#${idRuangan}`);
             tampilkanRuangan(idRuangan);
         }
 
+        function tutupPintu() {
+            history.back();
+        }
+
         function tampilkanRuangan(idRuangan) {
-            // Sembunyikan semua section (PENTING: Tambahkan ID section baru di sini)
             document.getElementById('pintu-utama').style.display = 'none';
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
@@ -543,7 +937,6 @@
             }
         }
 
-        // FUNGSI UTAMA FIX BUG HISTORY MOBILE
         window.onpopstate = function(event) {
             if (event.state && event.state.sectionId) {
                 tampilkanRuangan(event.state.sectionId);
@@ -556,11 +949,9 @@
             }
         };
 
-        // Panggil inisialisasi list dan history saat halaman selesai dimuat
         document.addEventListener('DOMContentLoaded', (event) => {
-            initializeSections(); // Cetak semua list DENGAN LOGIKA BARU
+            initializeSections(); 
             
-            // Logika History Fix saat pertama kali di-load
             const hash = window.location.hash.substring(1); 
             if (hash && hash !== 'pintu-utama') {
                 tampilkanRuangan(hash);

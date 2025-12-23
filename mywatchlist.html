@@ -15,18 +15,18 @@
            2. CUSTOM SCROLLBAR (FIXED V3)
            ================================================================= */
         ::-webkit-scrollbar {
-            width: 12px; /* Lebar pas, gak kekecilan */
+            width: 12px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f0f0f; /* Warna trek gelap */
+            background: #0f0f0f;
         }
         ::-webkit-scrollbar-thumb {
-            background-color: #555; /* Warna batang default (Abu terang dikit) */
-            border-radius: 10px;    /* Membulat */
-            border: 2px solid #0f0f0f; /* Border biar kelihatan 'mengambang' */
+            background-color: #555;
+            border-radius: 10px;
+            border: 2px solid #0f0f0f;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background-color: #ffca28 !important; /* WAJIB EMAS SAAT DISENTUH (Pakai !important biar maksa) */
+            background-color: #ffca28 !important;
         }
 
         /* =================================================================
@@ -49,8 +49,9 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 40px 20px;
+            padding: 40px 20px 0 20px; /* Padding bawah dihapus biar footer mepet bawah */
             overflow-x: hidden;
+            box-sizing: border-box; /* Penting biar padding gak nambah lebar */
         }
 
         /* --- FITUR DYNAMIC BACKGROUND --- */
@@ -73,8 +74,10 @@
             animation: fadeInUp 1s ease-out;
             position: relative;
             z-index: 1;
-            /* Biar Footer gak nempel konten terakhir */
-            padding-bottom: 20px; 
+            /* UPDATE FOOTER: Flex 1 bikin container menuhin sisa layar, dorong footer ke bawah */
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
         }
         
         h1, h2, h3, p, span, .rating { user-select: none; pointer-events: none; }
@@ -139,18 +142,21 @@
         .nav-pill { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 10px 5px; border-radius: 10px; font-size: 10px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
         .nav-pill:active { transform: scale(0.9); }
 
-        /* --- FOOTER STYLE (BARU) --- */
+        /* --- FOOTER STYLE (UPDATED) --- */
         .site-footer {
-            margin-top: 50px;
+            margin-top: 50px auto 0 auto; /* Dorong footer ke paling bawah */
             padding: 20px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
             font-size: 12px;
             color: #888;
+            width: fit-content; /* panjang garis footernya */
+            min-width: 150px; /* INI KUNCINYA: Biar garisnya gak bablas selebar layar */
+            /* Karena container flex:1, footer otomatis kedorong ke paling bawah */
         }
         .site-footer p {
             margin: 5px 0;
-            pointer-events: auto; /* Biar bisa di-copy teksnya kalau mau */
+            pointer-events: auto; 
         }
         .site-footer i { color: #ff4b2b; }
 
@@ -159,11 +165,79 @@
         #scrollToTopBtn:hover { background-color: #ffca28; transform: scale(1.1); }
         #scrollToTopBtn:active { transform: scale(0.9); }
 
+        /* =================================================================
+           4. NEON PROGRESS BAR & SEARCH COUNTER
+           ================================================================= */
+        
+        /* Neon Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px; 
+            background: linear-gradient(90deg, #ffca28, #ff6b6b, #00f2fe); 
+            width: 0%; 
+            z-index: 9999; 
+            box-shadow: 0 0 15px rgba(255, 202, 40, 0.8); 
+            border-radius: 0 2px 2px 0;
+            transition: width 0.1s ease-out;
+            display: none; /* Default Hidden, nanti JS yang atur munculnya */
+        }
+
+        /* Search Counter Text */
+        #search-counter {
+            font-size: 11px;
+            color: #888;
+            margin: 8px 0 0 10px; 
+            font-style: italic;
+            letter-spacing: 0.5px;
+            animation: fadeInContent 0.3s ease;
+        }
+
         .fade-in { animation: fadeInContent 0.5s ease-in; }
         @keyframes fadeInContent { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* =================================================================
+           5. CATEGORY ACCENTS & HOVER SHINE (PURE AESTHETIC)
+           ================================================================= */
+
+        /* Kasih garis tipis di kiri kartu sesuai kategori biar gampang dibedain */
+        #drakor-list-area .movie-card { border-left: 4px solid #0095f6; }
+        #anime-list-area .movie-card { border-left: 4px solid #ff4b2b; }
+        #movies-list-area .movie-card { border-left: 4px solid #00f2fe; }
+        #masterpiece-list-area .movie-card { border-left: 4px solid #ffca28; border-right: 1px solid #ffca28; }
+
+        /* Efek Glow saat kartu di-hover (biar lebih "hidup") */
+        #drakor-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(0, 149, 246, 0.3); }
+        #anime-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(255, 75, 43, 0.3); }
+        #movies-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); }
+
+        /* Micro-interaction: Poster sedikit nge-zoom pas di-hover */
+        .movie-card:hover .movie-poster {
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+        }
+        .movie-poster { transition: transform 0.3s ease; }
+
+        /* Efek Pantulan Cahaya (Shine) di kartu saat di-hover */
+        .movie-card { position: relative; overflow: hidden; }
+        .movie-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: none;
+        }
+        .movie-card:hover::after {
+            left: 100%;
+            transition: all 0.6s ease;
+        }
     </style>
 </head>
 <body>
+
+    <div id="progress-bar"></div>
 
     <div id="dynamic-bg"></div>
 
@@ -218,7 +292,8 @@
             <div class="controls-area">
                 <div class="search-box">
                     <i class="fas fa-search search-icon"></i>
-                    <input type="text" id="search-input" placeholder="Cari Film/Series...">
+                    <input type="text" id="search-input" placeholder="Cari Film/Series..." onkeyup="filterAndSort()">
+                    <p id="search-counter" style="display: none;">Menampilkan semua koleksi</p>
                 </div>
                 <select id="sort-select" onchange="filterAndSort()">
                     <option value="title-asc">Urutkan: Judul (A-Z)</option>
@@ -252,9 +327,9 @@
     </div>
 
     <div class="site-footer">
-            <p>Engineered by <strong>Airlangga</strong> <i class="fas fa-film" style="margin-left: 5px;"></i></p>
-            <p style="opacity: 0.5; font-size: 10px; letter-spacing: 2px;">PERSONAL ARCHIVE © 2025</p>
-        </div>
+        <p>Engineered by <strong>Airlangga</strong> <i class="fas fa-film" style="margin-left: 5px;"></i></p>
+        <p style="opacity: 0.5; font-size: 10px; letter-spacing: 2px;">PERSONAL ARCHIVE © 2025</p>
+    </div>
 
     <button id="scrollToTopBtn" onclick="topFunction()" title="Go to top">
         <i class="fas fa-arrow-up"></i>
@@ -262,14 +337,13 @@
 
     <script>
         // ================================================================
-        // A. DATA SEMENTARA (PASTE DATA LENGKAP LO DI SINI!)
+        // A. DATA SEMUA FILM DI SINI (PASTE DATA CADANGAN LO DI SINI)
         // ================================================================
 
         const MASTERPIECE_LIST = [
             { title: "Your Name", poster: "https://images.justwatch.com/poster/201594223/s718/your-name.jpg", rating: "10/10", trailer: "https://youtu.be/xU47nhruN-Q" }
         ];
 
-        // --- COPY & PASTE LIST WATCHED_DRAKOR LO DISINI ---
         let WATCHED_DRAKOR = [
             { title: "18 Again", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyHCWnOyULzE4cULGC62JiUwzNXmgd6alaiQ&s", rating: "8.1/10", trailer: "https://www.youtube.com/results?search_query=18+Again+trailer" },
             { title: "A-Teen", season: "Season 1", sortTitle: "A-Teen 01", poster: "https://upload.wikimedia.org/wikipedia/id/b/b1/A_TEEN_2018.jpg", rating: "7.6/10", trailer: "https://www.youtube.com/results?search_query=A-Teen+2018+trailer" },
@@ -325,7 +399,6 @@
             { title: "W (Two Worlds)", poster: "https://images.justwatch.com/poster/179461818/s718/w-two-worlds.jpg", rating: "8.0/10", trailer: "https://www.youtube.com/results?search_query=W+Two+Worlds+trailer" }
         ];
 
-        // --- COPY & PASTE LIST WATCHED_ANIME LO DISINI ---
         let WATCHED_ANIME = [
             { title: "3D Kanojo: Real Girl", season: "Season 1", sortTitle: "3D Kanojo 01", poster: "https://images.justwatch.com/poster/254009851/s332/season-1", rating: "6.86/10", trailer: "https://www.youtube.com/results?search_query=3D+Kanojo+Season+1+trailer" },
             { title: "3D Kanojo: Real Girl", season: "Season 2", sortTitle: "3D Kanojo 02", poster: "https://images.justwatch.com/poster/102220439/s332/season-2", rating: "7.66/10", trailer: "https://www.youtube.com/results?search_query=3D+Kanojo+Season+2+trailer" },
@@ -644,7 +717,6 @@
             { title: "I've Always Liked You", season: "OVA", sortTitle: "Zutto Mae kara Suki deshita 02", poster: "https://cdn.myanimelist.net/images/anime/6/88310.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Zutto+Mae+kara+Suki+deshita+OVA+trailer" }
         ];
 
-        // --- COPY & PASTE LIST WATCHED_MOVIES LO DISINI ---
         let WATCHED_MOVIES = [
             { title: "Spiderman (2002)", poster: "https://images.justwatch.com/poster/185896545/s718/spiderman.jpg", rating: "7.4/10", trailer: "https://youtu.be/t06RUxPbp_c?si=4NbwfTi8RHFc5oUy" },
             { title: "Spiderman 2 (2004)", poster: "https://images.justwatch.com/poster/250190971/s718/spiderman-2.jpg", rating: "7.3/10", trailer: "https://www.youtube.com/results?search_query=Spider+Man+2+(2004)+trailer" },
@@ -658,90 +730,8 @@
         ];
 
         const PLAN_TO_WATCH_LIST = [
-            { title: "Frankenstein (2025)", poster: "https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" }
+             { title: "Frankenstein (2025)", poster: "https://images.justwatch.com/poster/336393313/s718/frankenstein-0.jpg", rating: "Upcoming (Netflix)", trailer: "https://www.youtube.com/results?search_query=Frankenstein+2025+trailer" }
         ];
-
-        const WATCHED_ADULT_CONTENT = [
-            { title: "Amaenaide Yo (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "6.91/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Amaenaide Yo (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "7.04/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Amaenaide Yo (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/amaenaide-yo.jpg", rating: "6.83/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "B-Gata H-Kei", poster: "https://images.justwatch.com/poster/155821030/s718/b-gata-h-kei.jpg", rating: "7.27/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Boku no Kanojo ga Majime Sugiru Shojo Bitch na Ken", poster: "https://images.justwatch.com/poster/155821030/s718/boku-no-kanojo.jpg", rating: "6.55/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Conception", poster: "https://images.justwatch.com/poster/155821030/s718/conception.jpg", rating: "5.62/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Hajimete no Gal", poster: "https://images.justwatch.com/poster/155821030/s718/hajimete-no-gal.jpg", rating: "6.71/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Highschool DXD (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.63/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Highschool DXD (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Highschool DXD (S3)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Highschool DXD (S4)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.88/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Highschool DXD (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/highschool-dxd.jpg", rating: "7.52/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Kanokon (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/kanokon.jpg", rating: "6.71/19", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Kiss X Siss (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.41/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Kiss X Siss (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.27/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Kiss X Siss (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/kiss-x-siss.jpg", rating: "7.07/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Masou Gakuen HxH", poster: "https://images.justwatch.com/poster/155821030/s718/masou-gakuen-hxh.jpg", rating: "6.64/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Megami Ryou no Ryoubokun", poster: "https://images.justwatch.com/poster/155821030/s718/megami-ryou.jpg", rating: "6.49/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Midara na Ao-chan wa Benkyou ga Dekinai", poster: "https://images.justwatch.com/poster/155821030/s718/midara-na-ao-chan.jpg", rating: "6.99/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Nande Koko ni Sensei ga!", poster: "https://images.justwatch.com/poster/155821030/s718/nande-koko-ni-sensei-ga.jpg", rating: "6.83/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Nande Koko ni Sensei ga! (OVA)", poster: "https://images.justwatch.com/poster/155821030/s718/nande-koko-ni-sensei-ga.jpg", rating: "6.91/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Okusama ga Seitoukaichou (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/okusama.jpg", rating: "6.99/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Okusama ga Seitoukaichou (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/okusama.jpg", rating: "7.04/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Prison School", poster: "https://images.justwatch.com/poster/155821030/s718/prison-school.jpg", rating: "7.82/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Sekirei (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/sekirei.jpg", rating: "7.22/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Sekirei (S2)", poster: "https://images.justwatch.com/poster/155821030/s718/sekirei.jpg", rating: "7.49/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Shuumatsu no Harem", poster: "https://images.justwatch.com/poster/155821030/s718/shuumatsu-no-harem.jpg", rating: "6.57/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "To Love-ru (S1)", poster: "https://images.justwatch.com/poster/155821030/s718/to-loveru.jpg", rating: "7.07/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Yosuga no Sora", poster: "https://images.justwatch.com/poster/155821030/s718/yosuga-no-sora.jpg", rating: "7.16/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Yuragi-sou no Yuuna-san", poster: "https://images.justwatch.com/poster/155821030/s718/yuragi-sou.jpg", rating: "7.19/10", trailer: "Cek Sendiri", status: "Adult" },
-            { title: "Amagami Ss (S1)", poster: "https://images.justwatch.com/poster/156947683/s718/amagami-ss.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Amagami+Ss+S1+trailer" },
-            { title: "Amagami Ss (S2)", poster: "https://images.justwatch.com/poster/156947683/s718/amagami-ss.jpg", rating: "7.72/10", trailer: "https://www.youtube.com/results?search_query=Amagami+Ss+S2+trailer" },
-            { title: "Bokutachi wa Benkyou Ga Dekinai! (S1)", poster: "https://images.justwatch.com/poster/225333552/s718/we-never-learn-boku-ben.jpg", rating: "7.40/10", trailer: "https://www.youtube.com/results?search_query=Bokutachi+wa+Benkyou+Ga+Dekinai+S1+trailer" },
-            { title: "Bokutachi wa Benkyou Ga Dekinai! (S2)", poster: "https://images.justwatch.com/poster/225333552/s718/we-never-learn-boku-ben.jpg", rating: "7.31/10", trailer: "https://www.youtube.com/results?search_query=Bokutachi+wa+Benkyou+Ga+Dekinai+S2+trailer" },
-            { title: "Grisaia no Meikyuu (Special/Ova)", poster: "https://images.justwatch.com/poster/155821051/s718/the-fruit-of-grisaia.jpg", rating: "7.34/10", trailer: "https://www.youtube.com/results?search_query=Grisaia+no+Kajitsu+Special+trailer" },
-            { title: "Guomin Laogong Dai Huijia (S1)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "6.95/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S1+trailer" },
-            { title: "Guomin Laogong Dai Huijia (S2)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S2+trailer" },
-            { title: "Guomin Laogong Dai Huijia (S3)", poster: "https://images.justwatch.com/poster/155821054/s718/bringing-the-nations-husband-home.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Guomin+Laogong+Dai+Huijia+S3+trailer" },
-            { title: "Infinite Stratos (S1)", poster: "https://images.justwatch.com/poster/155821061/s718/infinite-stratos.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Infinite+Stratos+S1+trailer" },
-            { title: "Infinite Stratos (S2)", poster: "https://images.justwatch.com/poster/155821061/s718/infinite-stratos.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Infinite+Stratos+S2+trailer" },
-            { title: "Island", poster: "https://images.justwatch.com/poster/175841011/s718/island.jpg", rating: "6.22/10", trailer: "https://www.youtube.com/results?search_query=Island+anime+trailer" },
-            { title: "Kanojo mo Kanojo (S1)", poster: "https://images.justwatch.com/poster/266205886/s718/girlfriend-girlfriend.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Kanojo+mo+Kanojo+S1+trailer" },
-            { title: "Kanojo mo Kanojo (S2)", poster: "https://images.justwatch.com/poster/266205886/s718/girlfriend-girlfriend.jpg", rating: "6.55/10", trailer: "https://www.youtube.com/results?search_query=Kanojo+mo+Kanojo+S2+trailer" },
-            { title: "Koi to Senkyou to Chocolate", poster: "https://images.justwatch.com/poster/155821075/s718/love-election-and-chocolate.jpg", rating: "6.99/10", trailer: "https://www.youtube.com/results?search_query=Koi+to+Senkyou+to+Chocolate+trailer" },
-            { title: "Kono Bijutsubu ni Wa Mondai ga Aru - This Art Club Has a Problem (S1)", poster: "https://images.justwatch.com/poster/192292766/s718/this-art-club-has-a-problem.jpg", rating: "7.16/10", trailer: "https://www.youtube.com/results?search_query=Kono+Bijutsubu+ni+Wa+Mondai+ga+Aru+trailer" },
-            { title: "Konbini Kareshi - Convenience Store Boy Friends (S1)", poster: "https://images.justwatch.com/poster/320358509/s718/convenience-store-boy-friends.jpg", rating: "6.26/10", trailer: "https://www.youtube.com/results?search_query=Konbini+Kareshi+trailer" },
-            { title: "Kuzu no Honkai", poster: "https://images.justwatch.com/poster/168434742/s718/scums-wish.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Kuzu+no+Honkai+trailer" },
-            { title: "Love Lab", poster: "https://images.justwatch.com/poster/155821081/s718/love-lab.jpg", rating: "7.40/10", trailer: "https://www.youtube.com/results?search_query=Love+Lab+trailer" },
-            { title: "Lovely Complex", poster: "https://images.justwatch.com/poster/155821082/s718/lovely-complex.jpg", rating: "8.14/10", trailer: "https://www.youtube.com/results?search_query=Lovely+Complex+trailer" },
-            { title: "Mikakunin de Shinkoukei (S1)", poster: "https://images.justwatch.com/poster/155821087/s718/engaged-to-the-unidentified.jpg", rating: "7.36/10", trailer: "https://www.youtube.com/results?search_query=Mikakunin+de+Shinkoukei+S1+trailer" },
-            { title: "Mikakunin de Shinkoukei (OVA)", poster: "https://images.justwatch.com/poster/155821087/s718/engaged-to-the-unidentified.jpg", rating: "7.33/10", trailer: "https://www.youtube.com/results?search_query=Mikakunin+de+Shinkoukei+OVA+trailer" },
-            { title: "Momokuri", poster: "https://images.justwatch.com/poster/156947728/s718/momokuri.jpg", rating: "7.35/10", trailer: "https://www.youtube.com/results?search_query=Momokuri+trailer" },
-            { title: "Musaigen no Phantom World", poster: "https://images.justwatch.com/poster/156947730/s718/myriad-colors-phantom-world.jpg", rating: "6.97/10", trailer: "https://www.youtube.com/results?search_query=Musaigen+no+Phantom+World+trailer" },
-            { title: "Netoge no Yome", poster: "https://images.justwatch.com/poster/156947734/s718/and-you-thought-there-is-never-a-girl-online.jpg", rating: "7.19/10", trailer: "https://www.youtube.com/results?search_query=Netoge+no+Yome+trailer" },
-            { title: "Okaa-San Online", poster: "https://images.justwatch.com/poster/235773233/s718/do-you-love-your-mom-and-her-two-hit-multi-target-attacks.jpg", rating: "6.32/10", trailer: "https://www.youtube.com/results?search_query=Okaa-San+Online+trailer" },
-            { title: "Ore Dake Haireru Dungeon", poster: "https://images.justwatch.com/poster/266205896/s718/the-hidden-dungeon-only-i-can-enter.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Ore+Dake+Haireru+Dungeon+trailer" },
-            { title: "Ore wo Suki Nano wa Omae Dake ka yo (S1)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "7.49/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+S1+trailer" },
-            { title: "Ore wo Suki Nano wa Omae Dake ka yo (OVA)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "7.04/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+OVA+trailer" },
-            { title: "Ore wo Suki Nano wa Omae Dake ka yo (Movie)", poster: "https://images.justwatch.com/poster/235773235/s718/oresuki-are-you-the-only-one-who-loves-me.jpg", rating: "6.83/10", trailer: "https://www.youtube.com/results?search_query=Ore+wo+Suki+Nano+wa+Omae+Dake+ka+yo+Movie+trailer" },
-            { title: "Oreshura", poster: "https://images.justwatch.com/poster/155821104/s718/ore-no-kanojo-to-osananajimi-ga-shuraba-sugiru.jpg", rating: "7.28/10", trailer: "https://www.youtube.com/results?search_query=Oreshura+trailer" },
-            { title: "Osananajimi ga Zettai ni Makenai", poster: "https://images.justwatch.com/poster/266205898/s718/the-childhood-friend-who-always-loses.jpg", rating: "6.48/10", trailer: "https://www.youtube.com/results?search_query=Osananajimi+ga+Zettai+ni+Makenai+trailer" },
-            { title: "Otome Game Sekai wa Mob ni Kibishii Sekai desu (S1)", poster: "https://images.justwatch.com/poster/276166141/s718/trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs.jpg", rating: "7.07/10", trailer: "https://www.youtube.com/results?search_query=Otome+Game+Sekai+wa+Mob+ni+Kibishii+Sekai+desu+S1+trailer" },
-            { title: "Photokano", poster: "https://images.justwatch.com/poster/155821105/s718/photokano.jpg", rating: "6.33/10", trailer: "https://www.youtube.com/results?search_query=Photokano+trailer" },
-            { title: "Rakudai Kishi no Cavalry", poster: "https://images.justwatch.com/poster/156947744/s718/chivalry-of-a-failed-knight.jpg", rating: "7.78/10", trailer: "https://www.youtube.com/results?search_query=Rakudai+Kishi+no+Cavalry+trailer" },
-            { title: "Saikin Imouto no Yousu ga Chotto Okashiinda ga", poster: "https://images.justwatch.com/poster/155821112/s718/recently-my-sister-is-unusual.jpg", rating: "6.12/10", trailer: "https://www.youtube.com/results?search_query=Saikin+Imouto+no+Yousu+ga+Chotto+Okashiinda+ga+trailer" },
-            { title: "Saijaku Muhai no Bahamut", poster: "https://images.justwatch.com/poster/156947750/s718/undefeated-bahamut-chronicle.jpg", rating: "7.08/10", trailer: "https://www.youtube.com/results?search_query=Saijaku+Muhai+no+Bahamut+trailer" },
-            { title: "Shinka no Mi", poster: "https://images.justwatch.com/poster/266205912/s718/the-fruits-of-evolution-before-i-knew-it-my-life-had-it-made-as-a-new-game-plus.jpg", rating: "6.52/10", trailer: "https://www.youtube.com/results?search_query=Shinka+no+Mi+trailer" },
-            { title: "Soredemo Sekai wa Utsukushii", poster: "https://images.justwatch.com/poster/155821119/s718/the-world-is-still-beautiful.jpg", rating: "7.77/10", trailer: "https://www.youtube.com/results?search_query=Soredemo+Sekai+wa+Utsukushii+trailer" },
-            { title: "Seiren", poster: "https://images.justwatch.com/poster/168434756/s718/seiren.jpg", rating: "6.22/10", trailer: "https://www.youtube.com/results?search_query=Seiren+trailer" },
-            { title: "Taboo Tattoo", poster: "https://images.justwatch.com/poster/156947754/s718/taboo-tattoo.jpg", rating: "6.71/10", trailer: "https://www.youtube.com/results?search_query=Taboo+Tattoo+trailer" },
-            { title: "Tsuyokiss", poster: "https://images.justwatch.com/poster/155821130/s718/tsuyokiss.jpg", rating: "6.57/10", trailer: "https://www.youtube.com/results?search_query=Tsuyokiss+trailer" },
-            { title: "Uzaki-chan wa Asobitai (S1)", poster: "https://images.justwatch.com/poster/256860038/s718/uzaki-chan-wants-to-hang-out.jpg", rating: "7.17/10", trailer: "https://www.youtube.com/results?search_query=Uzaki-chan+wa+Asobitai+S1+trailer" },
-            { title: "Uzaki-chan wa Asobitai (S2)", poster: "https://images.justwatch.com/poster/256860038/s718/uzaki-chan-wants-to-hang-out.jpg", rating: "7.30/10", trailer: "https://www.youtube.com/results?search_query=Uzaki-chan+wa+Asobitai+S2+trailer" },
-            { title: "White Album (S1)", poster: "https://images.justwatch.com/poster/155821131/s718/white-album.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=White+Album+S1+trailer" },
-            { title: "White Album (S2)", poster: "https://images.justwatch.com/poster/155821131/s718/white-album.jpg", rating: "7.88/10", trailer: "https://www.youtube.com/results?search_query=White+Album+S2+trailer" },
-            { title: "Hamefura - My Next Life as a Villainess: All Routes Lead to Doom! (S1)", poster: "https://cdn.myanimelist.net/images/anime/1483/107061.jpg", rating: "7.63/10", trailer: "https://www.youtube.com/results?search_query=My+Next+Life+as+a+Villainess%3A+All+Routes+Lead+to+Doom!+Season+1" },
-            { title: "Hamefura - My Next Life as a Villainess: All Routes Lead to Doom! X (S2)", poster: "https://cdn.myanimelist.net/images/anime/1088/116439.jpg", rating: "7.21/10", trailer: "https://www.youtube.com/results?search_query=My+Next+Life+as+a+Villainess%3A+All+Routes+Lead+to+Doom!+Season+2" },
-            { title: "Hananoi-kun to Koi no Yamai - A Condition Called Love (S1)", poster: "https://images.justwatch.com/poster/315736047/s718/season-1.jpg", rating: "7.15/10", trailer: "https://www.youtube.com/results?search_query=Hananoi-kun+to+Koi+no+Yamai+trailer" },
-            { title: "Arifureta (OVA)", poster: "https://images.justwatch.com/poster/296726207/s718/arifureta-from-commonplace-to-worlds-strongest.jpg", rating: "6.94/10", trailer: "https://www.youtube.com/results?search_query=Arifureta+OVA+trailer" },
-        ]; 
 
         /* ------------------------------------------------------------------
            B. SYSTEM LOGIC (Statistik, Sorting, Rendering, Dynamic BG)
@@ -760,51 +750,40 @@
             const bg = document.getElementById('dynamic-bg');
             if (!bg || !imageUrl) return;
 
-            // 1. BATALKAN "MATIKAN LAMPU" jika user geser cepat ke poster lain
             if (clearDelay) clearTimeout(clearDelay);
 
-            // Bersihkan string url untuk perbandingan yang akurat
             const currentBg = bg.style.backgroundImage.replace('url("', '').replace('")', '');
             const cleanCurrent = currentBg.replace(/['"]/g, "");
             
-            // Cek apakah user hover ke gambar yang SAMA yang sedang aktif
             if (cleanCurrent === imageUrl && bg.style.opacity === '1') {
                 if (bgTimeout) clearTimeout(bgTimeout);
-                // Reset timer mati otomatis
                 bgTimeout = setTimeout(() => { forceClearBackground(); }, 2500);
                 return; 
             }
 
-            // LOGIKA TRANSISI
             if (bg.style.opacity === '1') {
-                // KASUS A: Ganti dari Poster A ke Poster B (Fade Out dulu)
                 bg.style.opacity = '0';
-                
                 setTimeout(() => {
                     bg.style.backgroundImage = `url('${imageUrl}')`;
                     bg.style.opacity = '1';
-                }, 300); // Tunggu transisi CSS
+                }, 300); 
             } else {
-                // KASUS B: Awal Muncul (Dari mati)
                 bg.style.backgroundImage = `url('${imageUrl}')`;
                 bg.style.opacity = '1';
             }
 
-            // Reset Timer Mati Otomatis (2.5 detik)
             if (bgTimeout) clearTimeout(bgTimeout);
             bgTimeout = setTimeout(() => {
                 forceClearBackground();
             }, 2500); 
         }
 
-        // Fungsi Clear dengan Penundaan (Biar gak kaget di HP)
         function clearDynamicBackground() {
             clearDelay = setTimeout(() => {
                 forceClearBackground();
             }, 100); 
         }
 
-        // Fungsi Eksekusi Matiin Background (Dipanggil setelah delay)
         function forceClearBackground() {
             const bg = document.getElementById('dynamic-bg');
             if (bg) {
@@ -868,7 +847,6 @@
                         badgeHtml = `<span class="season-badge">${movie.season}</span>`;
                     }
 
-                    // Event Listener Inline untuk Dynamic BG
                     htmlContent += `
                         <div class="movie-card" onmouseenter="setDynamicBackground('${movie.poster}')" onmouseleave="clearDynamicBackground()">
                             <a href="${movie.trailer}" target="_blank" class="poster-link">
@@ -887,7 +865,16 @@
             targetElement.innerHTML = htmlContent;
         }
 
-        // --- LOGIKA SORTING (SMART SORT) ---
+        // --- LOGIKA PROGRESS BAR (NEON SCROLL) ---
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const bar = document.getElementById("progress-bar");
+            if(bar) bar.style.width = scrolled + "%";
+        }
+
+        // --- LOGIKA SORTING (UPDATED + SMART SEARCH TEXT) ---
         function filterAndSort() {
             const searchText = document.getElementById('search-input').value.toLowerCase();
             const sortCriteria = document.getElementById('sort-select').value;
@@ -898,6 +885,8 @@
                 { data: WATCHED_MOVIES, id: 'movies-list-area' }
             ];
 
+            let totalFound = 0; 
+
             categories.forEach(category => {
                 let filteredData = category.data;
 
@@ -906,6 +895,8 @@
                         movie.title.toLowerCase().includes(searchText)
                     );
                 }
+
+                totalFound += filteredData.length; 
 
                 filteredData.sort((a, b) => {
                     const titleA = (a.sortTitle || a.title).toLowerCase().replace(/\(s\d+\)/g, "").trim();
@@ -917,15 +908,11 @@
                     const ratingB = parseRating(b.rating);
 
                     if (sortCriteria === 'title-asc') {
-                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) {
-                             return sortKeyA.localeCompare(sortKeyB); 
-                        }
+                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) return sortKeyA.localeCompare(sortKeyB); 
                         return titleA.localeCompare(titleB);
                     } 
                     else if (sortCriteria === 'title-desc') {
-                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) {
-                             return sortKeyB.localeCompare(sortKeyA);
-                        }
+                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) return sortKeyB.localeCompare(sortKeyA);
                         return titleB.localeCompare(titleA);
                     } 
                     else if (sortCriteria === 'rating-desc') {
@@ -939,6 +926,22 @@
 
                 renderList(filteredData, category.id);
             });
+
+            // 3. Update Text Counter (REVISI LOGIKA)
+            const counterEl = document.getElementById('search-counter');
+            if (counterEl) {
+                if (searchText.length > 0) {
+                    counterEl.style.display = 'block';
+                    if (totalFound === 0) {
+                        // Teks MERAH jika tidak ditemukan
+                        counterEl.innerHTML = `<span style="color:#ff5555; font-style:normal;">❌ Tidak ditemukan judul yang cocok.</span>`;
+                    } else {
+                        counterEl.innerHTML = `Ditemukan <span style="color:#ffca28; font-weight:bold;">${totalFound}</span> judul yang cocok`;
+                    }
+                } else {
+                    counterEl.style.display = 'none'; 
+                }
+            }
         }
 
         // ================================================================
@@ -974,6 +977,14 @@
             else document.getElementById('pintu-utama').style.display = 'block';
             
             window.scrollTo(0, 0);
+
+            // --- REVISI: ATUR VISIBILITY PROGRESS BAR ---
+            const progressBar = document.getElementById('progress-bar');
+            if (idRuangan === 'pintu-utama') {
+                if(progressBar) progressBar.style.display = 'none'; // Sembunyikan di Home
+            } else {
+                if(progressBar) progressBar.style.display = 'block'; // Munculkan di Kategori
+            }
         }
 
         window.onpopstate = function(event) {
@@ -981,9 +992,10 @@
             else tampilkanRuangan('pintu-utama');
         };
 
-        /* --- LOGIKA BACK TO TOP --- */
-        // Saat user scroll ke bawah 300px, munculkan tombol
-        window.onscroll = function() {scrollFunction()};
+        window.onscroll = function() {
+            scrollFunction();     
+            updateProgressBar(); 
+        };
 
         function scrollFunction() {
             const btn = document.getElementById("scrollToTopBtn");
@@ -994,7 +1006,6 @@
             }
         }
 
-        // Saat tombol diklik, balik ke atas dengan smooth
         function topFunction() {
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
@@ -1004,7 +1015,12 @@
             const hash = window.location.hash.substring(1);
             if (hash && hash !== 'pintu-utama') tampilkanRuangan(hash);
             else {
+                // Default ke Home
                 document.getElementById('pintu-utama').style.display = 'block';
+                // Sembunyikan progress bar saat pertama load di home
+                const pb = document.getElementById('progress-bar');
+                if(pb) pb.style.display = 'none';
+                
                 history.replaceState({ sectionId: 'pintu-utama' }, "", window.location.pathname);
             }
         });

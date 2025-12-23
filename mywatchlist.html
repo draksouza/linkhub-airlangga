@@ -233,9 +233,54 @@
             left: 100%;
             transition: all 0.6s ease;
         }
+
+        /* =================================================================
+           6. CINEMATIC PRELOADER (OPENING)
+           ================================================================= */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; /* Hitam pekat */
+            z-index: 99999; /* Wajib paling atas menutupi semuanya */
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s; /* Animasi menghilang halus */
+        }
+
+        .loader-content {
+            text-align: center;
+            animation: pulseText 1.5s infinite;
+        }
+
+        .loader-content p {
+            font-family: 'Poppins', sans-serif; /* Pastikan font sama */
+            font-size: 14px;
+            letter-spacing: 5px; /* Spasi lebar biar sinematik */
+            color: white;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Animasi Berdenyut */
+        @keyframes pulseText {
+            0% { opacity: 0.5; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1); text-shadow: 0 0 10px rgba(255, 202, 40, 0.5); }
+            100% { opacity: 0.5; transform: scale(0.95); }
+        }
+
+        /* Class untuk menghilangkan loader */
+        .loader-hide {
+            opacity: 0;
+            visibility: hidden;
+        }
     </style>
 </head>
 <body>
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fas fa-film fa-2x" style="color: #ffca28; margin-bottom: 15px;"></i>
+            <p>LOADING ARCHIVE...</p>
+        </div>
+    </div>
 
     <div id="progress-bar"></div>
 
@@ -293,8 +338,10 @@
                 <div class="search-box">
                     <i class="fas fa-search search-icon"></i>
                     <input type="text" id="search-input" placeholder="Cari Film/Series..." onkeyup="filterAndSort()">
+                    </div>
+
                     <p id="search-counter" style="display: none;">Menampilkan semua koleksi</p>
-                </div>
+                
                 <select id="sort-select" onchange="filterAndSort()">
                     <option value="title-asc">Urutkan: Judul (A-Z)</option>
                     <option value="title-desc">Judul (Z-A)</option>
@@ -1023,6 +1070,21 @@
                 
                 history.replaceState({ sectionId: 'pintu-utama' }, "", window.location.pathname);
             }
+        });
+
+        // ================================================================
+        // D. CINEMATIC PRELOADER LOGIC
+        // ================================================================
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('preloader');
+            
+            // Sedikit delay buatan (0.5 detik) biar animasinya sempat kelihatan keren
+            // Kalau internet user terlalu cepat, kadang loader cuma kedip doang (jelek).
+            setTimeout(() => {
+                if (loader) {
+                    loader.classList.add('loader-hide');
+                }
+            }, 800); // 800ms delay biar estetik
         });
     </script>
 </body>

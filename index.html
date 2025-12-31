@@ -3,160 +3,643 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Airlangga | Profile ⛩️</title>
+    <meta name="description" content="Evanescent | Gamer | Anime Enthusiast.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Airlangga Anugrah | Profile">
+    <meta property="og:description" content="Welcome to my personal archive.">
+    <meta property="og:image" content="https://airlautke7.vercel.app/profile.jpg">
+    
     <link rel="icon" type="image/x-icon" href="logo.png?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <style>
-        /* Import Font Poppins dari Google */
+        /* =================================================================
+           1. CORE STYLE
+           ================================================================= */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-        /* 1. Animasi Masuk (Fade In) */
-        @keyframes fadeInUp {
-            from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* 2. Efek Berdenyut (Pulse) buat Tombol Utama */
-        @keyframes glowing {
-            0% { box-shadow: 0 0 5px #0095f6; }
-            50% { box-shadow: 0 0 20px #0095f6; }
-            100% { box-shadow: 0 0 5px #0095f6; }
-        }
-}
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('bg.jpg');
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url('bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 50px 20px;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; margin: 0; padding: 50px 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            
+            -webkit-user-select: none; -moz-user-select: none;
+            -ms-user-select: none; user-select: none;
         }
+
+        /* --- TAMBAHAN: PLAN B (CUSTOM SCROLLBAR) --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { 
+            background: #333; 
+            border-radius: 5px; 
+            border: 2px solid #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* --- TAMBAHAN: FIX KOTAK BIRU (TAP HIGHLIGHT) DI HP --- */
+        a, button, .spotify-card, .link-btn, i {
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
+        }
+
+        /* GRAVITY PARTICLES */
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .particle {
+            position: absolute; background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%; top: -10px;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) translateX(20px); opacity: 0; }
+        }
+        .particle:nth-child(1) { left: 10%; width: 3px; height: 3px; animation-duration: 8s; }
+        .particle:nth-child(2) { left: 20%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 35%; width: 2px; height: 2px; animation-duration: 10s; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 50%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 65%; width: 3px; height: 3px; animation-duration: 11s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 85%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 95%; width: 2px; height: 2px; animation-duration: 9s; animation-delay: 2s; }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 99999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+        .loader-content { text-align: center; animation: pulseText 2s infinite; }
+        .loader-content p { font-size: 12px; letter-spacing: 4px; color: white; font-weight: 600; margin-top: 10px; }
+        .loader-hide { opacity: 0; visibility: hidden; }
+        @keyframes pulseText { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; text-shadow: 0 0 15px rgba(0, 149, 246, 0.5); } }
 
         .container {
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            animation: fadeInUp 1s ease-out;
+            position: relative; z-index: 10;
+            max-width: 400px; width: 100%; text-align: center;
         }
 
+        /* PROFILE PIC */
+        @keyframes breathingGlow {
+            0% { box-shadow: 0 0 15px rgba(0, 149, 246, 0.4); border-color: rgba(255,255,255,0.2); }
+            50% { box-shadow: 0 0 30px rgba(0, 149, 246, 0.7); border-color: rgba(255,255,255,0.5); }
+            100% { box-shadow: 0 0 15px rgba(0, 149, 246, 0.4); border-color: rgba(255,255,255,0.2); }
+        }
         .profile-pic {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.2);
-            object-fit: cover;
-            image-rendering: -webkit-optimize-contrast; 
-            margin-bottom: 20px;
-            box-shadow: 0 0 20px rgba(0, 149, 246, 0.5); /* Glowing effect */
-
-            pointer-events: none; /* Biar gak bisa diklik/tahan */
-            user-select: none;    /* Biar gak bisa diseleksi */
+            width: 130px; height: 130px;
+            border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover; margin-bottom: 20px;
+            animation: breathingGlow 4s ease-in-out infinite;
+            pointer-events: none; -webkit-user-drag: none; 
         }
 
-        h1 { 
-            font-size: 28px; 
-            font-weight: 700;
-            margin-bottom: 5px; 
-            letter-spacing: -1px;
+        h1 { font-size: 26px; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.5px; }
 
-            pointer-events: none;
+        .bio-container {
+            height: 24px; margin-bottom: 20px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .typing-text {
+            color: #ccc; font-size: 13px; letter-spacing: 1px;
+            text-transform: uppercase; font-weight: 400;
+            border-right: 2px solid #0095f6; padding-right: 4px;
+            white-space: nowrap; overflow: hidden;
+        }
+
+        /* --- SPOTIFY CONTROLLER STYLE --- */
+        .spotify-wrapper {
+            display: flex; justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .spotify-card {
+            background: rgba(30, 215, 96, 0.1);
+            border: 1px solid rgba(30, 215, 96, 0.3);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: flex; align-items: center; gap: 10px;
+            backdrop-filter: blur(5px);
+            width: fit-content;
+            max-width: 90%;
+            cursor: pointer; 
+            transition: all 0.3s ease;
             user-select: none;
+            
+            /* Anti Kotak Biru */
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
         }
 
-        p { 
-            color: #ddd; 
-            font-size: 14px;
-            margin-bottom: 40px; 
-            letter-spacing: 1px;
-            text-transform: uppercase;
-
-            pointer-events: none;
-            user-select: none;
+        .spotify-card:active { transform: scale(0.95); }
+        
+        .spotify-card.is-paused {
+            opacity: 0.7;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        /* Glassmorphism Button - Versi Rapi Presisi */
-        .link-btn {
-            background: rgba(255, 255, 255, 0.1); 
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            color: white;
-            text-decoration: none;
-            
-            /* TEKNIK PERAPIAN */
-            display: flex;          /* Aktifkan mode box fleksibel */
-            align-items: center;    /* Rata tengah secara vertikal */
-            justify-content: center; /* Rata tengah secara horizontal */
-            gap: 12px;              /* Jarak konsisten antara ikon dan teks */
-            
-            padding: 18px;
-            margin-bottom: 15px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-weight: 500;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .spotify-icon { color: #1DB954; font-size: 18px; flex-shrink: 0; transition: color 0.3s; }
+        .spotify-card.is-paused .spotify-icon { color: #888; } 
+
+        .track-info {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 11px; color: #ddd; letter-spacing: 0.5px;
+            overflow: hidden;
+        }
+
+        .static-text { white-space: nowrap; font-weight: 400; color: #aaa; }
+
+        /* --- MARQUEE SEAMLESS --- */
+        .marquee-mask {
+            width: 140px;
+            overflow: hidden;
+            white-space: nowrap;
             position: relative;
+            mask-image: linear-gradient(90deg, transparent, #fff 5%, #fff 95%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #fff 5%, #fff 95%, transparent);
         }
 
-        /* Memastikan ukuran ikon seragam */
-        .link-btn i {
-            width: 20px;      /* Paksa semua ikon punya lebar yang sama */
-            text-align: center;
-            font-size: 18px;
+        .scrolling-text {
+            display: inline-block;
+            font-weight: 600; color: white;
+            white-space: nowrap;
+            animation: marquee 10s linear infinite; 
         }
 
-        /* Hover effect warna Gradient Gen-Z */
-        .link-btn:hover {
-            background: linear-gradient(45deg, #0095f6, #00f2fe);
-            border: none;
-            transform: scale(1.03) translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 149, 246, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
         }
 
-        /* Tombol khusus buat Instagram Utama biar beda sendiri */
-        .btn-primary {
-            background: #0095f6;
-            border: none;
-            animation: glowing 2s infinite; /* Berdenyut selamanya */
-         }
+        /* Equalizer Bars */
+        .equalizer { display: flex; gap: 3px; height: 12px; align-items: flex-end; margin-left: 5px; flex-shrink: 0; }
+        .bar { width: 3px; background: #1DB954; animation: bounce 1s infinite ease-in-out; transition: background 0.3s; }
+        .bar:nth-child(1) { animation-delay: 0.1s; height: 6px; }
+        .bar:nth-child(2) { animation-delay: 0.3s; height: 10px; }
+        .bar:nth-child(3) { animation-delay: 0.5s; height: 4px; }
+        @keyframes bounce { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
-        .watermark {
-            margin-top: 50px;
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.3); /* Warna pudar */
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 300;
-            font-style: italic;
+        /* Logic Pause */
+        .spotify-card.is-paused .scrolling-text,
+        .spotify-card.is-paused .bar {
+            animation-play-state: paused !important;
+        }
+        .spotify-card.is-paused .bar {
+            background: #888; height: 3px !important; 
+        }
+
+        /* =================================================================
+           2. BUTTONS STYLE (BOUNCY POP-UP EDITION)
+           ================================================================= */
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .link-btn {
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            color: white; text-decoration: none;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 16px; margin-bottom: 12px;
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            font-weight: 500; font-size: 15px; 
             
-            pointer-events: none; /* Biar gak bisa diklik/tahan */
-            user-select: none;    /* Biar gak bisa diseleksi */
+            /* UPDATE: TRANSISI LEBIH MEMBAL (BOUNCY) */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            opacity: 0; animation: slideUpFade 0.6s ease-out forwards;
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+            -webkit-tap-highlight-color: transparent !important;
+            outline: none !important;
         }
-</style>
-    
+
+        .link-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            /* Mulai dari posisi luar */
+            left: -100%; 
+            width: 100px; /* Lebarin dikit biar efek kilatnya lebih berasa */
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent
+            );
+            transform: skewX(-25deg);
+            /* Pakai 3s biar gak terlalu cepet/lambat */
+            animation: shimmerSweep 3s infinite ease-in-out; 
+            pointer-events: none;
+        }
+
+        .link-btn:nth-of-type(1) { animation-delay: 0.1s; }
+        .link-btn:nth-of-type(2) { animation-delay: 0.2s; }
+        .link-btn:nth-of-type(3) { animation-delay: 0.3s; }
+        .link-btn:nth-of-type(4) { animation-delay: 0.4s; }
+        .link-btn:nth-of-type(5) { animation-delay: 0.5s; }
+
+        /* Icon Transition */
+        .link-btn i { transition: color 0.3s ease, transform 0.3s ease; }
+
+        /* -----------------------------------------------------------
+           MODE A: DESKTOP (MOUSE) - POP-UP + WARNA
+           ----------------------------------------------------------- */
+        @media (hover: hover) {
+            /* GLOBAL POP-UP EFFECT (LEBIH BERASA) */
+            .link-btn:hover { 
+                /* UPDATE: Scale lebih gede (1.05) & Naik lebih tinggi (-5px) */
+                transform: translateY(-5px) scale(1.05); 
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+
+            /* 1. INSTAGRAM */
+            .link-btn.primary:hover {
+                background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+                border-color: transparent; box-shadow: 0 10px 25px rgba(220, 39, 67, 0.4); 
+                text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+            /* 2. WEE-SIDE */
+            a[href*="_airlautke7"]:hover { 
+                background: rgba(200, 20, 20, 0.8); border-color: #ff4b2b; 
+                box-shadow: 0 10px 20px rgba(255, 75, 43, 0.4); 
+            }
+            /* 3. TIKTOK */
+            a[href*="tiktok.com"]:hover { 
+                background: #000000; border-color: #00f2ea; 
+                box-shadow: 0 10px 20px rgba(0, 242, 234, 0.4); 
+            }
+            a[href*="tiktok.com"]:hover i { color: #00f2ea; transform: scale(1.1); }
+            /* 4. DISCORD */
+            a[href*="discord.com"]:hover { 
+                background: #5865F2; border-color: #5865F2; 
+                box-shadow: 0 10px 20px rgba(88, 101, 242, 0.4); 
+            }
+            /* 5. WATCHLIST */
+            .link-btn.highlight:hover { 
+                background: rgba(255, 202, 40, 0.15); border-color: #ffca28; 
+                box-shadow: 0 10px 20px rgba(255, 202, 40, 0.2); 
+            }
+            .link-btn.highlight i { color: #ffca28; transform: rotate(10deg); }
+        }
+
+        /* -----------------------------------------------------------
+           MODE B: MOBILE (TOUCH) - PERMANENT SOFT NEON
+           ----------------------------------------------------------- */
+        @media (hover: none) {
+            /* Warna Neon Permanen (Biar Mobile tetep kece) */
+            .link-btn.primary { border-color: rgba(220, 39, 67, 0.5); background: rgba(220, 39, 67, 0.05); }
+            .link-btn.primary i { color: #e1306c; }
+
+            a[href*="_airlautke7"] { border-color: rgba(255, 75, 43, 0.5); background: rgba(255, 75, 43, 0.05); }
+            a[href*="_airlautke7"] i { color: #ff4b2b; }
+
+            a[href*="tiktok.com"] { border-color: rgba(0, 242, 234, 0.4); background: rgba(0, 242, 234, 0.05); }
+            a[href*="tiktok.com"] i { color: #00f2ea; }
+
+            a[href*="discord.com"] { border-color: rgba(88, 101, 242, 0.5); background: rgba(88, 101, 242, 0.05); }
+            a[href*="discord.com"] i { color: #5865F2; }
+
+            .link-btn.highlight { border-color: rgba(255, 202, 40, 0.5); background: rgba(255, 202, 40, 0.05); }
+            .link-btn.highlight i { color: #ffca28; }
+
+            /* Efek Tekan (Active) */
+            .link-btn:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.15); }
+        }
+
+        /* =================================================================
+           3. NEXT-GEN GAMER CARD STYLES (V2.1 - AGENT BACKGROUND)
+           ================================================================= */
+        .gamer-container {
+            display: flex; 
+            justify-content: center; 
+            width: 100%; 
+            margin-top: 10px;    /* Jarak dari widget Spotify */
+            
+            /* FIX JARAK: Gua kasih 50px biar bener-bener kerasa bedanya */
+            margin-bottom: 25px; 
+            
+            position: relative; 
+            z-index: 5;
+        }
+
+        .gamer-card {
+            position: relative;
+            width: 100%; /* Agar sejajar lebarnya dengan tombol link */
+            padding: 2px;
+            border-radius: 12px; /* Sama dengan radius tombol link lu */
+            background: #0f1923; /* Warna gelap khas Valorant */
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+        .gamer-card:hover { transform: translateY(-5px); }
+
+        /* --- ANIMASI BORDER CAHAYA (VALORANT THEME) --- */
+        .animated-border {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(90deg, transparent, #ff4655, transparent, #00f2ea);
+            animation: rotateBorder 4s linear infinite;
+            z-index: 1;
+        }
+        @keyframes rotateBorder { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- BACKGROUND AGENT (CHAMBER ART) --- */
+        .card-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.alphacoders.com/132/1327330.png');
+            background-size: cover; 
+            background-position: center 20%; 
+            z-index: 2;
+            opacity: 0.35; /* Dibikin agak transparan biar teks tetep menonjol */
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            transition: transform 0.5s ease;
+        }
+        .gamer-card:hover .card-bg { transform: scale(1.1); } /* Efek zoom cinematic */
+
+        /* --- KONTEN DALAM KARTU --- */
+        .gamer-content {
+            position: relative; z-index: 3;
+            background: linear-gradient(to bottom, rgba(15, 25, 35, 0.7), rgba(15, 25, 35, 0.95));
+            border-radius: 10px;
+            padding: 15px 20px;
+            backdrop-filter: blur(4px);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+
+        /* HEADER: MEMBERIKAN KONTEKS */
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 8px; margin-bottom: 2px;
+        }
+        .game-name { font-weight: 800; font-size: 10px; letter-spacing: 2px; color: #ff4655; }
+        .game-id { font-size: 9px; color: #8b9bb4; letter-spacing: 1px; font-weight: 500; }
+
+        .stats-row { display: flex; justify-content: space-between; align-items: center; }
+        .gamer-section { display: flex; align-items: center; gap: 12px; }
+        .gamer-text { display: flex; flex-direction: column; line-height: 1.2; }
+        
+        .label { font-size: 8px; color: #aaa; letter-spacing: 1px; font-weight: 500; text-transform: uppercase; }
+        .value { font-size: 14px; font-weight: 800; color: white; letter-spacing: 0.5px; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        
+        .icon-glow { font-size: 14px; color: white; filter: drop-shadow(0 0 5px rgba(255, 70, 85, 0.5)); }
+        .separator { width: 1px; height: 25px; background: rgba(255,255,255,0.2); }
+
+        /* Animasi Kilatan Cahaya */
+        @keyframes shimmerSweep {
+            0% { left: -100%; }   /* Mulai dari luar tombol sebelah kiri */
+            100% { left: 100%; }  /* Berakhir di luar tombol sebelah kanan */
+        }
+
+        /* =================================================================
+           4. MOUSE TRAIL & TAP RIPPLE STYLES
+           ================================================================= */
+        
+        /* Gaya Partikel Mouse (Desktop) */
+        .mouse-particle {
+            position: fixed;
+            top: 0; left: 0;
+            width: 6px; height: 6px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none; /* Biar gak ganggu klik */
+            z-index: 9999;
+            transition: transform 0.1s linear, opacity 0.5s ease-out;
+        }
+
+        /* Gaya Efek Riak (Mobile/Touch) */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .watermark { 
+            margin-top: 50px; font-size: 10px; color: rgba(255, 255, 255, 0.3); 
+            letter-spacing: 2px; text-transform: uppercase;
+            opacity: 0; animation: slideUpFade 0.8s ease-out forwards 0.6s;
+        }
+
+        /* =================================================================
+           5. ANIME/AGENT SILHOUETTE PEEK
+           ================================================================= */
+        .silhouette-peek {
+            position: fixed;
+            bottom: -20px; /* Sedikit tenggelam di bawah layar */
+            right: -60px;  /* Ngintip dari pojok kanan */
+            width: 450px;  /* Ukuran cukup besar buat desktop */
+            height: 650px;
+            /* Menggunakan gambar Chamber Valorant dalam bentuk siluet */
+            background: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6174cd1a-f614-4c1e-9d75-4997060b6156/dg7d28y-e6ce55d6-b1b8-4f5f-8121-9625e6054339.png/v1/fill/w_1280,h_2650/chamber_render__high_res__by_lynwulf_dg7d28y-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjY1MCIsInBhdGgiOiIvZi82MTc0Y2QxYS1mNjE0LTRjMWUtOWQ3NS00OTk3MDYwYjYxNTYvZGc3ZDI4eS1lNmNlNTVkNi1iMWI4LTRmNWYtODEyMS05NjI1ZTYwNTQzMzkucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.Eav-LpNv6j8YJAs48TZleyJjrstLkmZWsE_-TIWM2R4') no-repeat bottom right;
+            background-size: contain;
+            opacity: 0.25; /* Dibuat samar agar tetap estetik dan fokus ke konten */
+            z-index: 1;    /* Di bawah container (z-index 10) */
+            pointer-events: none; /* Biar gak ngehalangin klik tombol */
+            filter: brightness(0) contrast(1.2); /* Bikin jadi siluet hitam pekat */
+            
+            /* Animasi masuk dan bernafas */
+            animation: peekIn 2s ease-out forwards, silhouetteBreath 6s ease-in-out infinite 2s;
+        }
+
+        /* Efek masuk saat pertama kali load */
+        @keyframes peekIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 0.25; }
+        }
+
+        /* Efek gerak pelan (bernafas) biar gak kaku */
+        @keyframes silhouetteBreath {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.03) translateY(-10px); }
+        }
+
+        /* Responsif buat Mobile */
+        @media (max-width: 768px) {
+            .silhouette-peek {
+                width: 250px;  /* Lebih kecil di HP agar tidak menutupi tombol */
+                height: 400px;
+                right: -40px;
+                opacity: 0.15; /* Lebih samar lagi di HP */
+            }
+        }
+
+        /* =================================================================
+           6. CYBERPUNK GLITCH ON HEADER
+           ================================================================= */
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 auto 5px auto; /* Centering fix */
+            letter-spacing: -0.5px;
+            position: relative;
+            display: table; /* Lebih stabil untuk efek absolute di dalamnya */
+            color: white;
+            text-align: center;
+        }
+
+        /* Lapisan Glitch */
+        h1::before, h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            clip: rect(0, 0, 0, 0);
+            pointer-events: none; /* Supaya tidak mengganggu interaksi */
+        }
+
+        /* Glitch Magenta */
+        h1::before {
+            left: -1px; /* Offset tipis saja */
+            text-shadow: -1px 0 #ff00ff;
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+            z-index: -1;
+        }
+
+        /* Glitch Cyan */
+        h1::after {
+            left: 1px;
+            text-shadow: 1px 0 #00ffff;
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+            z-index: -2;
+        }
+
+        /* Animasi Pergeseran Teks */
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 20px, 0); transform: skew(0.5deg); }
+            5% { clip: rect(40px, 9999px, 50px, 0); transform: skew(0.8deg); }
+            10% { clip: rect(0, 0, 0, 0); } /* Sembunyi sebentar */
+            90% { clip: rect(0, 0, 0, 0); }
+            95% { clip: rect(25px, 9999px, 35px, 0); transform: skew(-0.5deg); }
+            100% { clip: rect(15px, 9999px, 30px, 0); transform: skew(0deg); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(30px, 9999px, 40px, 0); transform: skew(-0.8deg); }
+            5% { clip: rect(10px, 9999px, 20px, 0); transform: skew(-0.5deg); }
+            10% { clip: rect(0, 0, 0, 0); }
+            90% { clip: rect(0, 0, 0, 0); }
+            95% { clip: rect(45px, 9999px, 55px, 0); transform: skew(0.5deg); }
+            100% { clip: rect(5px, 9999px, 15px, 0); transform: skew(0deg); }
+        }
+    </style>
 </head>
 <body>
+
+    <audio id="bg-music" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div class="silhouette-peek"></div>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fas fa-circle-notch fa-spin" style="color: #0095f6; font-size: 24px;"></i>
+            <p>LOADING PROFILE</p>
+        </div>
+    </div>
 
     <div class="container">
         <img src="profile.jpg" alt="Airlangga Anugrah" class="profile-pic">
         
-        <h1>Airlangga Anugrah</h1>
-        <p>Evanescent | Gamer | Anime Enthusiast</p>
+        <h1 data-text="Airlangga Anugrah">Airlangga Anugrah</h1>
+        
+        <div class="bio-container">
+            <span class="typing-text"></span>
+        </div>
 
-        <a href="https://www.instagram.com/airlangga.anugrah" class="link-btn btn-primary" target="_blank">
+        <div class="spotify-wrapper">
+            <div class="spotify-card is-paused" id="spotify-toggle">
+                <i class="fab fa-spotify spotify-icon"></i>
+                
+                <div class="track-info">
+                    <span class="static-text">Listening to:</span>
+                    
+                    <div class="marquee-mask">
+                        <span class="scrolling-text">
+                            We Go Up - Babymonster &nbsp;&nbsp;•&nbsp;&nbsp; We Go Up - Babymonster &nbsp;&nbsp;•&nbsp;&nbsp;
+                        </span>
+                    </div>
+                </div>
+
+                <div class="equalizer">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gamer-container">
+            <div class="gamer-card">
+                <div class="animated-border"></div>
+                <div class="card-bg"></div>
+                
+                <div class="gamer-content">
+                    <div class="card-header">
+                        <span class="game-name">VALORANT</span>
+                        <span class="game-id">XSTVRLIGHTT // #2856</span>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="gamer-section">
+                            <i class="fas fa-trophy icon-glow"></i>
+                            <div class="gamer-text">
+                                <span class="label">CURRENT RANK</span>
+                                <span class="value">PLATINUM 1</span>
+                            </div>
+                        </div>
+                        
+                        <div class="separator"></div>
+                        
+                        <div class="gamer-section">
+                            <div class="gamer-text" style="text-align: right;">
+                                <span class="label">MAIN AGENT</span>
+                                <span class="value">CHAMBER</span>
+                            </div>
+                            <i class="fas fa-crosshairs icon-glow"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://www.instagram.com/airlangga.anugrah" class="link-btn primary" target="_blank">
             <i class="fab fa-instagram"></i> Instagram
         </a>
         <a href="https://www.instagram.com/_airlautke7" class="link-btn" target="_blank">
-            <i class="fab fa-instagram"></i> The Wee-Side ⛩️
+            <i class="fas fa-torii-gate"></i> The Wee-Side ⛩️
         </a>
         <a href="https://www.tiktok.com/@airlautke7" class="link-btn" target="_blank">
             <i class="fab fa-tiktok"></i> Tiktok
@@ -164,14 +647,103 @@
         <a href="https://discord.com/users/airlautke7" class="link-btn" target="_blank">
             <i class="fab fa-discord"></i> Discord (Mabar Valorant)
         </a>
-        <a href="mywatchlist.html" class="link-btn" target="_blank">
+        <a href="mywatchlist.html" class="link-btn highlight">
             <i class="fas fa-play-circle"></i> My Watchlist 🍿
         </a>
 
-        <div class="watermark">
-            © 2025 Airlangga Anugrah
-        </div>
+        <div class="watermark">© 2025 AIRLANGGA ANUGRAH</div>
     </div>
 
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', function() {
+            setTimeout(() => { document.getElementById('preloader').classList.add('loader-hide'); }, 600);
+        });
+
+        // 2. Typing Effect
+        const textElement = document.querySelector(".typing-text");
+        const fullText = "Evanescent | Gamer | Anime Enthusiast";
+        let i = 0;
+        function typeWriter() {
+            if (i < fullText.length) {
+                textElement.textContent += fullText.charAt(i);
+                i++; setTimeout(typeWriter, 50);
+            } else { textElement.style.borderRight = "none"; }
+        }
+        setTimeout(typeWriter, 800);
+
+        // 3. SMART AUDIO CONTROLLER
+        const audio = document.getElementById("bg-music");
+        const spotifyCard = document.getElementById("spotify-toggle");
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                spotifyCard.classList.remove("is-paused"); 
+            } else {
+                audio.pause();
+                spotifyCard.classList.add("is-paused"); 
+            }
+        }
+
+        spotifyCard.addEventListener("click", function(e) {
+            e.stopPropagation(); 
+            toggleMusic();
+        });
+
+        audio.play().then(() => {
+            spotifyCard.classList.remove("is-paused");
+        }).catch(() => {
+            console.log("Menunggu interaksi user...");
+        });
+
+        // 4. NEXT-GEN TRAIL LOGIC (Desktop & Mobile)
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'mouse-particle';
+            document.body.appendChild(particle);
+
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+
+            // Animasi menghilang
+            setTimeout(() => {
+                particle.style.transform = 'scale(0)';
+                particle.style.opacity = '0';
+                setTimeout(() => { particle.remove(); }, 500);
+            }, 50);
+        }
+
+        // Deteksi Gerakan Mouse (Desktop)
+        document.addEventListener('mousemove', function(e) {
+            createParticle(e.clientX, e.clientY);
+        });
+
+        // Deteksi Geseran Jari (Mobile)
+        document.addEventListener('touchmove', function(e) {
+            // Kita ambil koordinat dari sentuhan pertama jari lu
+            const touch = e.touches[0];
+            createParticle(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        // 5. TAP RIPPLE LOGIC
+        const buttons = document.querySelectorAll('.link-btn, .spotify-card, .gamer-card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                this.appendChild(ripple);
+
+                const x = e.clientX - this.getBoundingClientRect().left;
+                const y = e.clientY - this.getBoundingClientRect().top;
+
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+
+                setTimeout(() => { ripple.remove(); }, 600);
+            });
+        });
+    </script>
 </body>
 </html>

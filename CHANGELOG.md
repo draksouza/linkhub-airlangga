@@ -1,0 +1,58 @@
+# DevLog: LinkHub & MyWatchlist Archive
+**Developer:** Airlangga Anugrah
+**Tech Stack:** HTML, CSS, JS (Vanilla)
+**Location:** Local (E: > LinkHub-Airlangga) & Vercel
+
+---
+
+## 🚀 UPCOMING PLANS (To-Do List)
+- [ ] **Music Player Upgrade:** Ubah jadi Playlist Babymonster (bukan 1 lagu loop).
+- [ ] **Valorant Card:** Bikin efek 3D Flip (Depan: Rank, Belakang: Quote/Skin).
+- [ ] **Gacha Watchlist:** Fitur "Random Pick" buat milih tontonan kalau bosan.
+
+---
+
+## 📜 HISTORY & UPDATES
+
+### [v0.0.9] - Current State (Architecture Update)
+**Focus: Data Management & Code Clean Up**
+- **System (Watchlist):** Migrasi data film/anime dari `mywatchlist.html` ke file terpisah `database.js` (Data Separation).
+- **Fix (Watchlist):** Memperbaiki error "Nested Script Tags" agar file database terbaca sempurna.
+- **Maintenance:** Project siap untuk kolaborasi AI (ChatGPT-5.2/Gemini 3 Pro) dengan struktur data yang aman.
+
+### [v0.0.8] - Polishing & Glitch Era
+- **Index.html:** Update fitur **CYBERPUNK GLITCH ON HEADER** (Efek teks rusak estetik).
+- **MyWatchlist:** Update **Cinematic Preloader** & Fix simbol search box.
+
+### [v0.0.7] - Aesthetic & Visual Identity
+- **Index.html:** Update **Silhouette Peek Background** (Gambar Agent Chamber samar di pojok).
+- **MyWatchlist:** Update **Neon Bar** (Progress bar atas), **Search Counter**, dan **Visual Identity Category Accents** (Warna beda tiap kategori).
+
+### [v0.0.6] - Interactive & Dynamic Experience
+- **Index.html:** Update **Mouse Trail Particles** (Efek butiran ngikutin kursor).
+- **MyWatchlist:** Update **Fix Judul**, **Hover Scroll Bar**, dan **Dynamic Background** (Background berubah pas hover poster).
+
+### [v0.0.5] - Effects & Sorting Logic
+- **Index.html:** Update **Kilatan Cahaya Button** (Efek shimmer/kilap saat tombol muncul).
+- **MyWatchlist:** Update **Fix Sorting Pintar** + Input **Data Anime Lengkap** (serta list AIB).
+
+### [v0.0.4] - Gamer Identity
+- **Index.html:** Update **Banner Gamer ID** (Kartu status Valorant).
+- **MyWatchlist:** (Data Entry Phase: anime lengkap & list AIB).
+
+### [v0.0.3] - Bug Fixes
+- **Index.html:** Fix Bug & Scroll Bar customization.
+- **MyWatchlist:** (Development phase: Asisten pertama sebelum error update filter).
+
+### [v0.0.2] - The Major UI Overhaul
+- **Index.html:** Update besar-besaran meliputi:
+  - Preloader
+  - Typing Bio (Efek ngetik)
+  - Glassmorphism UI
+  - Background Particles
+  - Spotify Widget
+  - Breathing Profile (Foto profil bernafas)
+  - Brand Identity Hover Effect.
+
+### [v0.0.1] - Initial Commit
+- **System:** Inisiasi project dasar (Hello World phase).

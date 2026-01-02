@@ -12,6 +12,12 @@
 ---
 
 ## 📜 HISTORY & UPDATES
+### [v0.1.2] - The "Architect" Refactor
+**Focus: Codebase Structure & Professional Standards**
+- **Architecture:** Memisahkan seluruh logika Javascript (Musik, Jam, Easter Egg, dll) dari `index.html` ke file terpisah `main.js`.
+- **Optimization:** Meningkatkan keterbacaan kode (Code Readability) dan efisiensi caching browser.
+- **Maintenance:** Struktur proyek sekarang mengikuti standar *Separation of Concerns* (HTML untuk Struktur, JS untuk Logika).
+
 ### [v0.1.1] - The "Sentient" Update
 **Focus: Hidden Interactions & Layout Stability**
 - **Feature (Sentient Status Line):** Menambahkan HUD Status Bar di bawah bio yang menampilkan pesan & warna status sesuai jam (Context-Aware).

@@ -12,6 +12,13 @@
 ---
 
 ## 📜 HISTORY & UPDATES
+### [v0.1.1] - The "Sentient" Update
+**Focus: Hidden Interactions & Layout Stability**
+- **Feature (Sentient Status Line):** Menambahkan HUD Status Bar di bawah bio yang menampilkan pesan & warna status sesuai jam (Context-Aware).
+- **Interaction (Easter Egg):** Menambahkan fitur rahasia "Double Click" pada Gamer Card (Valorant) untuk memunculkan Philosophy Quotes di status bar.
+- **UX (Untouchable Mode):** Mendesain ulang status bar menjadi non-interaktif (statis) agar terlihat seperti sistem display murni.
+- **Fix (Layout Stability):** Mengaktifkan `CSS Containment` & `Hardware Acceleration` pada teks Nama/Bio untuk mencegah efek getar (jitter) saat glitch effect berjalan.
+
 ### [v0.1.0] - The "Living" Soundtrack Update
 **Focus: User Experience & Smart Logic**
 - **Feature (24H Vibe System):** Musik, Warna Player, dan Tema otomatis berubah sesuai jam pengunjung (Pagi/Siang/Malam).

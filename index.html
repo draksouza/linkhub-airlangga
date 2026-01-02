@@ -117,87 +117,87 @@
             white-space: nowrap; overflow: hidden;
         }
 
-        /* --- SPOTIFY CONTROLLER STYLE --- */
+        /* --- CHRONO-CAPSULE STYLE (V3.1 - FIX CONFLICT & SOFTER) --- */
         .spotify-wrapper {
             display: flex; justify-content: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px; width: 100%;
         }
         
         .spotify-card {
-            background: rgba(30, 215, 96, 0.1);
-            border: 1px solid rgba(30, 215, 96, 0.3);
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 50px;
             padding: 8px 20px;
-            display: flex; align-items: center; gap: 10px;
-            backdrop-filter: blur(5px);
-            width: fit-content;
-            max-width: 90%;
+            display: flex; align-items: center; gap: 12px;
+            backdrop-filter: blur(8px);
+            width: fit-content; max-width: 90%;
             cursor: pointer; 
-            transition: all 0.3s ease;
-            user-select: none;
-            
-            /* Anti Kotak Biru */
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative; overflow: hidden;
             -webkit-tap-highlight-color: transparent !important;
             outline: none !important;
+            user-select: none;
         }
 
-        .spotify-card:active { transform: scale(0.95); }
-        
-        .spotify-card.is-paused {
-            opacity: 0.7;
-            border-color: rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.05);
+        /* State Aktif: Pas Play */
+        .spotify-card.is-playing {
+            background: rgba(0, 0, 0, 0.6); 
+            transform: scale(1.02); 
         }
 
-        .spotify-icon { color: #1DB954; font-size: 18px; flex-shrink: 0; transition: color 0.3s; }
-        .spotify-card.is-paused .spotify-icon { color: #888; } 
+        .spotify-icon { font-size: 18px; color: #1DB954; transition: color 0.5s ease; }
+        .track-info { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #ddd; letter-spacing: 0.5px; overflow: hidden; }
+        .static-text { white-space: nowrap; color: #888; font-weight: 600; font-size: 9px; letter-spacing: 1px; }
 
-        .track-info {
-            display: flex; align-items: center; gap: 8px;
-            font-size: 11px; color: #ddd; letter-spacing: 0.5px;
-            overflow: hidden;
+        /* --- MARQUEE SEAMLESS (FIXED SPACING) --- */
+        .marquee-mask { width: 140px; overflow: hidden; white-space: nowrap; position: relative; mask-image: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent); }
+        .scrolling-text { display: inline-block; font-weight: 700; color: white; white-space: nowrap; will-change: transform; animation: marquee 8s linear infinite; }
+        .spotify-card:not(.is-playing) .scrolling-text { animation-play-state: paused; opacity: 0.5; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- EQUALIZER WAVE (REAL OMBAK) --- */
+        .equalizer { display: flex; gap: 3px; height: 12px; align-items: flex-end; margin-left: 8px; }
+        .bar { width: 3px; background: #888; height: 3px; border-radius: 2px; transition: background 0.5s ease; will-change: height;}
+        /* Animasi Wave */
+        .spotify-card.is-playing .bar {
+        animation-name: wave; animation-duration: 1.2s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+        /* PHASE OFFSET (INI KUNCI WAVE) */
+        .spotify-card.is-playing .bar:nth-child(1) { animation-delay: -0.8s; }
+        .spotify-card.is-playing .bar:nth-child(2) { animation-delay: -0.4s; }
+        .spotify-card.is-playing .bar:nth-child(3) { animation-delay: -0.0s; }
+        @keyframes wave {
+        0%   { height: 3px; opacity: 0.6; }
+        30%  { height: 12px; opacity: 1; }
+        60%  { height: px; opacity: 0.8; }
+        100% { height: 3px; opacity: 0.6; }
         }
 
-        .static-text { white-space: nowrap; font-weight: 400; color: #aaa; }
-
-        /* --- MARQUEE SEAMLESS --- */
-        .marquee-mask {
-            width: 140px;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            mask-image: linear-gradient(90deg, transparent, #fff 5%, #fff 95%, transparent);
-            -webkit-mask-image: linear-gradient(90deg, transparent, #fff 5%, #fff 95%, transparent);
+        /* --- VISUAL EFFECTS (REVISI: LEBIH KALEM & AMAN) --- */
+        /* 1. Breathing (Pagi/Sore) - Ganti nama jadi 'playerBreathing' */
+        @keyframes playerBreathing {
+            0% { box-shadow: 0 0 10px var(--glow-color); border-color: var(--border-color); }
+            50% { box-shadow: 0 0 20px var(--glow-color); border-color: var(--glow-color); }
+            100% { box-shadow: 0 0 10px var(--glow-color); border-color: var(--border-color); }
         }
+        .effect-breathing { animation: playerBreathing 5s infinite ease-in-out; } /* Diperlambat jadi 5s */
 
-        .scrolling-text {
-            display: inline-block;
-            font-weight: 600; color: white;
-            white-space: nowrap;
-            animation: marquee 10s linear infinite; 
+        /* 2. Pulse (Siang) - Ganti nama jadi 'playerPulse' & DIPERLAMBAT */
+        @keyframes playerPulse {
+            0% { transform: scale(1.02); box-shadow: 0 0 8px var(--glow-color); border-color: var(--border-color); }
+            50% { transform: scale(1.03); box-shadow: 0 0 18px var(--glow-color); border-color: var(--glow-color); }
+            100% { transform: scale(1.02); box-shadow: 0 0 8px var(--glow-color); border-color: var(--border-color); }
         }
+        /* Dulu 0.8s (kedip cepet), sekarang 3s (denyut santai) */
+        .effect-pulse { animation: playerPulse 3s infinite ease-in-out; }
 
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } 
+        /* 3. Glitch (Malam) - Ganti nama jadi 'playerGlitch' & LEBIH HALUS */
+        @keyframes playerGlitch {
+            0% { border-color: #00F2FE; transform: translateX(0.5px); }
+            2% { border-color: #FF0000; transform: translateX(-0.5px); }
+            5% { border-color: var(--border-color); transform: translateX(0); }
+            100% { border-color: var(--border-color); }
         }
-
-        /* Equalizer Bars */
-        .equalizer { display: flex; gap: 3px; height: 12px; align-items: flex-end; margin-left: 5px; flex-shrink: 0; }
-        .bar { width: 3px; background: #1DB954; animation: bounce 1s infinite ease-in-out; transition: background 0.3s; }
-        .bar:nth-child(1) { animation-delay: 0.1s; height: 6px; }
-        .bar:nth-child(2) { animation-delay: 0.3s; height: 10px; }
-        .bar:nth-child(3) { animation-delay: 0.5s; height: 4px; }
-        @keyframes bounce { 0%, 100% { height: 4px; } 50% { height: 12px; } }
-
-        /* Logic Pause */
-        .spotify-card.is-paused .scrolling-text,
-        .spotify-card.is-paused .bar {
-            animation-play-state: paused !important;
-        }
-        .spotify-card.is-paused .bar {
-            background: #888; height: 3px !important; 
-        }
+        .effect-glitch { animation: playerGlitch 4s infinite; box-shadow: 0 0 12px var(--glow-color); }
 
         /* =================================================================
            2. BUTTONS STYLE (BOUNCY POP-UP EDITION)
@@ -552,9 +552,7 @@
 </head>
 <body>
 
-    <audio id="bg-music" loop>
-        <source src="musik.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="audio-source"></audio>
 
     <div class="particles">
         <div class="particle"></div><div class="particle"></div>
@@ -582,16 +580,13 @@
         </div>
 
         <div class="spotify-wrapper">
-            <div class="spotify-card is-paused" id="spotify-toggle">
-                <i class="fab fa-spotify spotify-icon"></i>
+            <div class="spotify-card" id="smart-player" onclick="toggleSmartPlayer()">
+                <i class="fab fa-spotify spotify-icon" id="player-icon"></i>
                 
                 <div class="track-info">
-                    <span class="static-text">Listening to:</span>
-                    
+                    <span class="static-text" id="time-status">NOW PLAYING:</span>
                     <div class="marquee-mask">
-                        <span class="scrolling-text">
-                            We Go Up - Babymonster &nbsp;&nbsp;•&nbsp;&nbsp; We Go Up - Babymonster &nbsp;&nbsp;•&nbsp;&nbsp;
-                        </span>
+                        <span class="scrolling-text" id="track-title">LOADING SYSTEM...</span>
                     </div>
                 </div>
 
@@ -672,30 +667,123 @@
         }
         setTimeout(typeWriter, 800);
 
-        // 3. SMART AUDIO CONTROLLER
-        const audio = document.getElementById("bg-music");
-        const spotifyCard = document.getElementById("spotify-toggle");
+        // =================================================================
+        // 3. BABYMONSTER 24-HOUR VIBE SYSTEM (Auto-Pilot)
+        // =================================================================
+        
+        const audio = document.getElementById('audio-source');
+        const playerCard = document.getElementById('smart-player');
+        const trackTitleEl = document.getElementById('track-title');
+        const timeStatusEl = document.getElementById('time-status');
+        const playerIcon = document.getElementById('player-icon');
+        const eqBars = document.querySelectorAll('.bar');
 
-        function toggleMusic() {
-            if (audio.paused) {
-                audio.play();
-                spotifyCard.classList.remove("is-paused"); 
-            } else {
-                audio.pause();
-                spotifyCard.classList.add("is-paused"); 
+        // DATABASE: Mapping Waktu (Jam 0-23)
+        // Format: start (inklusif), end (eksklusif)
+        const vibeMap = [
+            // 00 - 05: BILLIONAIRE
+            { start: 0, end: 5, title: "BILLIONAIRE", file: "billionaire.mp3", 
+              border: "#1A1A1A", glow: "rgba(255, 215, 0, 0.5)", effect: "effect-breathing", bars: "#FFD700" },
+            
+            // 05 - 07: WE GO UP
+            { start: 5, end: 7, title: "WE GO UP", file: "wegoup.mp3", 
+              border: "#E10600", glow: "rgba(225, 6, 0, 0.6)", effect: "effect-breathing", bars: "#E10600" },
+
+            // 07 - 10: FOREVER
+            { start: 7, end: 10, title: "FOREVER", file: "forever.mp3", 
+              border: "#FF3B3B", glow: "rgba(0, 242, 254, 0.5)", effect: "effect-breathing", bars: "#00F2FE" },
+
+            // 10 - 12: LIKE THAT
+            { start: 10, end: 12, title: "LIKE THAT", file: "likethat.mp3", 
+              border: "#8F00FF", glow: "rgba(0, 242, 254, 0.6)", effect: "effect-glitch", bars: "#8F00FF" },
+
+            // 12 - 14: SUPA DUPA LUV
+            { start: 12, end: 14, title: "SUPA DUPA LUV", file: "supadupaluv.mp3", 
+              border: "#FF4ECD", glow: "rgba(255, 214, 243, 0.6)", effect: "effect-pulse", bars: "#FF4ECD" },
+
+            // 14 - 16: HOT SAUCE
+            { start: 14, end: 16, title: "HOT SAUCE", file: "hotsauce.mp3", 
+              border: "#FF4500", glow: "rgba(255, 165, 0, 0.6)", effect: "effect-pulse", bars: "#FFA500" },
+
+            // 16 - 18: DRIP
+            { start: 16, end: 18, title: "DRIP", file: "drip.mp3", 
+              border: "#C300FF", glow: "rgba(0, 149, 246, 0.6)", effect: "effect-breathing", bars: "#C300FF" },
+
+            // 18 - 20: BATTER UP
+            { start: 18, end: 20, title: "BATTER UP", file: "batterup.mp3", 
+              border: "#E10600", glow: "rgba(255, 0, 51, 0.8)", effect: "effect-pulse", bars: "#E10600" },
+
+            // 20 - 22: SHEESH
+            { start: 20, end: 22, title: "SHEESH", file: "sheesh.mp3", 
+              border: "#8B0000", glow: "rgba(255, 0, 0, 0.8)", effect: "effect-glitch", bars: "#FF0000" },
+
+            // 22 - 24 (00): PSYCHO
+            { start: 22, end: 24, title: "PSYCHO", file: "psycho.mp3", 
+              border: "#5A0000", glow: "rgba(143, 0, 255, 0.5)", effect: "effect-breathing", bars: "#8F00FF" }
+        ];
+
+        let currentVibe = null;
+
+        function checkTimeAndSetSong() {
+            const hour = new Date().getHours();
+            // Cari settingan yang pas sama jam sekarang
+            const vibe = vibeMap.find(v => hour >= v.start && hour < v.end);
+
+            if (vibe && vibe !== currentVibe) {
+                console.log(`🕒 Time Shift Detected: ${hour}:00 -> Loading ${vibe.title}`);
+                currentVibe = vibe;
+                
+                // Update Teks & File
+                const separator = "   \u00A0\u00A0•\u00A0\u00A0   "; 
+                const baseTitle = vibe.title + " • BABYMONSTER";
+                trackTitleEl.innerText = baseTitle + separator + baseTitle + separator;
+                
+                // Kalau lagu beda, ganti source (tapi jangan auto play biar sopan)
+                if (!audio.src.includes(vibe.file)) {
+                    audio.src = vibe.file;
+                }
+
+                // Update Visual Variables (CSS Injection)
+                playerCard.style.setProperty('--border-color', vibe.border);
+                playerCard.style.setProperty('--glow-color', vibe.glow);
+                
+                // Reset Effect Class
+                playerCard.classList.remove('effect-breathing', 'effect-pulse', 'effect-glitch');
+                
+                // Warna Default (Idle)
+                playerIcon.style.color = "#1DB954"; 
+                eqBars.forEach(bar => bar.style.background = "#888");
             }
         }
 
-        spotifyCard.addEventListener("click", function(e) {
-            e.stopPropagation(); 
-            toggleMusic();
-        });
+        // Fungsi Play/Pause (Toggle)
+        function toggleSmartPlayer() {
+            if (audio.paused) {
+                audio.play();
+                playerCard.classList.add('is-playing');
+                
+                // Aktifkan Efek Visual Sesuai Jam
+                if(currentVibe) {
+                    playerCard.classList.add(currentVibe.effect);
+                    playerIcon.style.color = currentVibe.bars; // Icon ikut warna tema
+                    eqBars.forEach(bar => bar.style.background = currentVibe.bars); // Equalizer ikut warna tema
+                }
+            } else {
+                audio.pause();
+                playerCard.classList.remove('is-playing');
+                
+                // Matikan Efek
+                if(currentVibe) playerCard.classList.remove(currentVibe.effect);
+                playerIcon.style.color = "#1DB954"; // Balik hijau spotify
+                eqBars.forEach(bar => bar.style.background = "#888");
+            }
+        }
 
-        audio.play().then(() => {
-            spotifyCard.classList.remove("is-paused");
-        }).catch(() => {
-            console.log("Menunggu interaksi user...");
-        });
+        // Cek waktu saat pertama kali load
+        checkTimeAndSetSong();
+
+        // Cek waktu setiap 1 menit (biar kalau ganti jam, lagunya update otomatis)
+        setInterval(checkTimeAndSetSong, 60000);
 
         // 4. NEXT-GEN TRAIL LOGIC (Desktop & Mobile)
         function createParticle(x, y) {

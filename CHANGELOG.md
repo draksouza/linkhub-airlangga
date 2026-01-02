@@ -6,13 +6,19 @@
 ---
 
 ## 🚀 UPCOMING PLANS (To-Do List)
-- [ ] **Music Player Upgrade:** Ubah jadi Playlist Babymonster (bukan 1 lagu loop).
 - [ ] **Valorant Card:** Bikin efek 3D Flip (Depan: Rank, Belakang: Quote/Skin).
 - [ ] **Gacha Watchlist:** Fitur "Random Pick" buat milih tontonan kalau bosan.
 
 ---
 
 ## 📜 HISTORY & UPDATES
+### [v0.1.0] - The "Living" Soundtrack Update
+**Focus: User Experience & Smart Logic**
+- **Feature (24H Vibe System):** Musik, Warna Player, dan Tema otomatis berubah sesuai jam pengunjung (Pagi/Siang/Malam).
+- **UI (Chrono-Capsule):** Menjadikan desain kapsul minimalis dengan sentuhan *Smart Color Transition* (berubah warna halus).
+- **Fix (Equalizer):** Memperbaiki animasi bar menjadi "Real Wave" (Phased Motion) menggunakan teknik *Negative Delay* & *Reverse Direction* (Kiri ke Kanan).
+- **Fix (Marquee):** Memperbaiki *looping* teks judul lagu agar berjalan mulus tanpa jeda kasar (Seamless Infinite Loop).
+- **Architecture:** Menambahkan transisi warna pada CSS agar perubahan tema jam tidak kaku.
 
 ### [v0.0.9] - Current State (Architecture Update)
 **Focus: Data Management & Code Clean Up**

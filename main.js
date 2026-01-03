@@ -3,7 +3,7 @@
 // =================================================================
 
 // 1. Preloader
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     setTimeout(() => { document.getElementById('preloader').classList.add('loader-hide'); }, 600);
 });
 
@@ -33,44 +33,64 @@ const eqBars = document.querySelectorAll('.bar');
 // DATABASE: Mapping Waktu (Jam 0-23)
 const vibeMap = [
     // 00 - 05: BILLIONAIRE
-    { start: 0, end: 5, title: "BILLIONAIRE", file: "billionaire.mp3", 
-      border: "#1A1A1A", glow: "rgba(255, 215, 0, 0.5)", effect: "effect-breathing", bars: "#FFD700" },
-    
+    {
+        start: 0, end: 5, title: "BILLIONAIRE", file: "assets/music/billionaire.mp3",
+        border: "#1A1A1A", glow: "rgba(255, 215, 0, 0.5)", effect: "effect-breathing", bars: "#FFD700"
+    },
+
     // 05 - 07: WE GO UP
-    { start: 5, end: 7, title: "WE GO UP", file: "wegoup.mp3", 
-      border: "#E10600", glow: "rgba(225, 6, 0, 0.6)", effect: "effect-breathing", bars: "#E10600" },
+    {
+        start: 5, end: 7, title: "WE GO UP", file: "assets/music/wegoup.mp3",
+        border: "#E10600", glow: "rgba(225, 6, 0, 0.6)", effect: "effect-breathing", bars: "#E10600"
+    },
 
     // 07 - 10: FOREVER
-    { start: 7, end: 10, title: "FOREVER", file: "forever.mp3", 
-      border: "#FF3B3B", glow: "rgba(0, 242, 254, 0.5)", effect: "effect-breathing", bars: "#00F2FE" },
+    {
+        start: 7, end: 10, title: "FOREVER", file: "assets/music/forever.mp3",
+        border: "#FF3B3B", glow: "rgba(0, 242, 254, 0.5)", effect: "effect-breathing", bars: "#00F2FE"
+    },
 
     // 10 - 12: LIKE THAT
-    { start: 10, end: 12, title: "LIKE THAT", file: "likethat.mp3", 
-      border: "#8F00FF", glow: "rgba(0, 242, 254, 0.6)", effect: "effect-glitch", bars: "#8F00FF" },
+    {
+        start: 10, end: 12, title: "LIKE THAT", file: "assets/music/likethat.mp3",
+        border: "#8F00FF", glow: "rgba(0, 242, 254, 0.6)", effect: "effect-glitch", bars: "#8F00FF"
+    },
 
     // 12 - 14: SUPA DUPA LUV
-    { start: 12, end: 14, title: "SUPA DUPA LUV", file: "supadupaluv.mp3", 
-      border: "#FF4ECD", glow: "rgba(255, 214, 243, 0.6)", effect: "effect-pulse", bars: "#FF4ECD" },
+    {
+        start: 12, end: 14, title: "SUPA DUPA LUV", file: "assets/music/supadupaluv.mp3",
+        border: "#FF4ECD", glow: "rgba(255, 214, 243, 0.6)", effect: "effect-pulse", bars: "#FF4ECD"
+    },
 
     // 14 - 16: HOT SAUCE
-    { start: 14, end: 16, title: "HOT SAUCE", file: "hotsauce.mp3", 
-      border: "#FF4500", glow: "rgba(255, 165, 0, 0.6)", effect: "effect-pulse", bars: "#FFA500" },
+    {
+        start: 14, end: 16, title: "HOT SAUCE", file: "assets/music/hotsauce.mp3",
+        border: "#FF4500", glow: "rgba(255, 165, 0, 0.6)", effect: "effect-pulse", bars: "#FFA500"
+    },
 
     // 16 - 18: DRIP
-    { start: 16, end: 18, title: "DRIP", file: "drip.mp3", 
-      border: "#C300FF", glow: "rgba(0, 149, 246, 0.6)", effect: "effect-breathing", bars: "#C300FF" },
+    {
+        start: 16, end: 18, title: "DRIP", file: "assets/music/drip.mp3",
+        border: "#C300FF", glow: "rgba(0, 149, 246, 0.6)", effect: "effect-breathing", bars: "#C300FF"
+    },
 
     // 18 - 20: BATTER UP
-    { start: 18, end: 20, title: "BATTER UP", file: "batterup.mp3", 
-      border: "#E10600", glow: "rgba(255, 0, 51, 0.8)", effect: "effect-pulse", bars: "#E10600" },
+    {
+        start: 18, end: 20, title: "BATTER UP", file: "assets/music/batterup.mp3",
+        border: "#E10600", glow: "rgba(255, 0, 51, 0.8)", effect: "effect-pulse", bars: "#E10600"
+    },
 
     // 20 - 22: SHEESH
-    { start: 20, end: 22, title: "SHEESH", file: "sheesh.mp3", 
-      border: "#8B0000", glow: "rgba(255, 0, 0, 0.8)", effect: "effect-glitch", bars: "#FF0000" },
+    {
+        start: 20, end: 22, title: "SHEESH", file: "assets/music/sheesh.mp3",
+        border: "#8B0000", glow: "rgba(255, 0, 0, 0.8)", effect: "effect-glitch", bars: "#FF0000"
+    },
 
     // 22 - 24 (00): PSYCHO
-    { start: 22, end: 24, title: "PSYCHO", file: "psycho.mp3", 
-      border: "#5A0000", glow: "rgba(143, 0, 255, 0.5)", effect: "effect-breathing", bars: "#8F00FF" }
+    {
+        start: 22, end: 24, title: "PSYCHO", file: "assets/music/psycho.mp3",
+        border: "#5A0000", glow: "rgba(143, 0, 255, 0.5)", effect: "effect-breathing", bars: "#8F00FF"
+    }
 ];
 
 let currentVibe = null;
@@ -99,7 +119,7 @@ function updateHudStatus() {
     const hour = new Date().getHours();
     const hudText = document.getElementById('hud-text');
     const hudDot = document.getElementById('hud-dot');
-    
+
     let msg = "";
     let color = "";
     let glow = "";
@@ -141,23 +161,23 @@ let clickTimer;
 // FUNGSI BARU: EASTER EGG LOGIC
 function handleGamerClick() {
     clickCount++;
-    
+
     // Reset counter kalau user kelamaan mikir (1 detik)
     if (clickCount === 1) {
         clickTimer = setTimeout(() => {
             clickCount = 0;
-        }, 1000); 
+        }, 1000);
     }
-    
+
     // Kalau sudah klik 2x atau lebih
     if (clickCount >= 2) {
         triggerPhilosophy(); // Panggil Quote
         clickCount = 0; // Reset count
         clearTimeout(clickTimer); // Hapus timer
-        
+
         // Opsional: Kasih efek visual dikit ke kartu biar tau aktif
-        const card = document.querySelector('.valorant-card'); 
-        if(card) {
+        const card = document.querySelector('.valorant-card');
+        if (card) {
             card.style.transform = "scale(0.95)";
             setTimeout(() => card.style.transform = "scale(1)", 100);
         }
@@ -170,11 +190,11 @@ function triggerPhilosophy() {
 
     // Ambil quote random
     const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-    
+
     // Mode Quote Aktif
     isPhilosophyMode = true;
     hudText.innerText = `"${randomQuote}"`;
-    
+
     // Dot jadi Putih (Netral) pas mode quote
     hudDot.style.backgroundColor = "#ffffff";
     hudDot.style.boxShadow = "0 0 8px #ffffff";
@@ -195,12 +215,12 @@ function checkTimeAndSetSong() {
     if (vibe && vibe !== currentVibe) {
         console.log(`🕒 Time Shift Detected: ${hour}:00 -> Loading ${vibe.title}`);
         currentVibe = vibe;
-        
+
         // Update Teks & File
-        const separator = "   \u00A0\u00A0•\u00A0\u00A0   "; 
+        const separator = "   \u00A0\u00A0•\u00A0\u00A0   ";
         const baseTitle = vibe.title + " • BABYMONSTER";
         trackTitleEl.innerText = baseTitle + separator + baseTitle + separator;
-        
+
         // Kalau lagu beda, ganti source (tapi jangan auto play biar sopan)
         if (!audio.src.includes(vibe.file)) {
             audio.src = vibe.file;
@@ -209,12 +229,12 @@ function checkTimeAndSetSong() {
         // Update Visual Variables (CSS Injection)
         playerCard.style.setProperty('--border-color', vibe.border);
         playerCard.style.setProperty('--glow-color', vibe.glow);
-        
+
         // Reset Effect Class
         playerCard.classList.remove('effect-breathing', 'effect-pulse', 'effect-glitch');
-        
+
         // Warna Default (Idle)
-        playerIcon.style.color = "#1DB954"; 
+        playerIcon.style.color = "#1DB954";
         eqBars.forEach(bar => bar.style.background = "#888");
     }
 }
@@ -224,9 +244,9 @@ function toggleSmartPlayer() {
     if (audio.paused) {
         audio.play();
         playerCard.classList.add('is-playing');
-        
+
         // Aktifkan Efek Visual Sesuai Jam
-        if(currentVibe) {
+        if (currentVibe) {
             playerCard.classList.add(currentVibe.effect);
             playerIcon.style.color = currentVibe.bars; // Icon ikut warna tema
             eqBars.forEach(bar => bar.style.background = currentVibe.bars); // Equalizer ikut warna tema
@@ -234,9 +254,9 @@ function toggleSmartPlayer() {
     } else {
         audio.pause();
         playerCard.classList.remove('is-playing');
-        
+
         // Matikan Efek
-        if(currentVibe) playerCard.classList.remove(currentVibe.effect);
+        if (currentVibe) playerCard.classList.remove(currentVibe.effect);
         playerIcon.style.color = "#1DB954"; // Balik hijau spotify
         eqBars.forEach(bar => bar.style.background = "#888");
     }
@@ -244,7 +264,7 @@ function toggleSmartPlayer() {
 
 // Cek waktu saat pertama kali load
 checkTimeAndSetSong();
-updateHudStatus(); 
+updateHudStatus();
 
 // Cek waktu setiap 1 menit (biar kalau ganti jam, lagunya update otomatis)
 setInterval(() => {
@@ -270,12 +290,12 @@ function createParticle(x, y) {
 }
 
 // Deteksi Gerakan Mouse (Desktop)
-document.addEventListener('mousemove', function(e) {
+document.addEventListener('mousemove', function (e) {
     createParticle(e.clientX, e.clientY);
 });
 
 // Deteksi Geseran Jari (Mobile)
-document.addEventListener('touchmove', function(e) {
+document.addEventListener('touchmove', function (e) {
     const touch = e.touches[0];
     createParticle(touch.clientX, touch.clientY);
 }, { passive: true });
@@ -284,7 +304,7 @@ document.addEventListener('touchmove', function(e) {
 const buttons = document.querySelectorAll('.link-btn, .spotify-card, .gamer-card');
 
 buttons.forEach(btn => {
-    btn.addEventListener('click', function(e) {
+    btn.addEventListener('click', function (e) {
         const ripple = document.createElement('span');
         ripple.className = 'ripple';
         this.appendChild(ripple);

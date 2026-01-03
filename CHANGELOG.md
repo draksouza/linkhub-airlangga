@@ -12,6 +12,18 @@
 ---
 
 ## 📜 HISTORY & UPDATES
+### [v0.1.3] - Responsivity & Gacha Interactive
+**Added: Cinematic Gacha System**
+- Menambahkan Floating Action Button (FAB) dengan custom modal glassmorphism di mywatchlist.html.
+- Menambahkan logika animasi slot-machine (shuffling) pada pemilihan random anime/drakor/movie.
+**Changed: UI/UX & Responsive Overhaul**
+- Refactoring struktur folder aset (assets/images & assets/music).
+- Implementasi Fluid Typography (clamp) dan responsive layout pada Gamer Card.
+- Penyesuaian posisi FAB agar tidak tumpang tindih di mode mobile.
+- Custom Scrollbar: Minimalist di Home, Neon Glow di Watchlist.
+**Infrastructure: AI Integration**
+- Setup `.antigravityrules` untuk standarisasi pengembangan via AI Google Antigravity.
+
 ### [v0.1.2] - The "Architect" Refactor
 **Focus: Codebase Structure & Professional Standards**
 - **Architecture:** Memisahkan seluruh logika Javascript (Musik, Jam, Easter Egg, dll) dari `index.html` ke file terpisah `main.js`.

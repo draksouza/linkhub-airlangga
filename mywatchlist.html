@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,20 +12,39 @@
            ================================================================= */
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
         /* =================================================================
            2. CUSTOM SCROLLBAR (FIXED V3)
            ================================================================= */
         ::-webkit-scrollbar {
             width: 12px;
         }
+
         ::-webkit-scrollbar-track {
             background: #0f0f0f;
         }
+
         ::-webkit-scrollbar-thumb {
             background-color: #555;
             border-radius: 10px;
             border: 2px solid #0f0f0f;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background-color: #ffca28 !important;
         }
@@ -33,13 +53,20 @@
            3. STYLING DASAR & ANIMASI
            ================================================================= */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('bg.jpg');
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('assets/images/bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -49,15 +76,20 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 40px 20px 0 20px; /* Padding bawah dihapus biar footer mepet bawah */
+            padding: 40px 20px 0 20px;
+            /* Padding bawah dihapus biar footer mepet bawah */
             overflow-x: hidden;
-            box-sizing: border-box; /* Penting biar padding gak nambah lebar */
+            box-sizing: border-box;
+            /* Penting biar padding gak nambah lebar */
         }
 
         /* --- FITUR DYNAMIC BACKGROUND --- */
         #dynamic-bg {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
             background-size: cover;
             background-position: center;
@@ -67,43 +99,100 @@
             pointer-events: none;
         }
 
-        .container { 
-            max-width: 500px; 
-            width: 100%; 
+        .container {
+            max-width: 500px;
+            width: 100%;
             text-align: center;
             animation: fadeInUp 1s ease-out;
             position: relative;
             z-index: 1;
             /* UPDATE FOOTER: Flex 1 bikin container menuhin sisa layar, dorong footer ke bawah */
-            flex: 1; 
+            flex: 1;
             display: flex;
             flex-direction: column;
         }
-        
-        h1, h2, h3, p, span, .rating { user-select: none; pointer-events: none; }
-        h2 { border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 10px; margin-top: 20px; text-align: left; }
+
+        h1,
+        h2,
+        h3,
+        p,
+        span,
+        .rating {
+            user-select: none;
+            pointer-events: none;
+        }
+
+        h2 {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
 
         /* --- STATISTIK --- */
         .stats-container {
-            display: flex; justify-content: space-between;
-            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px;
-            padding: 15px; margin-bottom: 25px; margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            margin-top: 10px;
         }
-        .stat-box { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        .stat-box:not(:last-child) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
-        .stat-number { font-size: 20px; font-weight: 700; color: #ffca28; display: block; }
-        .stat-text { font-size: 14px; font-weight: 700; color: #00f2fe; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .stat-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+        .stat-box {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-box:not(:last-child) {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffca28;
+            display: block;
+        }
+
+        .stat-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00f2fe;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
 
         /* --- KARTU FILM --- */
         .movie-card {
-            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
-            border-radius: 15px; display: flex; align-items: center;
-            padding: 10px; margin-bottom: 15px;
-            border: 1px solid rgba(255,255,255,0.1); text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
             transition: transform 0.2s, border-color 0.2s;
         }
+
         @media (hover: hover) {
             .movie-card:hover {
                 transform: scale(1.02);
@@ -111,124 +200,391 @@
                 background: rgba(255, 255, 255, 0.15);
             }
         }
-        .poster-link { display: block; line-height: 0; transition: transform 0.2s; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
-        .poster-link:active { transform: scale(0.92); }
-        .movie-poster { width: 60px; height: 90px; border-radius: 8px; object-fit: cover; margin-right: 15px; }
-        .movie-info h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .season-badge { display: inline-block; background: rgba(255, 202, 40, 0.2); color: #ffca28; border: 1px solid #ffca28; font-size: 9px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .movie-info p { margin: 5px 0 0; font-size: 12px; color: #aaa; }
-        .rating { color: #ffca28; font-size: 12px; }
-        .back-btn { text-decoration: none; color: white; font-size: 14px; display: inline-block; margin-bottom: 20px; opacity: 0.7; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
+
+        .poster-link {
+            display: block;
+            line-height: 0;
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
+        }
+
+        .poster-link:active {
+            transform: scale(0.92);
+        }
+
+        .movie-poster {
+            width: 60px;
+            height: 90px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .movie-info h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .season-badge {
+            display: inline-block;
+            background: rgba(255, 202, 40, 0.2);
+            color: #ffca28;
+            border: 1px solid #ffca28;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .movie-info p {
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .rating {
+            color: #ffca28;
+            font-size: 12px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+            opacity: 0.7;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
+        }
 
         /* --- DASHBOARD --- */
-        .dash-container { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
-        .dash-card { background-size: cover; background-position: center; height: 140px; border-radius: 15px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
-        @media (hover: hover) { .dash-card:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.5); } }
-        .dash-card:active { transform: scale(0.96); }
-        .dash-card span { font-size: 18px; font-weight: 800; letter-spacing: 2px; text-shadow: 2px 2px 10px rgba(0,0,0,1); color: white; z-index: 2; }
-        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1; transition: background 0.3s; }
-        .dash-card:hover .overlay { background: rgba(0,0,0,0.2); }
+        .dash-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dash-card {
+            background-size: cover;
+            background-position: center;
+            height: 140px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
+        }
+
+        @media (hover: hover) {
+            .dash-card:hover {
+                transform: scale(1.03);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .dash-card:active {
+            transform: scale(0.96);
+        }
+
+        .dash-card span {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
+            color: white;
+            z-index: 2;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+            transition: background 0.3s;
+        }
+
+        .dash-card:hover .overlay {
+            background: rgba(0, 0, 0, 0.2);
+        }
 
         /* --- CONTROLS --- */
-        .controls-area { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
-        .search-box { position: relative; width: 100%; }
-        #search-input { width: 100%; padding: 12px 12px 12px 40px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: white; font-family: inherit; font-size: 14px; box-sizing: border-box; outline: none; pointer-events: auto; }
-        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 14px; pointer-events: none; }
-        #sort-select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: white; font-family: inherit; font-size: 14px; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='white' d='M5 8l5 5 5-5z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 10px top 50%; box-sizing: border-box; outline: none; pointer-events: auto; }
-        #sort-select option { background-color: #1a1a1a; color: white; }
+        .controls-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            pointer-events: auto;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        #sort-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3cpath fill='white' d='M5 8l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            box-sizing: border-box;
+            outline: none;
+            pointer-events: auto;
+        }
+
+        #sort-select option {
+            background-color: #1a1a1a;
+            color: white;
+        }
 
         /* --- INTERNAL NAV --- */
-        .internal-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 30px; }
-        .nav-pill { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 10px 5px; border-radius: 10px; font-size: 10px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
-        .nav-pill:active { transform: scale(0.9); }
+        .internal-nav {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 5px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            pointer-events: auto;
+        }
+
+        .nav-pill:active {
+            transform: scale(0.9);
+        }
 
         /* --- FOOTER STYLE (UPDATED) --- */
         .site-footer {
-            margin-top: 50px auto 0 auto; /* Dorong footer ke paling bawah */
+            margin-top: 50px auto 0 auto;
+            /* Dorong footer ke paling bawah */
             padding: 20px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
             font-size: 12px;
             color: #888;
-            width: fit-content; /* panjang garis footernya */
-            min-width: 150px; /* INI KUNCINYA: Biar garisnya gak bablas selebar layar */
+            width: fit-content;
+            /* panjang garis footernya */
+            min-width: 150px;
+            /* INI KUNCINYA: Biar garisnya gak bablas selebar layar */
             /* Karena container flex:1, footer otomatis kedorong ke paling bawah */
         }
+
         .site-footer p {
             margin: 5px 0;
-            pointer-events: auto; 
+            pointer-events: auto;
         }
-        .site-footer i { color: #ff4b2b; }
+
+        .site-footer i {
+            color: #ff4b2b;
+        }
 
         /* --- FLOATING BUTTON --- */
-        #scrollToTopBtn { display: none; position: fixed; bottom: 25px; right: 25px; z-index: 99; border: none; outline: none; background: rgba(255, 202, 40, 0.8); color: #000; cursor: pointer; padding: 12px 15px; border-radius: 50%; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: all 0.3s ease; backdrop-filter: blur(5px); }
-        #scrollToTopBtn:hover { background-color: #ffca28; transform: scale(1.1); }
-        #scrollToTopBtn:active { transform: scale(0.9); }
+        #scrollToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background: rgba(255, 202, 40, 0.8);
+            color: #000;
+            cursor: pointer;
+            padding: 12px 15px;
+            border-radius: 50%;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: #ffca28;
+            transform: scale(1.1);
+        }
+
+        #scrollToTopBtn:active {
+            transform: scale(0.9);
+        }
 
         /* =================================================================
            4. NEON PROGRESS BAR & SEARCH COUNTER
            ================================================================= */
-        
+
         /* Neon Progress Bar */
         #progress-bar {
             position: fixed;
             top: 0;
             left: 0;
-            height: 4px; 
-            background: linear-gradient(90deg, #ffca28, #ff6b6b, #00f2fe); 
-            width: 0%; 
-            z-index: 9999; 
-            box-shadow: 0 0 15px rgba(255, 202, 40, 0.8); 
+            height: 4px;
+            background: linear-gradient(90deg, #ffca28, #ff6b6b, #00f2fe);
+            width: 0%;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(255, 202, 40, 0.8);
             border-radius: 0 2px 2px 0;
             transition: width 0.1s ease-out;
-            display: none; /* Default Hidden, nanti JS yang atur munculnya */
+            display: none;
+            /* Default Hidden, nanti JS yang atur munculnya */
         }
 
         /* Search Counter Text */
         #search-counter {
             font-size: 11px;
             color: #888;
-            margin: 8px 0 0 10px; 
+            margin: 8px 0 0 10px;
             font-style: italic;
             letter-spacing: 0.5px;
             animation: fadeInContent 0.3s ease;
         }
 
-        .fade-in { animation: fadeInContent 0.5s ease-in; }
-        @keyframes fadeInContent { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
+        .fade-in {
+            animation: fadeInContent 0.5s ease-in;
+        }
+
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* =================================================================
            5. CATEGORY ACCENTS & HOVER SHINE (PURE AESTHETIC)
            ================================================================= */
 
         /* Kasih garis tipis di kiri kartu sesuai kategori biar gampang dibedain */
-        #drakor-list-area .movie-card { border-left: 4px solid #0095f6; }
-        #anime-list-area .movie-card { border-left: 4px solid #ff4b2b; }
-        #movies-list-area .movie-card { border-left: 4px solid #00f2fe; }
-        #masterpiece-list-area .movie-card { border-left: 4px solid #ffca28; border-right: 1px solid #ffca28; }
+        #drakor-list-area .movie-card {
+            border-left: 4px solid #0095f6;
+        }
+
+        #anime-list-area .movie-card {
+            border-left: 4px solid #ff4b2b;
+        }
+
+        #movies-list-area .movie-card {
+            border-left: 4px solid #00f2fe;
+        }
+
+        #masterpiece-list-area .movie-card {
+            border-left: 4px solid #ffca28;
+            border-right: 1px solid #ffca28;
+        }
 
         /* Efek Glow saat kartu di-hover (biar lebih "hidup") */
-        #drakor-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(0, 149, 246, 0.3); }
-        #anime-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(255, 75, 43, 0.3); }
-        #movies-list-area .movie-card:hover { box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); }
+        #drakor-list-area .movie-card:hover {
+            box-shadow: 0 0 15px rgba(0, 149, 246, 0.3);
+        }
+
+        #anime-list-area .movie-card:hover {
+            box-shadow: 0 0 15px rgba(255, 75, 43, 0.3);
+        }
+
+        #movies-list-area .movie-card:hover {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
 
         /* Micro-interaction: Poster sedikit nge-zoom pas di-hover */
         .movie-card:hover .movie-poster {
             transform: scale(1.1);
             transition: transform 0.3s ease;
         }
-        .movie-poster { transition: transform 0.3s ease; }
+
+        .movie-poster {
+            transition: transform 0.3s ease;
+        }
 
         /* Efek Pantulan Cahaya (Shine) di kartu saat di-hover */
-        .movie-card { position: relative; overflow: hidden; }
+        .movie-card {
+            position: relative;
+            overflow: hidden;
+        }
+
         .movie-card::after {
             content: "";
             position: absolute;
-            top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
             transition: none;
         }
+
         .movie-card:hover::after {
             left: 100%;
             transition: all 0.6s ease;
@@ -239,11 +595,19 @@
            ================================================================= */
         #preloader {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; /* Hitam pekat */
-            z-index: 99999; /* Wajib paling atas menutupi semuanya */
-            display: flex; justify-content: center; align-items: center;
-            transition: opacity 0.8s ease-out, visibility 0.8s; /* Animasi menghilang halus */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            /* Hitam pekat */
+            z-index: 99999;
+            /* Wajib paling atas menutupi semuanya */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+            /* Animasi menghilang halus */
         }
 
         .loader-content {
@@ -252,9 +616,11 @@
         }
 
         .loader-content p {
-            font-family: 'Poppins', sans-serif; /* Pastikan font sama */
+            font-family: 'Poppins', sans-serif;
+            /* Pastikan font sama */
             font-size: 14px;
-            letter-spacing: 5px; /* Spasi lebar biar sinematik */
+            letter-spacing: 5px;
+            /* Spasi lebar biar sinematik */
             color: white;
             font-weight: 600;
             margin: 0;
@@ -262,9 +628,21 @@
 
         /* Animasi Berdenyut */
         @keyframes pulseText {
-            0% { opacity: 0.5; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1); text-shadow: 0 0 10px rgba(255, 202, 40, 0.5); }
-            100% { opacity: 0.5; transform: scale(0.95); }
+            0% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 202, 40, 0.5);
+            }
+
+            100% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
         }
 
         /* Class untuk menghilangkan loader */
@@ -272,8 +650,183 @@
             opacity: 0;
             visibility: hidden;
         }
+
+        /* --- ELITE GACHA UI (FAB & MODAL) --- */
+        /* 1. Floating Action Button */
+        #gacha-fab {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00cc, #333399);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.6);
+            animation: floatFab 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        #gacha-fab:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        @keyframes floatFab {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 2. Custom Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 3. Modal Content (Glassmorphism) */
+        .modal-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            background: linear-gradient(to right, #ffca28, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .gacha-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            margin: 30px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            user-select: text;
+        }
+
+        /* Efek Teks Berkedip pas Gacha */
+        .gacha-text.shuffling {
+            color: #aaa;
+            filter: blur(1px);
+        }
+
+        /* Efek Teks Final (Jedar) */
+        .gacha-text.winner {
+            animation: winnerPop 0.5s ease-out forwards;
+            color: #00f2fe;
+            text-shadow: 0 0 20px #00f2fe;
+        }
+
+        @keyframes winnerPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: 44px;
+            /* Better touch target */
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+
+        .btn-confirm {
+            background: #ffca28;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 202, 40, 0.4);
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
     </style>
 </head>
+
 <body>
     <div id="preloader">
         <div class="loader-content">
@@ -289,8 +842,9 @@
     <div class="container">
         <div id="pintu-utama">
             <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+
             <h1>My Archive 🍿</h1>
-            
+
             <div class="stats-container fade-in">
                 <div class="stat-box">
                     <span id="total-watched" class="stat-number">0</span>
@@ -305,19 +859,22 @@
                     <span class="stat-label">Terfavorit</span>
                 </div>
             </div>
-            
+
             <div class="dash-container">
-                <div class="dash-card" onclick="bukaPintu('section-masterpiece')" style="background-image: url('https://images4.alphacoders.com/687/thumb-1920-687986.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-masterpiece')"
+                    style="background-image: url('https://images4.alphacoders.com/687/thumb-1920-687986.jpg');">
                     <div class="overlay"></div>
                     <span>MASTERPIECE (10/10) 🏆</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-watched')" style="background-image: url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
+                <div class="dash-card" onclick="bukaPintu('section-watched')"
+                    style="background-image: url('https://images.justwatch.com/poster/305500204/s718/squid-game.jpg');">
                     <div class="overlay"></div>
                     <span>WATCHED ✅</span>
                 </div>
 
-                <div class="dash-card" onclick="bukaPintu('section-plan')" style="background-image: url('https://images.justwatch.com/poster/323020483/s332/season-2');">
+                <div class="dash-card" onclick="bukaPintu('section-plan')"
+                    style="background-image: url('https://images.justwatch.com/poster/323020483/s332/season-2');">
                     <div class="overlay"></div>
                     <span>PLAN TO WATCH ⏳</span>
                 </div>
@@ -333,15 +890,15 @@
         <div id="section-watched" style="display: none;" class="fade-in">
             <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 15px;">Watched ✅</h1>
-            
+
             <div class="controls-area">
                 <div class="search-box">
                     <i class="fas fa-search search-icon"></i>
                     <input type="text" id="search-input" placeholder="Cari Film/Series..." onkeyup="filterAndSort()">
-                    </div>
+                </div>
 
-                    <p id="search-counter" style="display: none;">Menampilkan semua koleksi</p>
-                
+                <p id="search-counter" style="display: none;">Menampilkan semua koleksi</p>
+
                 <select id="sort-select" onchange="filterAndSort()">
                     <option value="title-asc">Urutkan: Judul (A-Z)</option>
                     <option value="title-desc">Judul (Z-A)</option>
@@ -351,15 +908,19 @@
             </div>
 
             <div class="internal-nav">
-                <button class="nav-pill" onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
-                <button class="nav-pill" onclick="document.getElementById('list-anime').scrollIntoView({behavior: 'smooth'})">ANIME</button>
-                <button class="nav-pill" onclick="document.getElementById('list-movies').scrollIntoView({behavior: 'smooth'})">MOVIES</button>
+                <button class="nav-pill"
+                    onclick="document.getElementById('list-drakor').scrollIntoView({behavior: 'smooth'})">DRAKOR</button>
+                <button class="nav-pill"
+                    onclick="document.getElementById('list-anime').scrollIntoView({behavior: 'smooth'})">ANIME</button>
+                <button class="nav-pill"
+                    onclick="document.getElementById('list-movies').scrollIntoView({behavior: 'smooth'})">MOVIES</button>
             </div>
 
             <h2 id="list-drakor" style="color: #0095f6; font-size: 16px;"><i class="fas fa-tv"></i> Drama Korea</h2>
             <div id="drakor-list-area"></div>
 
-            <h2 id="list-anime" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched</h2>
+            <h2 id="list-anime" style="color: #ff4b2b; margin-top: 40px;"><i class="fas fa-dragon"></i> Anime Watched
+            </h2>
             <div id="anime-list-area"></div>
 
             <h2 id="list-movies" style="color: #00f2fe; margin-top: 40px;"><i class="fas fa-film"></i> Movies</h2>
@@ -370,6 +931,24 @@
             <button class="back-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i> Kategori</button>
             <h1 style="margin-bottom: 20px;">Plan to Watch ⏳</h1>
             <div id="plan-list-area"></div>
+        </div>
+
+        <!-- ELITE GACHA COMPONENTS -->
+        <button id="gacha-fab" onclick="openGachaModal()" title="Gacha Tontonan 🎲">
+            <i class="fas fa-dice"></i>
+        </button>
+
+        <div id="gacha-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>✨ NEXT WATCH LIST FOR YOU ✨</h2>
+                </div>
+                <div id="gacha-result" class="gacha-text">READY?</div>
+                <div class="modal-footer">
+                    <button class="modal-btn btn-cancel" onclick="closeGachaModal()">Close</button>
+                    <button class="modal-btn btn-confirm" onclick="startGachaRoll()">Reroll 🎲</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -383,14 +962,14 @@
     </button>
 
     <script src="database.js"></script>
-    
+
     <script>
         /* =================================================================
            B. SYSTEM LOGIC (Statistik, Sorting, Rendering, Dynamic BG)
            ================================================================= */
-        
+
         // Cek apakah data sudah masuk (Optional Debugging)
-        window.addEventListener('load', function() {
+        window.addEventListener('load', function () {
             if (typeof WATCHED_DRAKOR === 'undefined') {
                 console.error("❌ BAHAYA: Data dari database.js GAGAL dimuat! Cek nama file.");
             } else {
@@ -399,13 +978,13 @@
         });
 
         function parseRating(ratingStr) {
-            const match = ratingStr.match(/(\d+\.?\d*)/); 
-            return match ? parseFloat(match[0]) : 0; 
+            const match = ratingStr.match(/(\d+\.?\d*)/);
+            return match ? parseFloat(match[0]) : 0;
         }
 
         // --- LOGIKA DYNAMIC BACKGROUND (FINAL FIX: GRACE PERIOD) ---
-        let bgTimeout; 
-        let clearDelay; 
+        let bgTimeout;
+        let clearDelay;
 
         function setDynamicBackground(imageUrl) {
             const bg = document.getElementById('dynamic-bg');
@@ -415,11 +994,11 @@
 
             const currentBg = bg.style.backgroundImage.replace('url("', '').replace('")', '');
             const cleanCurrent = currentBg.replace(/['"]/g, "");
-            
+
             if (cleanCurrent === imageUrl && bg.style.opacity === '1') {
                 if (bgTimeout) clearTimeout(bgTimeout);
                 bgTimeout = setTimeout(() => { forceClearBackground(); }, 2500);
-                return; 
+                return;
             }
 
             if (bg.style.opacity === '1') {
@@ -427,7 +1006,7 @@
                 setTimeout(() => {
                     bg.style.backgroundImage = `url('${imageUrl}')`;
                     bg.style.opacity = '1';
-                }, 300); 
+                }, 300);
             } else {
                 bg.style.backgroundImage = `url('${imageUrl}')`;
                 bg.style.opacity = '1';
@@ -436,13 +1015,13 @@
             if (bgTimeout) clearTimeout(bgTimeout);
             bgTimeout = setTimeout(() => {
                 forceClearBackground();
-            }, 2500); 
+            }, 2500);
         }
 
         function clearDynamicBackground() {
             clearDelay = setTimeout(() => {
                 forceClearBackground();
-            }, 100); 
+            }, 100);
         }
 
         function forceClearBackground() {
@@ -450,7 +1029,7 @@
             if (bg) {
                 bg.style.opacity = '0';
             }
-            if (bgTimeout) clearTimeout(bgTimeout); 
+            if (bgTimeout) clearTimeout(bgTimeout);
         }
 
         // --- LOGIKA STATISTIK ---
@@ -466,11 +1045,11 @@
             let totalScore = 0;
             let countRated = 0;
             const allLists = [WATCHED_DRAKOR, WATCHED_ANIME, WATCHED_MOVIES];
-            
+
             allLists.forEach(list => {
                 list.forEach(item => {
                     const score = parseRating(item.rating);
-                    if (score > 0) { 
+                    if (score > 0) {
                         totalScore += score;
                         countRated++;
                     }
@@ -500,13 +1079,13 @@
             if (!targetElement) return; // Safety check
 
             let htmlContent = '';
-            
+
             if (!dataArray || dataArray.length === 0) {
-                 htmlContent = `<p style="text-align: center; color: #ff5555; margin-top: 20px; font-size: 12px; pointer-events: none;">Tidak ditemukan.</p>`;
+                htmlContent = `<p style="text-align: center; color: #ff5555; margin-top: 20px; font-size: 12px; pointer-events: none;">Tidak ditemukan.</p>`;
             } else {
                 dataArray.forEach(movie => {
                     const statusText = movie.status || (targetId === 'plan-list-area' ? "Plan to Watch" : "Watched");
-                    
+
                     let displayTitle = movie.title;
                     let badgeHtml = '';
                     if (movie.season) {
@@ -537,7 +1116,7 @@
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             const scrolled = (winScroll / height) * 100;
             const bar = document.getElementById("progress-bar");
-            if(bar) bar.style.width = scrolled + "%";
+            if (bar) bar.style.width = scrolled + "%";
         }
 
         // --- LOGIKA SORTING (UPDATED + SMART SEARCH TEXT) ---
@@ -547,14 +1126,14 @@
 
             const searchText = document.getElementById('search-input').value.toLowerCase();
             const sortCriteria = document.getElementById('sort-select').value;
-            
+
             const categories = [
                 { data: WATCHED_DRAKOR, id: 'drakor-list-area' },
                 { data: WATCHED_ANIME, id: 'anime-list-area' },
                 { data: WATCHED_MOVIES, id: 'movies-list-area' }
             ];
 
-            let totalFound = 0; 
+            let totalFound = 0;
 
             categories.forEach(category => {
                 let filteredData = category.data;
@@ -565,7 +1144,7 @@
                     );
                 }
 
-                totalFound += filteredData.length; 
+                totalFound += filteredData.length;
 
                 filteredData.sort((a, b) => {
                     const titleA = (a.sortTitle || a.title).toLowerCase().replace(/\(s\d+\)/g, "").trim();
@@ -577,16 +1156,16 @@
                     const ratingB = parseRating(b.rating);
 
                     if (sortCriteria === 'title-asc') {
-                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) return sortKeyA.localeCompare(sortKeyB); 
+                        if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) return sortKeyA.localeCompare(sortKeyB);
                         return titleA.localeCompare(titleB);
-                    } 
+                    }
                     else if (sortCriteria === 'title-desc') {
                         if (sortKeyA.substring(0, 5) === sortKeyB.substring(0, 5)) return sortKeyB.localeCompare(sortKeyA);
                         return titleB.localeCompare(titleA);
-                    } 
+                    }
                     else if (sortCriteria === 'rating-desc') {
                         return ratingB - ratingA;
-                    } 
+                    }
                     else if (sortCriteria === 'rating-asc') {
                         return ratingA - ratingB;
                     }
@@ -608,9 +1187,24 @@
                         counterEl.innerHTML = `Ditemukan <span style="color:#ffca28; font-weight:bold;">${totalFound}</span> judul yang cocok`;
                     }
                 } else {
-                    counterEl.style.display = 'none'; 
+                    counterEl.style.display = 'none';
                 }
             }
+        }
+
+        /* --- GACHA FEATURE LOGIC --- */
+        function pickRandomAnime() {
+            if (typeof WATCHED_ANIME === 'undefined' || WATCHED_ANIME.length === 0) {
+                alert("⚠ Data Anime belum dimuat!");
+                return;
+            }
+
+            // Efek Gacha Sederhana
+            const randomIndex = Math.floor(Math.random() * WATCHED_ANIME.length);
+            const selectedAnime = WATCHED_ANIME[randomIndex];
+
+            // Tampilkan Alert
+            alert(`🎲 Misi Hari Ini: Nonton ${selectedAnime.title}`);
         }
 
         // ================================================================
@@ -624,13 +1218,13 @@
             if (typeof PLAN_TO_WATCH_LIST !== 'undefined') {
                 renderList(PLAN_TO_WATCH_LIST, 'plan-list-area');
             }
-            
+
             filterAndSort();
-            calculateStats(); 
+            calculateStats();
 
             const searchInput = document.getElementById('search-input');
             if (searchInput) {
-                 searchInput.addEventListener('keyup', filterAndSort);
+                searchInput.addEventListener('keyup', filterAndSort);
             }
         }
 
@@ -639,36 +1233,36 @@
             tampilkanRuangan(idRuangan);
         }
         function tutupPintu() { history.back(); }
-        
+
         function tampilkanRuangan(idRuangan) {
             document.getElementById('pintu-utama').style.display = 'none';
             document.getElementById('section-masterpiece').style.display = 'none';
             document.getElementById('section-watched').style.display = 'none';
             document.getElementById('section-plan').style.display = 'none';
-            
+
             const section = document.getElementById(idRuangan);
-            if(section) section.style.display = 'block';
+            if (section) section.style.display = 'block';
             else document.getElementById('pintu-utama').style.display = 'block';
-            
+
             window.scrollTo(0, 0);
 
             // --- REVISI: ATUR VISIBILITY PROGRESS BAR ---
             const progressBar = document.getElementById('progress-bar');
             if (idRuangan === 'pintu-utama') {
-                if(progressBar) progressBar.style.display = 'none'; // Sembunyikan di Home
+                if (progressBar) progressBar.style.display = 'none'; // Sembunyikan di Home
             } else {
-                if(progressBar) progressBar.style.display = 'block'; // Munculkan di Kategori
+                if (progressBar) progressBar.style.display = 'block'; // Munculkan di Kategori
             }
         }
 
-        window.onpopstate = function(event) {
+        window.onpopstate = function (event) {
             if (event.state && event.state.sectionId) tampilkanRuangan(event.state.sectionId);
             else tampilkanRuangan('pintu-utama');
         };
 
-        window.onscroll = function() {
-            scrollFunction();     
-            updateProgressBar(); 
+        window.onscroll = function () {
+            scrollFunction();
+            updateProgressBar();
         };
 
         function scrollFunction() {
@@ -681,7 +1275,7 @@
         }
 
         function topFunction() {
-            window.scrollTo({top: 0, behavior: 'smooth'});
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         document.addEventListener('DOMContentLoaded', (event) => {
@@ -693,23 +1287,86 @@
                 document.getElementById('pintu-utama').style.display = 'block';
                 // Sembunyikan progress bar saat pertama load di home
                 const pb = document.getElementById('progress-bar');
-                if(pb) pb.style.display = 'none';
-                
+                if (pb) pb.style.display = 'none';
+
                 history.replaceState({ sectionId: 'pintu-utama' }, "", window.location.pathname);
             }
         });
 
         // ================================================================
-        // D. CINEMATIC PRELOADER LOGIC
+        // D. ELITE GACHA LOGIC
         // ================================================================
-        window.addEventListener('load', function() {
+        let gachaInterval;
+        const gachaText = document.getElementById('gacha-result');
+        const gachaModal = document.getElementById('gacha-modal');
+
+        function openGachaModal() {
+            if (typeof WATCHED_ANIME === 'undefined' || WATCHED_ANIME.length === 0) {
+                alert("⚠ Data Anime belum dimuat!");
+                return;
+            }
+            if (!gachaModal) return;
+            gachaModal.classList.add('active');
+            startGachaRoll();
+        }
+
+        function closeGachaModal() {
+            if (gachaModal) gachaModal.classList.remove('active');
+            clearInterval(gachaInterval);
+        }
+
+        function startGachaRoll() {
+            // Reset State
+            clearInterval(gachaInterval);
+            if (gachaText) {
+                gachaText.classList.remove('winner');
+                gachaText.classList.add('shuffling');
+            }
+
+            let counter = 0;
+            const duration = 2000; // 2 detik muter
+            const speed = 50; // ganti setiap 50ms (cepat)
+
+            if (!gachaText) return;
+
+            gachaInterval = setInterval(() => {
+                const randomIndex = Math.floor(Math.random() * WATCHED_ANIME.length);
+                gachaText.innerText = WATCHED_ANIME[randomIndex].title;
+                counter += speed;
+
+                if (counter >= duration) {
+                    finishGacha();
+                }
+            }, speed);
+        }
+
+        function finishGacha() {
+            clearInterval(gachaInterval);
+
+            // Pilih Pemenang Final
+            const finalIndex = Math.floor(Math.random() * WATCHED_ANIME.length);
+            const winner = WATCHED_ANIME[finalIndex];
+
+            // Tampilkan Pemenang
+            if (gachaText) {
+                gachaText.innerText = winner.title;
+                gachaText.classList.remove('shuffling');
+                gachaText.classList.add('winner');
+            }
+        }
+
+        // ================================================================
+        // E. CINEMATIC PRELOADER LOGIC
+        // ================================================================
+        window.addEventListener('load', function () {
             const loader = document.getElementById('preloader');
             setTimeout(() => {
                 if (loader) {
                     loader.classList.add('loader-hide');
                 }
-            }, 800); 
+            }, 800);
         });
     </script>
 </body>
+
 </html>

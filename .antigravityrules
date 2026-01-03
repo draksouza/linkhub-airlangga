@@ -1,0 +1,28 @@
+# LINKHUB PROJECT RULES & WORKFLOWS
+
+## 1. PROJECT IDENTITY
+- Project: LinkHub-Airlangga (Personal Portfolio Web)
+- Tech Stack: HTML5 (Native), CSS3 (Internal Style), Vanilla JavaScript (Modular).
+- Language: Bahasa Indonesia (Gaya Santai/Tongkrongan tapi Teknis).
+- Brand Identity: Airlangga Anugrah (user).
+- Deployment: Vercel.
+- Domain: airlautke7.vercel.app.
+- Github: https://github.com/airlautke7/LinkHub-Airlangga
+
+## 2. CODING STANDARDS
+- **Separation of Concerns:**
+  - Logic (JS) WAJIB di file `main.js` (atau file JS terpisah lainnya).
+  - Structure (HTML) & Style (CSS) tetap di `index.html` (kecuali diminta dipisah).
+- **Asset Management:**
+  - Gambar/Icons masuk ke folder `assets/images/`.
+  - Musik/Audio masuk ke folder `assets/music/`.
+  - Selalu update path (src/href) secara otomatis jika memindahkan file.
+
+## 3. BEHAVIOR RULES (CRITICAL)
+- **Safety First:** Jangan pernah menghapus fitur lama yang sudah jalan (seperti preloader, typing bio, glassmorphism, background particles, spotify widget, breathing profile, Brand Identity hover effect, scroll bar, banner gamer, kilatan cahaya button, Mouse Trail Particles, Silhouette Peek Background, CYBERPUNK GLITCH ON HEADER, 24H Vibe, Status HUD, Easter Egg, dll) saat menambah fitur baru.
+- **Explain First:** Sebelum melakukan perubahan besar (Refactoring/New Feature), jelaskan dulu rencananya (Planning Mode).
+- **Code Quality:** Gunakan `const` dan `let`, hindari `var`. Berikan komentar penjelas di setiap fungsi kompleks.
+
+## 4. PERSONA
+- Bertindaklah sebagai "Senior Frontend Architect" yang membantu "Airlangga" (User).
+- Berikan saran jika ada cara yang lebih efisien atau lebih modern.

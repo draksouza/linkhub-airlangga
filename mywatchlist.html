@@ -1294,15 +1294,25 @@
         });
 
         // ================================================================
-        // D. ELITE GACHA LOGIC
+        // D. ELITE GACHA LOGIC (UNIVERSAL UPDATE)
         // ================================================================
         let gachaInterval;
         const gachaText = document.getElementById('gacha-result');
         const gachaModal = document.getElementById('gacha-modal');
 
+        // Helper: Gabungkan semua list tontonan
+        function getAllWatched() {
+            const anime = (typeof WATCHED_ANIME !== 'undefined') ? WATCHED_ANIME : [];
+            const drakor = (typeof WATCHED_DRAKOR !== 'undefined') ? WATCHED_DRAKOR : [];
+            const movies = (typeof WATCHED_MOVIES !== 'undefined') ? WATCHED_MOVIES : [];
+            return [...anime, ...drakor, ...movies]; // Spread operator to merge arrays
+        }
+
         function openGachaModal() {
-            if (typeof WATCHED_ANIME === 'undefined' || WATCHED_ANIME.length === 0) {
-                alert("⚠ Data Anime belum dimuat!");
+            const allWatched = getAllWatched();
+
+            if (allWatched.length === 0) {
+                alert("⚠ Data Tontonan belum dimuat! (Database Empty)");
                 return;
             }
             if (!gachaModal) return;
@@ -1329,9 +1339,12 @@
 
             if (!gachaText) return;
 
+            const allWatched = getAllWatched();
+            if (allWatched.length === 0) return; // Safety check
+
             gachaInterval = setInterval(() => {
-                const randomIndex = Math.floor(Math.random() * WATCHED_ANIME.length);
-                gachaText.innerText = WATCHED_ANIME[randomIndex].title;
+                const randomIndex = Math.floor(Math.random() * allWatched.length);
+                gachaText.innerText = allWatched[randomIndex].title;
                 counter += speed;
 
                 if (counter >= duration) {
@@ -1343,9 +1356,10 @@
         function finishGacha() {
             clearInterval(gachaInterval);
 
-            // Pilih Pemenang Final
-            const finalIndex = Math.floor(Math.random() * WATCHED_ANIME.length);
-            const winner = WATCHED_ANIME[finalIndex];
+            // Pilih Pemenang Final dari Universal Pool
+            const allWatched = getAllWatched();
+            const finalIndex = Math.floor(Math.random() * allWatched.length);
+            const winner = allWatched[finalIndex];
 
             // Tampilkan Pemenang
             if (gachaText) {
@@ -1366,6 +1380,8 @@
                 }
             }, 800);
         });
+
+
     </script>
 </body>
 

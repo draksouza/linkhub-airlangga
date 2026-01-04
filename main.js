@@ -318,3 +318,4 @@ buttons.forEach(btn => {
         setTimeout(() => { ripple.remove(); }, 600);
     });
 });
+
